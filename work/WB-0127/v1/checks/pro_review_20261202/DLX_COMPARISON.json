@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-02",
+  "reviewer": "/root/p01_math",
+  "DLX_receipt_sha256": "f44f7f0fbd4da6f7a5ab01255db7153b8463f52e29dcab07263155edc7b68863",
+  "comparisons": [
+    {
+      "n": 11,
+      "unsigned_agrees": true,
+      "wedge_agrees": true,
+      "colour_agrees_after_fixed_orientation": true,
+      "P_value_agrees": true
+    },
+    {
+      "n": 15,
+      "unsigned_agrees": true,
+      "wedge_agrees": true,
+      "colour_agrees_after_fixed_orientation": true,
+      "P_value_agrees": true
+    },
+    {
+      "n": 18,
+      "unsigned_agrees": true,
+      "wedge_agrees": true,
+      "colour_agrees_after_fixed_orientation": true,
+      "P_value_agrees": true
+    },
+    {
+      "n": 20,
+      "unsigned_agrees": true,
+      "wedge_agrees": true,
+      "colour_agrees_after_fixed_orientation": true,
+      "P_value_agrees": true
+    },
+    {
+      "n": 21,
+      "unsigned_agrees": true,
+      "wedge_agrees": true,
+      "colour_agrees_after_fixed_orientation": true,
+      "P_value_agrees": true
+    },
+    {
+      "n": 22,
+      "unsigned_agrees": true,
+      "wedge_agrees": true,
+      "colour_agrees_after_fixed_orientation": true,
+      "P_value_agrees": true
+    }
+  ]
+}

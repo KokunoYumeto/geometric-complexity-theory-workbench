@@ -1,0 +1,63 @@
+{
+  "finished_utc": "2026-12-02T17:03:54.982684+00:00",
+  "status": "PASS",
+  "source_sha256": "72d29910f915c88f1287f04a740135d6d95ede08de01d0e27d6ccffdb2c69f44",
+  "input_sha256": "7b283509679c69ce6a7ec6a69f12094596204c5e72c252c7698a95bd657d5c83",
+  "cases": [
+    {
+      "n": 11,
+      "perfect_matchings": 32,
+      "unordered_decompositions": 1,
+      "signed_wedge": -1,
+      "signed_colour": 1,
+      "global_sign": -1,
+      "P_at_power_sum": "39916800"
+    },
+    {
+      "n": 15,
+      "perfect_matchings": 85,
+      "unordered_decompositions": 1,
+      "signed_wedge": 1,
+      "signed_colour": 1,
+      "global_sign": 1,
+      "P_at_power_sum": "1307674368000"
+    },
+    {
+      "n": 18,
+      "perfect_matchings": 157,
+      "unordered_decompositions": 149,
+      "signed_wedge": 13,
+      "signed_colour": -13,
+      "global_sign": -1,
+      "P_at_power_sum": "-83230858174464000"
+    },
+    {
+      "n": 20,
+      "perfect_matchings": 243,
+      "unordered_decompositions": 78366,
+      "signed_wedge": -104,
+      "signed_colour": 104,
+      "global_sign": -1,
+      "P_at_power_sum": "253021808850370560000"
+    },
+    {
+      "n": 21,
+      "perfect_matchings": 278,
+      "unordered_decompositions": 383273,
+      "signed_wedge": 599,
+      "signed_colour": 599,
+      "global_sign": 1,
+      "P_at_power_sum": "30603474360853954560000"
+    },
+    {
+      "n": 22,
+      "perfect_matchings": 336,
+      "unordered_decompositions": 8564818,
+      "signed_wedge": 2690,
+      "signed_colour": -2690,
+      "global_sign": -1,
+      "P_at_power_sum": "-3023561957721764659200000"
+    }
+  ],
+  "provenance": "Independent implementations of two formulas after reading submitted proof; no external program was found or replayed."
+}

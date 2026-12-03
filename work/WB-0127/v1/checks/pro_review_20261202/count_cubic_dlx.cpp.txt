@@ -1,0 +1,211 @@
+// Independent DLX implementation for the printed cubic witness.
+// GPT-6 Astra Pro (OpenAI), run /root/p01_math, 2026-12-02.
+// Input: whitespace-separated ascending triples on 0,...,9,A,B.
+// Optional second argument: number of four-triple groups (default 22).
+// Counts unordered exact covers of the edge set by vertex partitions.
+// Signed count: exterior shuffle of ordered edge basis, times each
+// partition's point-permutation sign. No memoization is used.
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <chrono>
+#include <cstdint>
+#include <cstdlib>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using U64 = std::uint64_t;
+struct Edge { std::array<int,3> vertex; unsigned pointmask; };
+struct Matching {
+    std::array<int,4> edge;
+    U64 masklo=0, maskhi=0, prefixlo=0, prefixhi=0;
+    int pointsign=1;
+};
+
+class Counter {
+    static constexpr int CAP=20000;
+    std::array<int,CAP> left{},right{},up{},down{},column{},row{};
+    std::array<int,89> size{};
+    int used=0, width=0;
+    std::vector<Edge> edges;
+    std::vector<Matching> matchings;
+    std::array<std::vector<int>,12> through;
+    std::array<int,4> chosen{};
+    std::chrono::steady_clock::time_point started;
+    U64 nodes=0, total=0;
+    std::int64_t signed_total=0;
+
+    static int digit(char c) {
+        if(c>='0' && c<='9') return c-'0';
+        if(c=='A'||c=='a') return 10;
+        if(c=='B'||c=='b') return 11;
+        throw std::runtime_error("invalid vertex character");
+    }
+    void make_matching() {
+        Matching m;
+        m.edge=chosen;
+        std::sort(m.edge.begin(),m.edge.end());
+        std::array<int,12> seq{};
+        int pos=0, inv=0;
+        for(int e:m.edge) {
+            for(int v:edges[e].vertex) seq[pos++]=v;
+            if(e<64) {
+                m.masklo |= U64(1)<<e;
+                m.prefixlo ^= (U64(1)<<e)-1;
+            } else {
+                m.maskhi |= U64(1)<<(e-64);
+                m.prefixlo ^= ~U64(0);
+                m.prefixhi ^= (U64(1)<<(e-64))-1;
+            }
+        }
+        for(int i=0;i<12;++i) for(int j=i+1;j<12;++j)
+            inv += seq[i]>seq[j];
+        m.pointsign = (inv&1) ? -1 : 1;
+        matchings.push_back(m);
+    }
+    void enumerate_matchings(unsigned covered, int depth) {
+        if(covered==4095u) {
+            if(depth!=4) throw std::runtime_error("wrong matching length");
+            make_matching(); return;
+        }
+        if(depth>=4) throw std::runtime_error("incomplete four-edge matching");
+        int v=__builtin_ctz((~covered)&4095u);
+        for(int e:through[v]) if(!(edges[e].pointmask&covered)) {
+            chosen[depth]=e;
+            enumerate_matchings(covered|edges[e].pointmask,depth+1);
+        }
+    }
+    void build_dlx() {
+        used=width;
+        for(int c=0;c<=width;++c) {
+            left[c]=c-1; right[c]=c+1; up[c]=down[c]=c;
+            column[c]=c;
+        }
+        left[0]=width;right[width]=0;
+        for(int rid=0;rid<int(matchings.size());++rid) {
+            int first=0,previous=0;
+            for(int e:matchings[rid].edge) {
+                int c=e+1, x=++used;
+                if(used>=CAP) throw std::runtime_error("DLX capacity");
+                column[x]=c;row[x]=rid;
+                up[x]=up[c];down[x]=c;down[up[c]]=x;up[c]=x;++size[c];
+                if(!first) {first=x;left[x]=right[x]=x;}
+                else {
+                    left[x]=previous;right[x]=first;
+                    right[previous]=x;left[first]=x;
+                }
+                previous=x;
+            }
+        }
+    }
+    void cover(int c) {
+        right[left[c]]=right[c];left[right[c]]=left[c];
+        for(int i=down[c];i!=c;i=down[i])
+            for(int j=right[i];j!=i;j=right[j]) {
+                down[up[j]]=down[j];up[down[j]]=up[j];--size[column[j]];
+            }
+    }
+    void uncover(int c) {
+        for(int i=up[c];i!=c;i=up[i])
+            for(int j=left[i];j!=i;j=left[j]) {
+                ++size[column[j]];down[up[j]]=j;up[down[j]]=j;
+            }
+        right[left[c]]=c;left[right[c]]=c;
+    }
+    void search(U64 active_lo,U64 active_hi,int sign,int depth) {
+        if(nodes==std::numeric_limits<U64>::max()) throw std::runtime_error("node counter overflow");
+        ++nodes;
+        if((nodes&((U64(1)<<24)-1))==0) {
+            double sec=std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count();
+            std::cerr<<"nodes="<<nodes<<" covers="<<total<<" signed="<<signed_total
+                     <<" seconds="<<sec<<"\n";
+        }
+        if(!right[0]) {
+            assert(depth*4==width && !active_lo && !active_hi);
+            // |signed_total| <= total at every leaf, so this also
+            // rules out overflow of the signed accumulator.
+            if(total==U64(std::numeric_limits<std::int64_t>::max()))
+                throw std::runtime_error("exact cover counter overflow");
+            ++total;signed_total+=sign;return;
+        }
+        int c=right[0];
+        for(int j=right[c];j;j=right[j]) if(size[j]<size[c]) c=j;
+        if(!size[c]) return;
+        cover(c);
+        for(int r=down[c];r!=c;r=down[r]) {
+            const Matching &m=matchings[row[r]];
+            assert((active_lo&m.masklo)==m.masklo && (active_hi&m.maskhi)==m.maskhi);
+            // Moving sorted selected edges to the front has sign
+            // (-1)^(sum of their ranks - (0+1+2+3)). The subtracted
+            // term is 6, even. XOR-prefix masks compute the parity
+            // of that rank sum directly from the uncovered columns.
+            int parity=__builtin_parityll(active_lo&m.prefixlo)
+                      ^__builtin_parityll(active_hi&m.prefixhi);
+            int next_sign=sign*m.pointsign*(parity?-1:1);
+            for(int j=right[r];j!=r;j=right[j]) cover(column[j]);
+            search(active_lo^m.masklo,active_hi^m.maskhi,next_sign,depth+1);
+            for(int j=left[r];j!=r;j=left[j]) uncover(column[j]);
+        }
+        uncover(c);
+    }
+public:
+    void run(const std::string &filename,int groups) {
+        if(groups<1||groups>22) throw std::runtime_error("groups must be 1..22");
+        width=4*groups;
+        std::ifstream in(filename);
+        if(!in) throw std::runtime_error("cannot open input");
+        std::vector<std::string> tokens;
+        std::string t;while(in>>t) tokens.push_back(t);
+        if(tokens.size()!=88) throw std::runtime_error("input must contain all 88 triples");
+        std::array<int,12> degree{};
+        for(int i=0;i<width;++i) {
+            if(tokens[i].size()!=3) throw std::runtime_error("triple length");
+            Edge e; e.pointmask=0;
+            for(int j=0;j<3;++j) {
+                e.vertex[j]=digit(tokens[i][j]);e.pointmask|=1u<<e.vertex[j];
+                ++degree[e.vertex[j]];
+            }
+            if(!(e.vertex[0]<e.vertex[1]&&e.vertex[1]<e.vertex[2]))
+                throw std::runtime_error("input triple not ascending");
+            for(const auto &prior:edges) if(prior.pointmask==e.pointmask)
+                throw std::runtime_error("duplicate edge");
+            edges.push_back(e);
+            for(int v:e.vertex) through[v].push_back(i);
+        }
+        for(int v=0;v<12;++v) if(degree[v]!=groups)
+            throw std::runtime_error("prefix not regular");
+        enumerate_matchings(0,0);
+        std::sort(matchings.begin(),matchings.end(),[](const Matching&a,const Matching&b){return a.edge<b.edge;});
+        for(std::size_t j=1;j<matchings.size();++j)
+            if(matchings[j-1].edge==matchings[j].edge) throw std::runtime_error("duplicate matching");
+        build_dlx();
+        U64 lo=width>=64 ? ~U64(0) : (U64(1)<<width)-1;
+        U64 hi=width>64 ? (U64(1)<<(width-64))-1 : 0;
+        std::cerr<<"groups="<<groups<<" edges="<<width<<" matching_rows="<<matchings.size()<<"\n";
+        started=std::chrono::steady_clock::now();
+        search(lo,hi,1,0);
+        double sec=std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count();
+        std::cout<<"{\n  \"algorithm\": \"independent DLX, minimum live column, no memoization\",\n"
+                 <<"  \"groups\": "<<groups<<",\n  \"edge_count\": "<<width
+                 <<",\n  \"matching_count\": "<<matchings.size()
+                 <<",\n  \"unordered_factorizations\": "<<total
+                 <<",\n  \"signed_wedge_count\": "<<signed_total
+                 <<",\n  \"search_nodes\": "<<nodes
+                 <<",\n  \"elapsed_seconds\": "<<std::setprecision(12)<<sec<<"\n}\n";
+    }
+};
+
+int main(int argc,char**argv) {
+    try {
+        if(argc<2||argc>3) throw std::runtime_error("usage: count_cubic_dlx input.txt [groups]");
+        // Heap allocation keeps the DLX arrays off small process stacks.
+        auto *counter=new Counter;
+        counter->run(argv[1],argc==3?std::stoi(argv[2]):22);
+        delete counter;return 0;
+    } catch(const std::exception&e) {std::cerr<<"ERROR: "<<e.what()<<"\n";return 1;}
+}

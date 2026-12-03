@@ -1,0 +1,1 @@
+n 22 matchings 336 nodes 89904874 complete factorizations 8564818 signed 2690

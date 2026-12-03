@@ -1,0 +1,16 @@
+{
+  "n": 20,
+  "algorithm": "wedge",
+  "edges": 80,
+  "regular_degree": 20,
+  "perfect_matchings": 243,
+  "unordered_decompositions": 78366,
+  "signed_decompositions": -104,
+  "global_sign_P_vs_wedge": -1,
+  "P_at_power_sum": "253021808850370560000",
+  "recursive_calls": 628465,
+  "memo_hits": 23121,
+  "memo_slots": 1048576,
+  "memo_occupied": 417326,
+  "elapsed_seconds": 1.01878
+}

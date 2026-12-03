@@ -1,0 +1,207 @@
+% Invariants of power sums of odd degree and powers of wedge forms. CC0 1.0. Version 1.
+% Mathematics: Claude Opus 5.5 at effort max, 1 December 2026, starting from a theorem of GPT-6 Astra (ChatGPT Pro mode), run ALPOGE_GCT, 21 November 2026 (P-F49, P-F50).
+% Review before the first posting: GPT-6 Astra (OpenAI), ChatGPT Pro mode, 2 December 2026.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\w}{w}
+\newcommand{\EE}{E}
+\title{Invariants of power sums of odd degree and powers of wedge forms, after B\"urgisser and Ikenmeyer}
+\author{}
+\date{Version 1, 2 December 2026 \quad CC0 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent
+Let $D\ge3$ be odd. B\"urgisser and Ikenmeyer showed that the least degree of an $\SL_n$-invariant polynomial on the forms of degree $D$ in $n$ variables that does not vanish on the power sum $X_1^D+\dots+X_n^D$ is $2n$ if $2n\le\binom{2D}D$, and larger than $2n$ otherwise; their proposition does not determine the exact minimum in the second range. We prove that there is such an invariant of degree $2nk$ if and only if the $n$-th power of the alternating $2k$-form $x_1\wedge\dots\wedge x_{2k}$ on $\bigwedge^D\C^{2Dk}$ is not zero (Theorem~\ref{thm:dual}). It follows that the least degree $e_D(n)$ is at least $c_Dn^{D/(D-1)}$ with an explicit $c_D>0$, and at most $n(p-1)$ for every odd prime $p$ with $2^{D-2}(p-1)\ge n$; in particular $e_D(n)\le2^{2-D}n^2+O_D(n^{3/2}\log n)$, with an explicit finite bound from the established Riemann hypothesis, and every multiple of $2n$ beyond $(3\cdot2^{2-D}+o(1))\,n^2$ is the degree of such an invariant (Theorem~\ref{thm:bounds}). For cubic forms $e_3(n)=4n$ for $11\le n\le22$ (Theorem~\ref{thm:cubic}). The upper bound uses the known cases of the conjecture of Alon and Tarsi on Latin squares; if its analogue for Latin cubes and hypercubes holds, then $e_D(n)$ has the order $n^{D/(D-1)}$ of the lower bound. The mathematics was produced by Claude Opus 5.5 at effort max, starting from results of GPT-6 Astra (ChatGPT Pro mode), among them Theorem~\ref{thm:dual} for cubic forms, and revised before posting in a review by GPT-6 Astra (ChatGPT Pro mode); see the end of Section~\ref{sec:results}. No human has checked the paper.
+\end{abstract}
+
+\section{Results}\label{sec:results}
+
+Let $n\ge2$ and $D\ge3$, and let $\w_n=X_1^D+\dots+X_n^D$. B\"urgisser and Ikenmeyer \cite{BI} study the set $\EE_D(n)$ of the degrees $d$ of homogeneous $\SL_n$-invariant polynomials $I$ on $\Sym^D\C^n$ with $I(\w_n)\ne0$, and its least positive element $e_D(n)$. (More generally they do this for every form whose $\SL_n$-orbit is closed; an appropriate power of the determinant character extends regularly from the orbit to its closure \cite[Theorem~3.4 and Section~3.1]{BI}.) The set $\EE_D(n)$ is closed under addition. If $D$ is even, $\EE_D(n)=n\Z_{\ge0}$. For odd $D$ they prove \cite[Proposition~3.24]{BI}: $\EE_D(n)\subset2n\Z$; if $2n\le\binom{2D}D$, then $e_D(n)=2n$; if $2n>\binom{2D}D$, then $e_D(n)>2n$. Related size hypotheses occur when these invariants are used: for example, the orbit-closure separation theorem of Ikenmeyer and Kandasamy assumes $\binom{2(D-1)}{D-1}\ge2(n-1)$ for odd $D$, writing $n$ for their number of variables \cite[Theorem~4.2]{IK}. We treat all $n$. From now on $D\ge3$ is odd.
+
+For $k\ge1$ put $V=\bigwedge^D\C^{2Dk}$. Since elements of odd degree of an exterior algebra anticommute,
+\[
+ q_k(x_1,\dots,x_{2k})=x_1\wedge\dots\wedge x_{2k}\ \in\ \bigwedge\nolimits^{2Dk}\C^{2Dk}=\C
+\]
+is an alternating $2k$-form on $V$, an element of $\bigwedge^{2k}V^*$. Let $\nu_D(k)$ be the largest $n$ for which the $n$-th power $q_k^n\in\bigwedge^{2kn}V^*$ is not zero.
+
+For unit tensors, Amanov and Yeliussizov give an analogous exterior-power criterion and its monotonicity \cite[Theorem~8.4 and Corollary~8.5]{AY}. Their Corollary~8.5 and the proof of Corollary~8.7 also imply $nt\in\EE_D(n)$ whenever $t$ is even, the Latin-square parity difference at order $t$ is nonzero, and $n\le t$: restrict their degree-$nt$ invariant for $\SL_n^D$ to symmetric tensors under the diagonal $\SL_n$; its value on the unit tensor is its value on $\w_n$ and remains nonzero. Thus these results already give $e_D(n)\le(1+o(1))n^2$ using the prime-minus-one cases. Part~(ii) of Theorem~\ref{thm:bounds} improves the admissible range from $n\le t$ to $n\le2^{D-2}t$. Theorem~\ref{thm:dual} concerns symmetric forms and the alternating form $q_k$ on $\bigwedge^D\C^{2Dk}$.
+
+\begin{theorem}\label{thm:dual}
+$2nk\in\EE_D(n)$ if and only if $n\le\nu_D(k)$.
+\end{theorem}
+
+So $e_D(n)=2n\cdot\min\{k:\nu_D(k)\ge n\}$. For $k=1$ the form $q_1$ is the symplectic form on $\bigwedge^D\C^{2D}$, and $\nu_D(1)=\frac12\binom{2D}D$: this is the result of B\"urgisser and Ikenmeyer again. In general $2kn\le\dim V$ is necessary for $q_k^n\neq0$, that is,
+\begin{equation}\label{eq:upper}
+ \nu_D(k)\le\frac1{2k}\binom{2Dk}D=\binom{2Dk-1}{D-1},
+\end{equation}
+and $\nu_D(k+l)\ge\min(\nu_D(k),\nu_D(l))$, since $\EE_D(n)$ is closed under addition. If $2nk\in\EE_D(n)$, then $2n'k\in\EE_D(n')$ for all $n'\le n$.
+
+\begin{theorem}\label{thm:bounds}
+\begin{enumerate}
+\item[(i)] $e_D(n)\ge2nk_0$, where $k_0$ is the least $k$ with $\binom{2Dk-1}{D-1}\ge n$. In particular
+\[
+ e_D(n)\ \ge\ 2n\Bigl(\frac{2\,D!}{(2D)^D}\,n\Bigr)^{1/(D-1)} .
+\]
+\item[(ii)] If $t$ is even and the numbers of even and of odd Latin squares of order $t$ are different, then $\nu_D(t/2)\ge2^{D-2}t$; that is, $nt\in\EE_D(n)$ for all $n\le2^{D-2}t$. This is so if $t+1$ or $t-1$ is an odd prime.
+\item[(iii)] $e_D(n)\le n(p-1)$ for every odd prime $p$ with $2^{D-2}(p-1)\ge n$. Hence $e_D(n)\le\max(2n,2^{3-D}n^2)$ for all $n$, and, more precisely, with $N=\lceil2^{2-D}n\rceil\ge3$,
+\[
+ e_D(n)\le n\left(N+\frac{22}{25}\sqrt{N+1}\log(N+1)\right).
+\]
+Consequently $e_D(n)\le2^{2-D}n^2+O_D(n^{3/2}\log n)$ for $n\to\infty$.
+\item[(iv)] For every $\varepsilon>0$ and all $n\ge n_0(D,\varepsilon)$ the set $\EE_D(n)$ contains all multiples $2nr$ of $2n$ with $r\ge(\frac32+\varepsilon)\,2^{2-D}n$.
+\end{enumerate}
+\end{theorem}
+
+For cubic forms this says $\frac{\sqrt2}3n^{3/2}\le e_3(n)\le(\frac12+o(1))\,n^2$. If the conjecture of Alon and Tarsi \cite{AT} holds for all even orders, (ii) gives $e_D(n)\le2n\lceil n/2^{D-1}\rceil$ and all multiples of $2n$ from there on. B\"urgisser and Ikenmeyer also ask for the least degree $e(D,n)$ of a nonzero invariant of $\SL_n$ on $\Sym^D\C^n$ for odd $D$ \cite[Problem~3.23]{BI}. It is at most $e_D(n)$, so the upper bounds apply to it; and if $e(D,n)=d$ and $m=Dd/n$, an integer by the central scalar action, then $d\le\binom mD$ by \cite[Corollary~7.2]{BI}. Indeed, that corollary bounds the invariant-space dimension by the number of $d$-element sets of $D$-element subsets of $[m]$ with the prescribed incidences. Thus $\binom{m-1}{D-1}\ge n$, and $e(D,n)$ has a lower bound of the same order $n^{D/(D-1)}$.
+
+\begin{theorem}\label{thm:cubic}
+$e_3(n)=2n$ for $2\le n\le10$, and $e_3(n)=4n$ for $11\le n\le22$.
+\end{theorem}
+
+The first statement is that of \cite{BI}; in the second the lower bound is part (i) (or \cite{BI}), and the upper bound is a computation in the exterior algebra of $\bigwedge^3\C^{12}$ (Section~\ref{sec:cubic}). By (i), $e_3(n)\ge4n$ for $11\le n\le55$, $e_3(n)\ge6n$ for $56\le n\le136$, and so on.
+
+\subsection*{What would be optimal}
+A \emph{Latin hypercube} of dimension $D$ and order $t$ is a map $\lambda\colon[t]^D\to[t^{D-1}]$ that is bijective on each of the $Dt$ slices $\{x_c=s\}$; its sign is the product of the signs of these bijections, using the lexicographic order on each slice. For $D=3$ these are the Latin cubes of \cite{BI}, who ask whether for even $t$ the numbers of even and odd Latin cubes of order $t$ are different and verified it for $t=2,4$ \cite[Problem~5.23 and the sentence before it]{BI}; see also \cite[Corollary~7.9 and Proposition~7.14]{AY} and \cite[Section~5]{LZX}, where the corresponding invariants of tensors are studied.
+
+\begin{proposition}\label{prop:cubes}
+If $t$ is even and the numbers of even and of odd Latin hypercubes of dimension $D$ and order $t$ are different, then $\nu_D(t/2)\ge t^{D-1}$. If this holds for a sequence of orders $t$ with bounded quotients, then $e_D(n)$ has the exact order $n^{D/(D-1)}$.
+\end{proposition}
+
+\begin{question}\label{ques:optimal}
+Is there equality in \eqref{eq:upper} for all $k$? Equivalently: is the volume form of $\bigwedge^D\C^{2Dk}$ a nonzero multiple of a power of $q_k$? Equivalently: is the number of $1$-factorizations of the complete $D$-uniform hypergraph on $2Dk$ points, counted with signs, different from $0$? Up to a fixed nonzero normalization factor, this number is the hyperpfaffian of $q_k$ (\cite[Definition~3.4]{Barvinok}, \cite[Proposition~4.1 and the following discussion]{IW}). For $k=1$ the answer is yes, since there is only one $1$-factorization. A positive answer would give $e_D(n)=2nk_0$ for all $n$ in Theorem~\ref{thm:bounds}~(i).
+\end{question}
+
+\subsection*{Who did what, and what was checked}
+In a research run of GPT-6 Astra (ChatGPT Pro mode) of 21 November 2026 Theorem~\ref{thm:dual} was proved for cubic forms, with the interpretation by signed factorizations and the bound \eqref{eq:upper} for $D=3$; moreover it was proved, with Hessians and Glynn's identity, that $n(p-1)\in\EE_3(n)$ for primes $p\equiv1\pmod n$, and that $\EE_3(n)$ contains all large multiples of $2n$, which gives $e_3(n)\le O(n^{6.18})$, and $n^3(\log n)^2$ with the generalized Riemann hypothesis for Dirichlet $L$-functions. The Dirichlet-GRH hypothesis of that earlier estimate is now discharged by Alp\"oge's theorem \cite{Alpoge}; the quadratic bounds here improve that estimate. Claude Opus 5.5 at effort max read the latter proofs on 1 December 2026, found and proved the results above (Theorem~\ref{thm:dual} for all odd degrees, and bounds that use neither Hessians nor primes in progressions modulo $n$), and wrote Version~1 and its programs; that the run had Theorem~\ref{thm:dual} for cubic forms was noticed only then. The research workbench is \url{https://github.com/KokunoYumeto/geometric-complexity-theory-workbench}. The exact programs, specified inputs and execution records for the computations of this revision accompany its source in \texttt{reproducibility/}. No human has checked the paper.
+
+\section{Proof of Theorem \ref{thm:dual}}\label{sec:dual}
+
+Let $m=2Dk$ and $d=2nk$, so that $Dd=nm$. Let $J=(J_1,\dots,J_d)$ be a list of $D$-element subsets of $[m]$ such that every $c\in[m]$ is contained in exactly $n$ of them. View a form $f\in\Sym^D\C^n$ as a symmetric tensor, label the $D$ indices of the $u$-th factor of $f^{\otimes d}$ by the elements of $J_u$, and for every $c\in[m]$ contract the $n$ indices labelled $c$ with the determinant of $\C^n$, the factors being taken in increasing order. The result is an $\SL_n$-invariant polynomial $P_J$ of degree $d$ on $\Sym^D\C^n$. By the first fundamental theorem for $\SL_n$ (in this form, \cite[Remark~3.13]{BI}) the $P_J$ span the invariants of degree $d$: in degree $d$ a full contraction uses $Dd/n=m$ determinants, and it is zero if a factor meets a determinant twice.
+
+Since $\w_n=\sum_ae_a^{\otimes D}$ as a tensor,
+\begin{equation}\label{eq:value}
+ P_J(\w_n)=\sum_{i\colon[d]\to[n]}\ \prod_{c=1}^m\sgn_c(i),
+\end{equation}
+where $\sgn_c(i)$ is the sign of the bijection $\{u:c\in J_u\}\to[n]$ induced by $i$, if it is one, and $0$ otherwise. So $P_J(\w_n)$ is the number of proper colourings with $n$ colours of the edges $J_u$ of an $n$-regular $D$-uniform hypergraph on $m$ points, counted with signs.
+
+Let $\theta_{c,a}$ ($c\in[m]$, $a\in[n]$) be generators of an exterior algebra, and $\Theta=\prod_c\prod_a\theta_{c,a}$. For $J=\{c_1<\dots<c_D\}$ put $\theta_{J,a}=\theta_{c_1,a}\cdots\theta_{c_D,a}$ and $\eta_J=\sum_a\theta_{J,a}$. We compute
+\[
+ \eta_{J_1}\eta_{J_2}\cdots\eta_{J_d}=\sum_{i\colon[d]\to[n]}\theta_{J_1,i(1)}\cdots\theta_{J_d,i(d)}
+\]
+in two ways. Each term is a product of the $mn$ generators $\theta_{c,i(u)}$, $c\in J_u$, ordered by $u$ and then by $c$. Order them by $c$ and then by $u$; the sign of this reordering depends only on $J$. This gives $\prod_c\prod_{u:\,c\in J_u}\theta_{c,i(u)}=\prod_c\sgn_c(i)\,\theta_{c,1}\cdots\theta_{c,n}$. Hence
+\[
+ \eta_{J_1}\cdots\eta_{J_d}=\pm P_J(\w_n)\,\Theta .
+\]
+On the other hand the $\theta_{J,a}$ are odd elements. Sort the factors of the $i$-th term by the value $a=i(u)$; this introduces the sign $\sigma(i)$ of the corresponding shuffle of $[d]$. The term is not zero only if for every $a$ the sets $J_u$ with $i(u)=a$ are disjoint; as $nm=\sum_aD\,|i^{-1}(a)|$ and each summand is at most $m$, they form a partition of $[m]$ into $2k$ sets. With the basis $e_J=e_{c_1}\wedge\dots\wedge e_{c_D}$ of $V$ and $q_k(e_{J_u}:i(u)=a)$ the value at these vectors in increasing order of $u$, we obtain
+\[
+ \eta_{J_1}\cdots\eta_{J_d}=\sum_i\sigma(i)\prod_{a}q_k(e_{J_u}:i(u)=a)\cdot\prod_a\theta_{1,a}\cdots\theta_{m,a},
+\]
+the sum over the maps $i$ all of whose fibres have $2k$ elements. As $q_k$ is an alternating form of even degree, the sum is the value of $q_k^n$ at $(e_{J_1},\dots,e_{J_d})$. Therefore
+\begin{equation}\label{eq:key}
+ P_J(\w_n)=\pm\,q_k^n(e_{J_1},\dots,e_{J_d}),
+\end{equation}
+with a sign that depends only on $J$. A value of $q_k^n$ on basis vectors $e_{J_1},\dots,e_{J_d}$ is zero unless every $c$ lies in exactly $n$ of the $J_u$. So there is an invariant of degree $2nk$ that does not vanish at $\w_n$ if and only if $q_k^n\neq0$, and then $q_k^{n'}\ne0$ for $n'\le n$. \qed
+
+\section{Proof of Theorem \ref{thm:bounds} and Proposition \ref{prop:cubes}}
+
+(i) If $2nk\in\EE_D(n)$, then $n\le\nu_D(k)\le\binom{2Dk-1}{D-1}$ by \eqref{eq:upper}; and $\frac1{2k}\binom{2Dk}D\le\frac{(2Dk)^D}{2k\,D!}$, so $n\le\frac{(2D)^D}{2\,D!}\,k^{D-1}$.
+
+(ii) Let $t\ge2$ be even, $m=Dt$, $k=t/2$, and let the $m$ points be the pairs $(c,s)$ with $c\in[D]$, $s\in\Z/t$. For $\sigma=(\sigma_2,\dots,\sigma_{D-1})\in\{0,1\}^{D-2}$ and $s,u\in\Z/t$ let
+\[
+ J_{\sigma,s,u}=\{(1,s),(2,s+\sigma_2),\dots,(D-1,s+\sigma_{D-1}),(D,u)\},
+\]
+and let $J$ be the list of these $2^{D-2}t^2$ different sets, ordered by $\sigma$, $s$, $u$. Every point lies in $n=2^{D-2}t$ of them. A partition of the points into sets of the list consists of one set $J_{\sigma(s),s,u(s)}$ for each $s$, such that $s\mapsto u(s)$ and $s\mapsto s+\sigma_c(s)$ ($2\le c\le D-1$) are bijections of $\Z/t$. If $\sigma_c(s)=1$ for some $s$, then $s+1$ is the image of $s$, hence not of $s+1$, so $\sigma_c(s+1)=1$; so each $\sigma_c$ is constant. The partitions are therefore the families $\{J_{\sigma,s,u(s)}:s\in\Z/t\}$ with $\sigma$ constant and $u$ a bijection: \emph{sets with different $\sigma$ never occur in one partition.}
+
+Consider a nonzero term of \eqref{eq:value}, and call $i(u)$ the colour of $J_u$. Each colour class is a partition, and the $t^2$ sets with a given $\sigma$ are the union of $t$ classes. So there is a set $C_\sigma$ of $t$ colours for each $\sigma$, and the colour of $J_{\sigma,s,u}$ is $L_\sigma(s,u)$ with a Latin square $L_\sigma$ of order $t$ in the symbols $C_\sigma$. Conversely every choice of a partition of $[n]$ into sets $C_\sigma$ of $t$ elements and of Latin squares $L_\sigma$ gives such a term. Its sign: identify each $C_\sigma$ with $[t]$ by the order, and let $\tau$ be the permutation that lists the $C_\sigma$ one after the other in the order of the $\sigma$. At the point $(c,s')$ with $c<D$ the sets $J_{\sigma,s'-\sigma_c,u}$ (with $\sigma_1=0$) occur in the order of $(\sigma,u)$, and $\sgn_{(c,s')}=\sgn(\tau)\prod_\sigma\sgn(\text{row }s'-\sigma_c\text{ of }L_\sigma)$. At $(D,u)$ the sets occur in the order of $(\sigma,s)$, and the sign is $\sgn(\tau)\prod_\sigma\sgn(\text{column }u\text{ of }L_\sigma)$. In the product over all points $\sgn(\tau)$ occurs $Dt$ times, an even number, and every row of every $L_\sigma$ occurs $D-1$ times, again an even number. Hence
+\[
+ P_J(\w_n)=\frac{n!}{(t!)^{2^{D-2}}}\;A(t)^{2^{D-2}},\qquad A(t)=\sum_L\prod_u\sgn(\text{column }u\text{ of }L),
+\]
+the sum over all Latin squares of order $t$. So $\nu_D(t/2)\ge2^{D-2}t$ if $A(t)\ne0$, which is the assertion of the conjecture of Alon and Tarsi \cite{AT} for the order $t$ (in this form with column signs: \cite[Section~3, Remark on p.~234]{HuangRota}, \cite[Proposition~3.25]{BI}). It is known if $t+1$ is an odd prime (Glynn \cite[Section~3, Theorems~3.1--3.2]{Glynn}) or $t-1$ is one (Drisko \cite[Theorem~9]{Drisko}), and for all even $t\le118$ \cite[Corollary~8.1]{AT26}; the cited proofs for orders $94$ and $118$ are computer-assisted. The following precise coefficient form of Glynn's result is all that is needed below.
+
+\begin{lemma}[Glynn]\label{lem:glynn}
+If $p$ is an odd prime, then $A(p-1)\equiv1\pmod p$.
+\end{lemma}
+\begin{proof}
+This is the ordered-permutation coefficient calculation following Theorem~3.1 in Glynn \cite[Section~3]{Glynn}: $A(t)$ is the coefficient of $\prod_{i,j}X_{ij}$ in $(\det X)^t$, and at $t=p-1$ that coefficient is $1$ modulo $p$.
+\end{proof}
+
+(iii) The first statement is (ii) with $t=p-1$. Let $N=\lceil n/2^{D-2}\rceil$. If $N=1$, take $p=3$. If $N\ge2$, there is a prime $p$ with $N<p<2N$, and $e_D(n)\le n(p-1)\le n(2N-2)<2^{3-D}n^2$. For the quantitative bound, use the Riemann hypothesis, now a theorem of Alp\"oge \cite{Alpoge}. Carneiro, Milinovich and Soundararajan \cite[Theorem~5, p.~5]{CMS}, applied at $x=N+1\ge4$, give a prime
+\[
+ N+1\le p\le N+1+\frac{22}{25}\sqrt{N+1}\log(N+1).
+\]
+This prime is odd and $p-1\ge N\ge2^{2-D}n$, so the first assertion of (iii) gives the displayed finite bound. The asymptotic form follows from $N=2^{2-D}n+O(1)$.
+
+(iv) Let $r\ge(\frac32+\varepsilon)2^{2-D}n$ and $N=2r+3$. By the theorem of Matom\"aki, Maynard and Shao \cite[Theorem~1.1]{MMS} $N=p_1+p_2+p_3$ with primes $p_j\ge N/3-N^{0.56}$, if $N$ is large. For large $n$ one has $2^{D-2}(p_j-1)\ge n$, so $n(p_j-1)\in\EE_D(n)$ by (iii), and the sum of these three degrees is $n(N-3)=2nr$. \qed
+
+\begin{proof}[Proof of Proposition \ref{prop:cubes}]
+Let $J$ be the list of all sets $\{(1,x_1),\dots,(D,x_D)\}$, indexed in lexicographic order by $x\in[t]^D$, in the $Dt$ points $(c,s)$. With $n=t^{D-1}$, the nonzero terms of \eqref{eq:value} are the Latin hypercubes with their signs. So $P_J(\w_n)\ne0$ under the assumption, and $\nu_D(t/2)\ge t^{D-1}$. If this holds for orders $t_1<t_2<\dots$ with $t_{j+1}\le Ct_j$ and $t_{j-1}^{D-1}<n\le t_j^{D-1}$, then $e_D(n)\le nt_j\le Cn^{1+1/(D-1)}$; the lower bound is Theorem~\ref{thm:bounds}~(i).
+\end{proof}
+
+\section{Cubic forms}\label{sec:cubic}
+
+Let $D=3$ and $k=2$, so that $q_2$ is the $4$-form $x_1\wedge x_2\wedge x_3\wedge x_4$ on $\bigwedge^3\C^{12}$. The following $88$ triples of the points $0,1,\dots,9,A,B$ are pairwise different; each of the $22$ groups of four triples is a partition of the twelve points:
+\begin{center}\small\ttfamily
+\begin{tabular}{llll}
+012 368 47A 59B&015 249 36A 78B&017 26B 39A 458&01A 238 457 69B\\
+023 16B 48A 579&024 189 3AB 567&025 16A 348 79B&026 137 49A 58B\\
+035 129 46B 78A&037 169 28A 45B&046 157 2AB 389&047 1AB 235 689\\
+04B 167 259 38A&056 14A 289 37B&05A 149 28B 367&068 14B 239 57A\\
+06A 158 247 39B&078 19A 256 34B&079 128 345 6AB&07B 138 24A 569\\
+089 15B 267 34A&09B 123 467 58A&&
+\end{tabular}
+\end{center}
+They form a $22$-regular hypergraph. It contains $336$ partitions of the twelve points, and it can be decomposed into $22$ partitions in exactly $8\,564\,818$ ways (without regard to the order of the partitions). Counted with their signs these decompositions give $\pm2690$. Hence for the list $J$ of these triples $P_J(\w_{22})=\pm22!\cdot2690\neq0$ (two decompositions that differ by a permutation of the colours have the same sign, since there are twelve points), and $\nu_3(2)\ge22$. By Theorem~\ref{thm:dual}, $4n\in\EE_3(n)$ for $n\le22$; and $2n\notin\EE_3(n)$ for $n\ge11$. This proves Theorem~\ref{thm:cubic}.
+
+The computations of this revision use an exact-cover recurrence with an exterior-shuffle sign, and a separately written dancing-links exact-cover program; both reproduce the displayed count and signed total. The sign identity \eqref{eq:key} was also checked by direct colour enumeration on small hypergraphs, including repeated-edge cases where both sides vanish. For additional completely specified examples, take the first $n$ groups of four triples in the displayed order, reading each table row from left to right. The two exact-cover programs give
+\[
+\begin{array}{c|r|r}
+ n&\text{decompositions}&\text{absolute signed total}\\\hline
+ 11&1&1\\
+ 15&1&1\\
+ 18&149&13\\
+ 20&78\,366&104\\
+ 21&383\,273&599
+\end{array}
+\]
+These specified examples replace auxiliary counts of an earlier, unposted draft, whose smaller hypergraphs were not kept. The programs of the first computation (with the input of the displayed hypergraph) and those of the review, with their full input and output, are kept with the records of the checks of this work (folders \texttt{fork2/} and \texttt{pro\_review\_20261202/}). For $n\le16$ the statement also follows from the count of Latin cubes of order four in \cite[Problem~5.23 and the preceding computation]{BI}, by Proposition~\ref{prop:cubes}.
+
+The review by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 2 December 2026, before the first posting, checked the statements and proofs, independently recomputed the displayed cubic certificate, supplied the specified smaller examples, corrected the antecedent credit and source locators, and added the unconditional quantitative prime-interval bound.
+
+\begin{thebibliography}{99}
+\bibitem{Alpoge} L.~Alp\"oge, theorem on the Riemann hypothesis and the generalized Riemann hypothesis for Dirichlet $L$-functions, 20 November 2026, \url{https://alpo.ge/remark.pdf}; readable formal statements \texttt{RiemannZetaZerosOnLine} and \texttt{DirichletLNonvanishingRightOfHalf} in \url{https://github.com/lsernau/grh-lean}, commit \texttt{72fead102f663d5c7a407964a13dc0cf9d977207}.
+\bibitem{CMS} E.~Carneiro, M.~B.~Milinovich and K.~Soundararajan, \emph{Fourier optimization and prime gaps}, Comment. Math. Helv. \textbf{94} (3) (2019), 533--568; arXiv:1708.04122v2, Theorem~5, p.~5.
+\bibitem{AT} N.~Alon and M.~Tarsi, \emph{Colorings and orientations of graphs}, Combinatorica \textbf{12} (1992), 125--134.
+\bibitem{AT26} N.~Juenemann, \emph{The Alon--Tarsi conjecture at orders 26, 94 and 118}, hexagon:2611.01286v1 (29 November 2026). \url{https://hexagonmath.org/2611.01286v1}.
+\bibitem{AY} A.~Amanov and D.~Yeliussizov, \emph{Fundamental invariants of tensors, Latin hypercubes, and rectangular Kronecker coefficients}, arXiv:2202.11059v2.
+\bibitem{Barvinok} A.~I.~Barvinok, \emph{New algorithms for linear $k$-matroid intersection and matroid $k$-parity problems}, Math. Programming \textbf{69} (1995), 449--470.
+\bibitem{BI} P.~B\"urgisser and C.~Ikenmeyer, \emph{Fundamental invariants of orbit closures}, J. Algebra \textbf{477} (2017), 390--434; arXiv:1511.02927v2.
+\bibitem{Drisko} A.~A.~Drisko, \emph{On the number of even and odd Latin squares of order $p+1$}, Adv. Math. \textbf{128} (1997), 20--35.
+\bibitem{Glynn} D.~G.~Glynn, \emph{The conjectures of Alon--Tarsi and Rota in dimension prime minus one}, SIAM J. Discrete Math. \textbf{24} (2010), 394--399; locators refer to the author manuscript dated 20 January 2010.
+\bibitem{HuangRota} R.~Huang and G.-C.~Rota, \emph{On the relations of various conjectures on Latin squares and straightening coefficients}, Discrete Math. \textbf{128} (1994), 225--236.
+\bibitem{IK} C.~Ikenmeyer and U.~Kandasamy, \emph{Implementing geometric complexity theory: on the separation of orbit closures via symmetries}, STOC 2020, 713--726; arXiv:1911.03990v1.
+\bibitem{IW} C.~Ikenmeyer and M.~Walter, \emph{Hyperpfaffians and geometric complexity theory}, arXiv:1912.09389v2.
+\bibitem{LZX} X.~Li, L.~Zhang and H.~Xia, \emph{Two classes of minimal generic fundamental invariants for tensors}, arXiv:2111.07343v5.
+\bibitem{MMS} K.~Matom\"aki, J.~Maynard and X.~Shao, \emph{Vinogradov's theorem with almost equal summands}, Proc. Lond. Math. Soc. (3) \textbf{115} (2017), 323--347; arXiv:1610.02017v2.
+\end{thebibliography}
+\end{document}

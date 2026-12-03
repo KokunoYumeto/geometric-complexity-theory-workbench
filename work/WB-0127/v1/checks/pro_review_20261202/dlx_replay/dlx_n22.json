@@ -1,0 +1,10 @@
+{
+  "algorithm": "independent DLX, minimum live column, no memoization",
+  "groups": 22,
+  "edge_count": 88,
+  "matching_count": 336,
+  "unordered_factorizations": 8564818,
+  "signed_wedge_count": 2690,
+  "search_nodes": 77949968,
+  "elapsed_seconds": 14.072551724
+}

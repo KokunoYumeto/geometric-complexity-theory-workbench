@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-12-02T16:58:53.685318+00:00",
+  "n": 22,
+  "algorithm": "colour",
+  "input": "first n groups of four triples in cubic_hypergraph.txt",
+  "source_sha256": "72d29910f915c88f1287f04a740135d6d95ede08de01d0e27d6ccffdb2c69f44",
+  "input_sha256": "7b283509679c69ce6a7ec6a69f12094596204c5e72c252c7698a95bd657d5c83",
+  "status": "PASS",
+  "finished_utc": "2026-12-02T17:03:54.980825+00:00",
+  "wall_seconds": 301.295213419995,
+  "exit_code": 0
+}

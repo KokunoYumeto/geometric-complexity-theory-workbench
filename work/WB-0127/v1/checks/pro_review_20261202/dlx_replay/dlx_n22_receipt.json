@@ -1,0 +1,10 @@
+{
+  "n": 22,
+  "started_utc": "2026-12-02T17:08:28.400284+00:00",
+  "finished_utc": "2026-12-02T17:08:42.481070+00:00",
+  "wall_seconds": 14.08085378100077,
+  "exit_code": 0,
+  "source_sha256": "b67d5a9304be89049c7bca14edaa1e5f192a4ef07f83f1c4d35c00cca17388f8",
+  "input_sha256": "7b283509679c69ce6a7ec6a69f12094596204c5e72c252c7698a95bd657d5c83",
+  "executable_sha256": "5b03a4156ebb3f85cd447d17b8056c6a5ca384c5311ee4febbe4e5cf21a78c26"
+}

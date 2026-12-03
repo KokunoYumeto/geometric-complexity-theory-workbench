@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-02T17:07:46.964705+00:00",
+  "source": "review/E_CXA_08_POWERSUMS/next_version/paper.tex",
+  "sha256": "4ede7a4e440699197972f9ff3d668ab258dab51caa15132b4c2f00012a7ec946",
+  "scope": "Cubic table, main counts, revised prefix table, two-program provenance and coefficient-to-theorem implication",
+  "table_tokens": 88,
+  "table_matches_executed_input": true,
+  "outcome": "PASS: reread actual cubic section and prefix table at final hash; all88 tokens and all coefficients match completed executions; updated source locator does not affect checked numeric clauses",
+  "previous_checked_sha256": "f9160b048824d8b86345feeb7962988459774957ae7dcf3d324b186e5fd758b6"
+}

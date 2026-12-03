@@ -1,0 +1,5 @@
+groups=22 edges=88 matching_rows=336
+nodes=16777216 covers=1772065 signed=2629 seconds=2.99637
+nodes=33554432 covers=3592423 signed=-1207 seconds=5.97741
+nodes=50331648 covers=5306325 signed=-925 seconds=9.08858
+nodes=67108864 covers=7233553 signed=6619 seconds=12.0703

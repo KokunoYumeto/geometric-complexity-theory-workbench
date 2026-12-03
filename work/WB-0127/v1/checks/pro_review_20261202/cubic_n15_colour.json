@@ -1,0 +1,16 @@
+{
+  "n": 15,
+  "algorithm": "colour",
+  "edges": 60,
+  "regular_degree": 15,
+  "perfect_matchings": 85,
+  "unordered_decompositions": 1,
+  "signed_decompositions": 1,
+  "global_sign_P_vs_wedge": 1,
+  "P_at_power_sum": "1307674368000",
+  "recursive_calls": 72,
+  "memo_hits": 1,
+  "memo_slots": 1048576,
+  "memo_occupied": 68,
+  "elapsed_seconds": 0.0131343
+}

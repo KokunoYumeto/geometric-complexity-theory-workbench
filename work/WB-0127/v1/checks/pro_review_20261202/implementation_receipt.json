@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-02T16:50:26.558174+00:00",
+  "source": "review/E_CXA_08_POWERSUMS/computations/count_cubic.cpp",
+  "sha256": "63a668b218730837272895e836ab9f1dd202098417822b0c677083694b5451bd",
+  "provenance": "Independent implementation from the submitted formulas, after reading the proof and before opening public workbench code.",
+  "bounded_cache_revision_utc": "2026-12-02T16:54:29.097298+00:00",
+  "bounded_cache_revision_sha256": "4fb3d784665f609881dc2aaec0035def5dffb2a5ce94d6289739bf2d9c46d5c8",
+  "final_source_sha256": "72d29910f915c88f1287f04a740135d6d95ede08de01d0e27d6ccffdb2c69f44",
+  "final_algorithm_change": "Colour pivot minimizes available matchings only among uncovered edges through0; exterior pivot minimizes over all uncovered edges; same exact sign formulas",
+  "final_runs_completed_utc": "2026-12-02T17:03:54.982684+00:00"
+}

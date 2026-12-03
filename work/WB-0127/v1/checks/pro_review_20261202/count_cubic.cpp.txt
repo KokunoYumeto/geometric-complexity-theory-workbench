@@ -1,0 +1,213 @@
+// GPT-6 Astra Pro (OpenAI), 2026-12-02. CC0 1.0.
+// Independently implemented from the submitted formulas, before inspecting
+// public workbench code. Targeted proof/computation audit, not a blind reproof.
+// Compile: g++ -O3 -std=c++20 count_cubic.cpp -o count_cubic
+// Run: count_cubic cubic_hypergraph.txt 22 wedge
+//      count_cubic cubic_hypergraph.txt 22 colour
+//
+// Each algorithm counts unordered exact covers by perfect matchings.
+// "wedge" branches on an uncovered edge with fewest available matchings and
+// computes the exterior shuffle/vertex-permutation sign.
+// "colour" branches only through an uncovered edge containing vertex 0,
+// choosing the one with fewest available matchings, and computes the product
+// of incidence-colour permutation signs directly. Each next matching receives
+// the next colour; the even number of vertices makes colour renaming harmless.
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <chrono>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
+using Mask=unsigned __int128;
+// Small decimal-integer routine: avoids a multiprecision package dependency.
+// The signed count is checked to fit int64_t; multiplying its decimal digits
+// by 2,...,n computes n! times the count without any integer-size limitation.
+static std::string factorial_multiple(std::int64_t value,int n){
+    bool negative=value<0;
+    std::string s=std::to_string(negative?-value:value);
+    std::reverse(s.begin(),s.end());
+    for(int k=2;k<=n;k++){
+        int carry=0;
+        for(char& c:s){int z=(c-'0')*k+carry;c=char('0'+z%10);carry=z/10;}
+        while(carry){s.push_back(char('0'+carry%10));carry/=10;}
+    }
+    std::reverse(s.begin(),s.end());
+    return negative?"-"+s:s;
+}
+static int pop(Mask x) {
+    return std::popcount(static_cast<std::uint64_t>(x))+
+           std::popcount(static_cast<std::uint64_t>(x>>64));
+}
+static int first(Mask x) {
+    auto lo=static_cast<std::uint64_t>(x);
+    return lo?std::countr_zero(lo):64+std::countr_zero(static_cast<std::uint64_t>(x>>64));
+}
+struct Hash {
+    std::size_t operator()(Mask x) const {
+        std::uint64_t a=static_cast<std::uint64_t>(x);
+        std::uint64_t b=static_cast<std::uint64_t>(x>>64);
+        a^=b+0x9e3779b97f4a7c15ULL+(a<<6)+(a>>2);
+        a^=a>>30;a*=0xbf58476d1ce4e5b9ULL;
+        a^=a>>27;a*=0x94d049bb133111ebULL;
+        return static_cast<std::size_t>(a^(a>>31));
+    }
+};
+struct Answer { std::uint64_t count=0; std::int64_t signed_count=0; };
+struct Matching { Mask mask;std::array<int,4> edges;int vertex_sign; };
+struct CacheEntry { Mask key=0; Answer value; };
+
+struct Problem {
+    int n=0,e=0;
+    Mask all=0;
+    std::vector<std::array<int,3>> edges;
+    std::vector<unsigned> vertex_masks;
+    std::vector<Matching> matchings;
+    std::vector<std::vector<int>> by_vertex,by_edge;
+    std::vector<int> zero_edges;
+    std::vector<std::array<Mask,12>> after;
+    // A direct-mapped cache has fixed memory use. Full 128-bit keys are checked,
+    // so overwriting a collision only changes speed, never an answer.
+    static constexpr std::size_t cache_size=1u<<20;
+    std::vector<CacheEntry> memo=std::vector<CacheEntry>(cache_size);
+    std::uint64_t calls=0,hits=0,occupied_cache_entries=0;
+    std::string mode;
+
+    void add_matching(std::vector<int> chosen) {
+        std::sort(chosen.begin(),chosen.end());
+        if(chosen.size()!=4)throw std::runtime_error("matching size");
+        Mask mask=0;std::vector<int> sequence;
+        for(int i:chosen){mask|=Mask(1)<<i;for(int v:edges[i])sequence.push_back(v);}
+        int inv=0;for(int i=0;i<12;i++)for(int j=i+1;j<12;j++)inv+=sequence[i]>sequence[j];
+        Matching a{mask,{chosen[0],chosen[1],chosen[2],chosen[3]},(inv%2)?-1:1};
+        int id=matchings.size();matchings.push_back(a);
+        for(int i:chosen)by_edge[i].push_back(id);
+    }
+    void enumerate_matchings(unsigned covered,std::vector<int>& chosen) {
+        if(covered==4095){add_matching(chosen);return;}
+        int v=std::countr_zero((~covered)&4095u);
+        for(int i:by_vertex[v])if(!(covered&vertex_masks[i])){
+            chosen.push_back(i);enumerate_matchings(covered|vertex_masks[i],chosen);chosen.pop_back();
+        }
+    }
+    explicit Problem(const std::string& path,int rows,std::string algorithm):n(rows),mode(std::move(algorithm)){
+        if(rows<1||rows>22)throw std::runtime_error("rows must be 1..22");
+        std::ifstream input(path);if(!input)throw std::runtime_error("cannot read input");
+        std::string token;
+        for(int i=0;i<4*rows;i++){
+            if(!(input>>token)||token.size()!=3)throw std::runtime_error("missing triple");
+            std::array<int,3>a;
+            for(int j=0;j<3;j++){char c=token[j];a[j]=c<='9'?c-'0':10+c-'A';}
+            if(!(a[0]<a[1]&&a[1]<a[2]&&a[2]<12))throw std::runtime_error("bad triple");
+            edges.push_back(a);vertex_masks.push_back((1u<<a[0])|(1u<<a[1])|(1u<<a[2]));
+        }
+        e=edges.size();all=(Mask(1)<<e)-1;
+        std::unordered_set<unsigned> unique(vertex_masks.begin(),vertex_masks.end());
+        if(unique.size()!=edges.size())throw std::runtime_error("duplicate edge");
+        by_vertex.resize(12);by_edge.resize(e);after.resize(e);
+        for(int i=0;i<e;i++)for(int v:edges[i])by_vertex[v].push_back(i);
+        for(const auto& a:by_vertex)if(a.size()!=static_cast<std::size_t>(n))throw std::runtime_error("not regular");
+        zero_edges=by_vertex[0];
+        for(int i=0;i<e;i++)for(int v=0;v<12;v++){
+            Mask m=0;for(int j:by_vertex[v])if(j>i)m|=Mask(1)<<j;after[i][v]=m;
+        }
+        for(int i=0;i<e;i+=4){
+            unsigned m=0;for(int j=0;j<4;j++){if(m&vertex_masks[i+j])throw std::runtime_error("row overlaps");m|=vertex_masks[i+j];}
+            if(m!=4095)throw std::runtime_error("row not a partition");
+        }
+        std::vector<int> chosen;enumerate_matchings(0,chosen);
+    }
+    int wedge_sign(Mask remaining,const Matching& a) const {
+        int parity=0;
+        for(int j=0;j<4;j++)parity^=(pop(remaining&((Mask(1)<<a.edges[j])-1))-j)&1;
+        return parity?-a.vertex_sign:a.vertex_sign;
+    }
+    int colour_sign(Mask remaining,const Matching& a) const {
+        const Mask used=all^remaining;int parity=0;
+        for(int i:a.edges)for(int v:edges[i])parity^=pop(used&after[i][v])&1;
+        return parity?-1:1;
+    }
+    Answer solve(Mask remaining,int level=0){
+        ++calls;if(!remaining)return {1,1};
+        if(calls%10000000==0)std::cerr<<mode<<" n="<<n<<" calls="<<calls<<" cache_hits="<<hits<<"\n";
+        std::size_t slot=Hash{}(remaining)&(cache_size-1);
+        if(memo[slot].key==remaining){++hits;return memo[slot].value;}
+        std::vector<int> candidates;
+        if(mode=="colour"){
+            std::size_t best=std::numeric_limits<std::size_t>::max();
+            for(int pivot:zero_edges)if(remaining&(Mask(1)<<pivot)){
+                std::vector<int> available;
+                for(int id:by_edge[pivot])if((matchings[id].mask&remaining)==matchings[id].mask)available.push_back(id);
+                if(available.size()<best){best=available.size();candidates=std::move(available);if(best==0)break;}
+            }
+            // Necessary exact feasibility test only: an uncovered edge must
+            // belong to some matching contained in the remaining edge set.
+            for(Mask r=remaining;r;r&=r-1){
+                bool possible=false;
+                for(int id:by_edge[first(r)])if((matchings[id].mask&remaining)==matchings[id].mask){possible=true;break;}
+                if(!possible){candidates.clear();break;}
+            }
+        }else{
+            std::size_t best=std::numeric_limits<std::size_t>::max();
+            for(Mask r=remaining;r;r&=r-1){
+                int pivot=first(r);std::vector<int> available;
+                for(int id:by_edge[pivot])if((matchings[id].mask&remaining)==matchings[id].mask)available.push_back(id);
+                if(available.size()<best){best=available.size();candidates=std::move(available);if(best<=1)break;}
+            }
+        }
+        Answer sum;
+        for(int id:candidates){
+            const auto& a=matchings[id];
+            int sign=mode=="colour"?colour_sign(remaining,a):wedge_sign(remaining,a);
+            Answer sub=solve(remaining^a.mask,level+1);
+            if(std::numeric_limits<std::uint64_t>::max()-sum.count<sub.count)throw std::overflow_error("count");
+            sum.count+=sub.count;
+            // Every unsigned root count in the submitted task is under 10^7;
+            // explicitly guard the signed accumulator rather than assume it.
+            std::int64_t term=sign*sub.signed_count;
+            if((term>0&&sum.signed_count>INT64_MAX-term)||(term<0&&sum.signed_count<INT64_MIN-term))throw std::overflow_error("signed count");
+            sum.signed_count+=term;
+        }
+        if(sum.count>static_cast<std::uint64_t>(INT64_MAX))throw std::overflow_error("signed bound");
+        if(sum.signed_count>static_cast<std::int64_t>(sum.count)||sum.signed_count< -static_cast<std::int64_t>(sum.count))throw std::runtime_error("sign bound");
+        // Memoizing this range avoids retaining millions of trivial tail states.
+        // The choice changes running time only, not the exact recursion.
+        if(pop(remaining)>=12){
+            if(!memo[slot].key)++occupied_cache_entries;
+            memo[slot]={remaining,sum};
+        }
+        return sum;
+    }
+    int global_sign()const{
+        int parity=0;
+        for(int i=0;i<e;i++)for(int j=i+1;j<e;j++)for(int a:edges[i])for(int b:edges[j])parity^=(a>b);
+        parity^=((12*11/2)*(n*(n-1)/2))&1;
+        return parity?-1:1;
+    }
+};
+int main(int argc,char**argv){
+    if(argc!=4){std::cerr<<"usage: count_cubic input.txt n wedge|colour\n";return 2;}
+    try{
+        auto start=std::chrono::steady_clock::now();
+        std::string mode=argv[3];if(mode!="wedge"&&mode!="colour")throw std::runtime_error("algorithm");
+        Problem p(argv[1],std::stoi(argv[2]),mode);Answer a=p.solve(p.all);
+        std::int64_t value=a.signed_count;
+        if(mode=="wedge")value*=p.global_sign();
+        std::string eval=factorial_multiple(value,p.n);
+        double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
+        std::cout<<"{\"n\":"<<p.n<<",\"algorithm\":\""<<mode<<"\",\"edges\":"<<p.e
+                 <<",\"regular_degree\":"<<p.n<<",\"perfect_matchings\":"<<p.matchings.size()
+                 <<",\"unordered_decompositions\":"<<a.count<<",\"signed_decompositions\":"<<a.signed_count
+                 <<",\"global_sign_P_vs_wedge\":"<<p.global_sign()
+                 <<",\"P_at_power_sum\":\""<<eval<<"\",\"recursive_calls\":"<<p.calls
+                 <<",\"memo_hits\":"<<p.hits<<",\"memo_slots\":"<<p.cache_size
+                 <<",\"memo_occupied\":"<<p.occupied_cache_entries
+                 <<",\"elapsed_seconds\":"<<seconds<<"}\n";
+    }catch(const std::exception&e){std::cerr<<e.what()<<"\n";return 1;}
+}

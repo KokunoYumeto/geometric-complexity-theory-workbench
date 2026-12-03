@@ -1,0 +1,6 @@
+wedge n=22 calls=10000000 cache_hits=408587
+wedge n=22 calls=20000000 cache_hits=832056
+wedge n=22 calls=30000000 cache_hits=1255098
+wedge n=22 calls=40000000 cache_hits=1767884
+wedge n=22 calls=50000000 cache_hits=2205136
+wedge n=22 calls=60000000 cache_hits=2604801

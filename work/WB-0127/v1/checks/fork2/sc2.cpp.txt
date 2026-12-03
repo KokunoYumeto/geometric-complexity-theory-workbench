@@ -1,0 +1,31 @@
+// Second program, independent of sc.cpp: counts the 1-factorizations of a regular 3-uniform hypergraph on 12 points by colouring edge by edge through the points
+// (point 0 first: its edges get the colours 0..n-1; then for each colour a perfect matching is completed point by point), sign by the VERTEX rule:
+// the product over the 12 points of the sign of the order of the colours at the point. Claude Opus 5.5 at effort max, 1 Dec 2026.
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+#include <cstdint>
+using namespace std;
+static int n,nE; static vector<int> em; static vector<vector<int>> at(12); static vector<int> col; static long long cnt=0,sg=0,nodes=0;
+static vector<vector<vector<int>>> comp; // comp[i] = matchings (as 3 other edges) containing the i-th edge at point 0
+static vector<vector<uint64_t>> dummy; 
+static uint64_t U[4];
+static inline bool isfree(int e){return !(U[e>>6]>>(e&63)&1);} static inline void flip(int e){U[e>>6]^=1ULL<<(e&63);}
+int psgn(int*a,int m){int s=1; for(int i=0;i<m;i++) for(int j=i+1;j<m;j++) if(a[i]>a[j]) s=-s; return s;}
+static vector<char> done; 
+void rec(int left){
+  nodes++;
+  if(!left){ int s=1; for(int v=0;v<12;v++){ int a[64]; for(int j=0;j<n;j++) a[j]=col[at[v][j]]; s*=psgn(a,n);} cnt++; sg+=s; return; }
+  // choose the colour (edge at point 0) with the fewest available completions
+  int bi=-1,bc=1<<30; 
+  for(int i=0;i<n;i++) if(!done[i]){ int c=0; for(auto&t:comp[i]) if(isfree(t[0])&&isfree(t[1])&&isfree(t[2])) if(++c>=bc) break; if(c<bc){bc=c;bi=i; if(!c) return;} }
+  done[bi]=1; col[at[0][bi]]=bi;
+  for(auto&t:comp[bi]) if(isfree(t[0])&&isfree(t[1])&&isfree(t[2])){ for(int k=0;k<3;k++){flip(t[k]); col[t[k]]=bi;} rec(left-1); for(int k=0;k<3;k++) flip(t[k]); }
+  done[bi]=0;
+}
+int main(){ if(scanf("%d",&n)!=1) return 1; nE=4*n; vector<vector<int>> ed; for(int i=0;i<nE;i++){int a,b,c; if(scanf("%d%d%d",&a,&b,&c)!=3) return 1; vector<int> t={a,b,c}; sort(t.begin(),t.end()); ed.push_back(t);} sort(ed.begin(),ed.end());
+  for(int i=0;i+1<nE;i++) if(ed[i]==ed[i+1]){puts("repeated edge");return 1;}
+  for(int i=0;i<nE;i++){ em.push_back((1<<ed[i][0])|(1<<ed[i][1])|(1<<ed[i][2])); for(int x:ed[i]) at[x].push_back(i);} for(int v=0;v<12;v++) if((int)at[v].size()!=n){puts("not regular");return 1;}
+  col.assign(nE,-1); done.assign(n,0); comp.resize(n);
+  for(int i=0;i<n;i++){ int a=at[0][i]; flip(a); for(int b=0;b<nE;b++) if(!(em[a]&em[b])) for(int c=b+1;c<nE;c++) if(!(em[c]&(em[a]|em[b]))) for(int d=c+1;d<nE;d++) if(!(em[d]&(em[a]|em[b]|em[c]))) comp[i].push_back({b,c,d}); }
+  rec(n); printf("n %d nodes %lld factorizations %lld signed (vertex rule) %lld\n",n,nodes,cnt,sg); }

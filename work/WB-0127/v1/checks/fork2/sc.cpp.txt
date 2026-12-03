@@ -1,0 +1,39 @@
+// signed number of 1-factorizations of a 3-uniform hypergraph on 12 points given as n disjoint perfect matchings (input: n, then 4n triples).
+// Sign of a factorization: shuffle sign of the edge order times the signs of the matchings (exterior algebra rule). Claude Opus 5.5 at effort max, 1 Dec 2026.
+#include <cstdio>
+#include <vector>
+#include <algorithm>
+#include <cstdint>
+#include <cstdlib>
+using namespace std;
+typedef unsigned __int128 u128;
+struct B{uint64_t w[4]; };
+static int nE; static vector<int> em; // edge masks
+struct M{int e[4]; int s;};
+static vector<M> ms; static vector<vector<int>> cont;
+static long long nodes=0, LIM; static long long cnt=0, sg=0;
+static vector<char> used; static vector<int> avail; // avail[m]=number of used edges in m
+static vector<int> cand; // per edge number of available matchings
+static vector<int> chosen;
+int sgnperm(const vector<int>&a){vector<int> p=a; int s=1; for(size_t i=0;i<p.size();i++) while(p[i]!=(int)i){swap(p[i],p[p[i]]); s=-s;} return s;}
+void cover(int m,int d){ for(int k=0;k<4;k++){int e=ms[m].e[k]; used[e]+=d; for(int x:cont[e]){ if(d>0){ if(avail[x]==0) for(int j=0;j<4;j++) cand[ms[x].e[j]]--; avail[x]++; } else { avail[x]--; if(avail[x]==0) for(int j=0;j<4;j++) cand[ms[x].e[j]]++; } } } }
+bool over=false;
+void go(int left){
+  if(over) return; if(++nodes>LIM){over=true;return;}
+  if(left==0){ cnt++; vector<int> seq; int s=1; for(int m:chosen){ for(int k=0;k<4;k++) seq.push_back(ms[m].e[k]); s*=ms[m].s; } s*=sgnperm(seq); sg+=s; return; }
+  int be=-1,bc=1<<30; for(int e=0;e<nE;e++) if(!used[e] && cand[e]<bc){bc=cand[e];be=e; if(bc<=1) break;}
+  if(bc==0) return;
+  vector<int> L; for(int x:cont[be]) if(avail[x]==0) L.push_back(x);
+  for(int x:L){ cover(x,1); chosen.push_back(x); go(left-1); chosen.pop_back(); cover(x,-1); if(over) return; }
+}
+int main(int argc,char**argv){
+  int n; LIM=argc>1?atoll(argv[1]):1000000000LL; if(scanf("%d",&n)!=1) return 1; nE=4*n; vector<vector<int>> ed;
+  for(int i=0;i<nE;i++){int a,b,c; scanf("%d%d%d",&a,&b,&c); vector<int> t={a,b,c}; sort(t.begin(),t.end()); ed.push_back(t);} 
+  sort(ed.begin(),ed.end()); for(auto&t:ed) em.push_back((1<<t[0])|(1<<t[1])|(1<<t[2]));
+  cont.assign(nE,{});
+  for(int a=0;a<nE;a++) for(int b=a+1;b<nE;b++) if(!(em[a]&em[b])) for(int c=b+1;c<nE;c++) if(!(em[c]&(em[a]|em[b]))) for(int d=c+1;d<nE;d++) if(!(em[d]&(em[a]|em[b]|em[c]))){
+    M m; m.e[0]=a;m.e[1]=b;m.e[2]=c;m.e[3]=d; vector<int> v; for(int k=0;k<4;k++) for(int x:ed[m.e[k]]) v.push_back(x); m.s=sgnperm(v); for(int k=0;k<4;k++) cont[m.e[k]].push_back(ms.size()); ms.push_back(m);}  
+  used.assign(nE,0); avail.assign(ms.size(),0); cand.assign(nE,0); for(int e=0;e<nE;e++) cand[e]=cont[e].size();
+  go(n);
+  printf("n %d matchings %zu nodes %lld %s factorizations %lld signed %lld\n",n,ms.size(),nodes,over?"LIMIT":"complete",cnt,sg);
+}
