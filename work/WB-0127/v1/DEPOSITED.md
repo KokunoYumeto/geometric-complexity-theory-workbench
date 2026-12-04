@@ -1,1 +1,2 @@
-Deposited as hexagon:2612.00268, version 1, on 2 December 2026. This folder is not edited any more: a correction is a new version.
+Deposited as hexagon:2612.00268, version 1, on 3 December 2026 (Hexagon's receipt: 2026-12-03 00:15:08 UTC). This folder is not edited any more: a correction is a new version.
+Correction of 4 December 2026: this line said 2 December 2026, the date of the posting plan, though Hexagon received the deposit on 3 December 2026 UTC; this folder's README.md, inside its MANIFEST.sha256 and so left as written, says the same 2 December 2026.
