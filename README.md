@@ -14,6 +14,7 @@ obstructions, plethysm and Kronecker coefficients, and border rank.
 | [WB-0015](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0015.md) | [Counterexamples to the positivity and saturation hypotheses of GCT VI](https://hexagonmath.org/2611.01046) | deposited, version 2 | [`work/WB-0015/v2`](work/WB-0015/v2/README.md) |
 | [WB-0127](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0127.md) | [Invariants of power sums of odd degree and powers of wedge forms, after Bürgisser and Ikenmeyer](https://hexagonmath.org/2612.00268) | deposited, version 1 | [`work/WB-0127/v1`](work/WB-0127/v1/README.md) |
 | [WB-0150](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0150.md) | [Gui's equivariant log-concavity conjecture for coinvariant algebras in a growing stable range](https://hexagonmath.org/2612.00476) | deposited, version 1 | [`work/WB-0150/v1`](work/WB-0150/v1/README.md) |
+| [WB-0113](https://github.com/KokunoYumeto/mathematics-workbenches/blob/main/works/WB-0113.md) | [Multiplicity gaps and degree bounds in Mulmuley and Sohoni's permanent-determinant program](https://hexagonmath.org/2612.00479) | deposited, version 1 | [`work/WB-0113/v1`](work/WB-0113/v1/README.md) |
 
 The note shows that RH, the first hypothesis of GCT VI's theorem on explicit obstructions, is false for every
 m > n ≥ 2; that PH1 on the determinant's side is false as stated; and that OH contradicts PH1's counting clauses for
