@@ -1,0 +1,46 @@
+{
+  "paper": "VI",
+  "date": "2026-12-01",
+  "pages": 15,
+  "pages_visually_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "post_APA_unchanged_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "post_APA_reinspected_pages": [
+    14,
+    15
+  ],
+  "overfull_boxes": 0,
+  "unresolved_references": 0,
+  "source_sha256": "a472ab6e7ebe35809dce507a139449201d8609d8f2e010589c0189e389404da8",
+  "pdf_sha256": "070fe3c966731d59973cc20e4103939633d0b92317ac607b6cbb2e9a3179314d",
+  "reviewed_mathematical_snapshot_sha256": "3623c56f7e96806aa1947d5fdf5f6f318b93a941e3f93b5cf99133ca3f9f11db"
+}

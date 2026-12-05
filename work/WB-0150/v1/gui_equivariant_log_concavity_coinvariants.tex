@@ -1,0 +1,617 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{booktabs,longtable,array,enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Schur}{\mathbb S}
+\newcommand{\workbenchurl}{https://github.com/KokunoYumeto/geometric-complexity-theory-workbench}
+\newcommand{\recordurl}{https://github.com/KokunoYumeto/mathematics-workbenches}
+\title{Gui's equivariant log-concavity conjecture for coinvariant algebras in a growing stable range\thanks{AI-produced. The starting theorem and character argument are by Claude Opus~5.5 (Anthropic) at effort max; the proofs and the text are by a run of GPT-6 Astra (OpenAI, ChatGPT Pro mode), refereed by a separate instance of it; checked before posting by Claude Opus~5.5 at effort max; abstract and opening rewritten by Claude Fable~5.2 (Anthropic) at effort max; see the closing paragraph for who proved, wrote and checked what. No human has checked this text. To the extent that any rights exist in it, they are dedicated to the public domain under CC0~1.0.}}
+\author{}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the coinvariant algebra $R$ of $S_n$ we prove that $R_a\otimes R_b$ contains $R_{a+1}\otimes R_{b-1}$ equivariantly whenever $a\ge b\ge1$ and $a+b\le\lceil n/2\rceil+1$. This is the strong form of Gui's equivariant log-concavity conjecture in a range growing with $n$; Gui proved the first three degrees and their duals. For each irreducible representation the difference of the two multiplicities is a Schur multiplicity in an explicit polynomial representation of $\GL_2$, in a range depending on the second row of its label; an exact formula gives the first term beyond it. The same argument proves total degree $n+r-1$ for $G(r,1,n)$, $r\ge2$, and $n+1$ in type $D_n$. Character calculations identify failures in types $F_4$, $H_3$, and $H_4$; the dihedral failures are due to Gui. The starting proof is by Claude Opus~5.5 (Anthropic) at effort max; the paper was written and independently checked by separate instances of GPT-6 Astra (OpenAI, ChatGPT Pro mode) on 1 December 2026; Claude Fable~5.2 (Anthropic) at effort max rewrote the abstract and the opening; no human has checked it.
+\end{abstract}
+\tableofcontents
+
+\section{The conjecture and the results}
+Gui conjectured that the coinvariant algebra of the symmetric group is equivariantly log-concave, and proved the first three degrees and their duals \citep[Conjecture~1 and Theorem~6]{Gui2022}. We prove the conjecture, in its strong form, in every total degree up to $\lceil n/2\rceil+1$, where $n$ is the number of variables (Theorem~\ref{thm-vi-type-a}). The proof identifies each difference of multiplicities with a multiplicity in an explicit representation of $\GL_2$, and that is where the positivity comes from. This identity is proved in Section~\ref{sec-vi-character}; the last degree of the range, and the first correction term beyond the range of the identity, are in Section~\ref{sec-vi-boundary}. The same identity gives the comparisons in total degree at most $n+r-1$ for the monomial groups $G(r,1,n)$ and at most $n+1$ in type $D_n$ (Theorem~\ref{thm-vi-wreath}, Section~\ref{sec-vi-wreath}). Section~\ref{sec-vi-monotonicity} draws the consequences for monotonicity and for the top degrees, and Section~\ref{sec-vi-computation} records the finite character computations, among them failures of the analogous statement in types $F_4$, $H_3$ and $H_4$. The full conjecture remains open.
+
+Let
+\[
+ R^{A}_n=\C[x_1,\ldots,x_n]/(e_1,\ldots,e_n),
+ \qquad \deg x_i=1,
+\]
+where $e_i$ is the $i$th elementary symmetric polynomial. The symmetric group $S_n$ acts by permuting the variables. All representations and tensor products in this paper are over $\C$, and the group acts diagonally on a tensor product. Write $R_a$ for the degree-$a$ part of a graded representation, setting $R_a=0$ for $a<0$.
+
+For $a\ge b\ge0$ define a virtual representation
+\begin{equation}\label{eq-vi-difference}
+ \Delta_R(a,b)=R_a\otimes R_b-R_{a+1}\otimes R_{b-1}.
+\end{equation}
+It is \emph{effective} if every irreducible multiplicity is nonnegative. By semisimplicity, this is equivalent to an equivariant embedding of the second tensor product into the first. Effectivity for every $a\ge b\ge1$ is strong equivariant log-concavity: iterating these embeddings gives the comparisons between any two pairs with the same sum and the more balanced pair in the target. For $b=0$, effectivity is automatic, but this convention makes the character formulas uniform.
+
+\citet[Conjecture~1 and Theorem~6]{Gui2022} asked for the diagonal comparisons $a=b$ for $R^A_n$ and proved them for $a\le3$, together with the corresponding comparisons at the top of the grading. His Conjecture~7 asks in addition for unimodality of each irreducible multiplicity in those differences. \citet[Conjecture~22]{GuiXiong2024} repeated the coinvariant conjecture after constructing equivariant Lefschetz operators on polynomial and exterior algebras. The quotient by the separate symmetric polynomials in the two alphabets does not preserve those operators automatically. Our argument works instead with the individual multiplicity series of the quotient.
+
+For a partition $\nu\vdash n$, write $[\nu]$ for the corresponding Specht module, put $\kappa=(\nu_2,\nu_3,\ldots)$, and set $\nu_2=0$ when $\nu$ has one row. If $U=\C^2$, put
+\begin{equation}\label{eq-vi-model}
+ \mathcal M_\kappa=
+ \Sym\!\left(\det(U)\otimes\Sym U\right)
+       \otimes\Schur_\kappa(\Sym_+ U),
+ \qquad \Sym_+U=\bigoplus_{j\ge1}\Sym^jU.
+\end{equation}
+The notation $[V:L]$ means the multiplicity of the irreducible representation $L$ in $V$. Each total degree in \eqref{eq-vi-model} is finite dimensional.
+
+\begin{theorem}[The symmetric-group formula]\label{thm-vi-type-a}
+Let $n\ge1$, let $\nu=(\nu_1,\kappa)\vdash n$, and let $a\ge b\ge0$. If $a+b\le n-\nu_2$, then
+\begin{equation}\label{eq-vi-type-a}
+ [\Delta_{R^A_n}(a,b):[\nu]]
+       =[\mathcal M_\kappa:\Schur_{(a,b)}U]\ge0.
+\end{equation}
+Moreover $\Delta_{R^A_n}(a,b)$ is effective whenever
+\begin{equation}\label{eq-vi-uniform-a}
+ a+b\le\lceil n/2\rceil+1.
+\end{equation}
+\end{theorem}
+
+The bound $\nu_2\le\lfloor n/2\rfloor$ gives the range $a+b\le\lceil n/2\rceil$ directly from the identity. Proposition~\ref{prop-vi-extra-degree} proves the additional degree by identifying the only labels that need a correction. In the usual diagonal log-concavity comparison, \eqref{eq-vi-uniform-a} means $2a\le\lceil n/2\rceil+1$. The theorem concerns the \emph{total} tensor-product degree, rather than all individual degrees up to $n/2$. For a label with a shorter second row, \eqref{eq-vi-type-a} applies farther. The full conjecture remains open.
+
+Here is the extension to monomial reflection groups. Let $r\ge2$ and let $G(r,1,n)=\mu_r^n\rtimes S_n$ act on the variables by independent multiplication by $r$th roots of unity and permutation. Its coinvariant algebra is
+\[
+ R^{(r)}_n=
+ \C[x_1,\ldots,x_n]/(e_1(x^r),\ldots,e_n(x^r)).
+\]
+Label its irreducibles by $r$-tuples of partitions
+$\boldsymbol\nu=(\nu^{[0]},\ldots,\nu^{[r-1]})$ of total size $n$, with color $j$ corresponding to the character $\zeta\mapsto\zeta^j$ on the coordinate variables. Empty partitions are permitted. Put $\alpha=\nu^{[0]}$ and $\bar\alpha=(\alpha_2,\alpha_3,\ldots)$. Define
+\begin{align}
+ A_j&=\bigoplus_{\substack{d\ge0\\d\equiv j\ (r)}}\Sym^dU,
+ &A_0^+&=\bigoplus_{k\ge1}\Sym^{kr}U,\label{eq-vi-colored-alphabets}\\
+ \mathcal P_r&=\Sym\!\left(
+       \bigoplus_{k\ge1}\det(U)\otimes\Sym^{kr-2}U\right),
+ &\mathcal M_{\boldsymbol\nu}^{(r)}
+ &=\mathcal P_r\otimes\Schur_{\bar\alpha}(A_0^+)
+       \otimes\bigotimes_{j=1}^{r-1}\Schur_{\nu^{[j]}}(A_j).
+       \label{eq-vi-colored-model}
+\end{align}
+For an empty $\alpha$, set $\bar\alpha=\varnothing$ and $\alpha_2=0$.
+
+\begin{theorem}[Monomial groups and type $D$]\label{thm-vi-wreath}
+For $n\ge1$, $r\ge2$, and $a\ge b\ge0$ with $a+b\le n+r-1$,
+\begin{equation}\label{eq-vi-wreath}
+ [\Delta_{R^{(r)}_n}(a,b):[\boldsymbol\nu]]
+   =[\mathcal M_{\boldsymbol\nu}^{(r)}:\Schur_{(a,b)}U]\ge0.
+\end{equation}
+In particular type $B_n=G(2,1,n)$ satisfies strong equivariant log-concavity in total degree at most $n+1$. For $n\ge4$, the type-$D_n$ coinvariant algebra
+\[
+ R^D_n=\C[x_1,\ldots,x_n]/
+       (e_1(x^2),\ldots,e_{n-1}(x^2),x_1\cdots x_n)
+\]
+satisfies the same comparisons in total degree at most $n+1$.
+\end{theorem}
+
+The two positive results arise from one identity for Schur functions after adjoining the letter $1$. Section~\ref{sec-vi-boundary} also computes the first correction to \eqref{eq-vi-type-a}. In particular a failure of that exact positive formula just beyond its range is not by itself a failure of log-concavity.
+
+\subsection{Relation to other work}
+The representation-stability approach of \citet[Theorem~1.7]{MMPR2023} proves low-degree equivariant log-concavity for several configuration-space representations. \citet[Theorem~1.2 and Corollary~1.3]{Homan2026} strengthens the relevant $\mathrm{FI}^{\sharp}$-module comparisons through total degree $19$. These concern configuration-space cohomology. Neither those spaces nor their gradings are the coinvariant algebra considered here. \citet[Introduction, items (b)--(c)]{Szendroi2026} studies a projective coinvariant algebra and its bigraded character; that algebra is a degeneration of $R^A_n$, whereas our bigrading is on $R^A_n\otimes R^A_n$.
+
+The classical ingredients are the character formula for coinvariant algebras, Schur--Weyl duality, and the alternant definition of Schur functions. Their precise forms are recalled at the points where they enter. Our contribution is the positive $\GL_2$ multiplicity model, its label-dependent truncation range, the monomial-group extension, and the consequences of the determinant factor in that model. Gui already observed the failures for dihedral groups $I_2(m)$, $m\ge4$, including $B_2$ and $G_2$ \citep[\S4.1]{Gui2022}; we do not claim these as new counterexamples.
+
+\subsection{Proof overview}
+The two-variable polynomial ring is the $n$th tensor power of $\Sym U$. Schur--Weyl duality therefore gives the $[\nu]$ multiplicity series as $s_\nu[\Sym U]$. Passing to coinvariants multiplies this series by the two products $\prod_{i=1}^n(1-q^i)$ and $\prod_{i=1}^n(1-t^i)$.
+
+Write $\Sym U=1+\Sym_+U$. Expanding one row of the alternant expresses $s_\nu[1+Y]$ as $\Sym(Y)$ times an alternating sum of Schur functions indexed by partitions obtained by deleting a row and adding one box to every preceding row. The first term has label $\kappa$. Every later term starts after total degree $n-\nu_2$. The two products from the quotient cancel the pure powers of $q$ and $t$ in $\Sym(Y)$; the remaining factors are exactly the character of $\Sym(\det U\otimes\Sym U)$. Thus the truncated multiplicity series is the character of a genuine $\GL_2$ representation. In two variables, the adjacent coefficient difference in \eqref{eq-vi-difference} extracts a Schur multiplicity.
+
+For $G(r,1,n)$ the same argument separates monomials by their total degree modulo $r$. Only color zero contains a constant letter, so only its Schur label requires the row-deletion identity. The omitted terms have total degree at least $n+r$. Type $D$ follows by comparing its last basic invariant with the square of that invariant in type $B$.
+
+\section{The character identity}
+\label{sec-vi-character}
+We work in the completion of the ring of polynomial $\GL_2$ characters by total degree. An alphabet means a multiset of monomial weights, each occurring with a specified nonnegative multiplicity. For an alphabet $Y$ with positive-degree letters, write
+\[
+ H[Y]=\prod_{y\in Y}(1-y)^{-1}=\ch\Sym(Y).
+\]
+Every fixed total-degree coefficient involves finitely many letters. This makes all infinite sums and products below coefficientwise well defined. A Schur function of such an alphabet is the character of the corresponding Schur functor.
+
+\begin{lemma}[Adjoining a constant letter]\label{lem-vi-row-deletion}
+For a partition $\nu$, append infinitely many zero parts and define
+\[
+ \nu^{\langle k\rangle}
+   =(\nu_1+1,\ldots,\nu_{k-1}+1,\nu_{k+1},\nu_{k+2},\ldots)
+       \qquad(k\ge1).
+\]
+Zeros at the end are omitted. For every positive-degree alphabet $Y$,
+\begin{equation}\label{eq-vi-row-deletion}
+ s_\nu[1+Y]=H[Y]\sum_{k\ge1}(-1)^{k-1}
+                            s_{\nu^{\langle k\rangle}}[Y].
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take $Y=(y_1,\ldots,y_m)$ with $m+1\ge\ell(\nu)$. The alternant definition \citep[Chapter~I, (3.1), p.~40]{Macdonald1995} writes $s_\nu(1,y_1,\ldots,y_m)$ as a determinant whose first row consists of ones, divided by
+\[
+ \prod_{i=1}^m(1-y_i)\prod_{1\le i<j\le m}(y_i-y_j).
+\]
+Expand the numerator along its first row. On deleting column $k$, the remaining exponents, in decreasing order, are
+\[
+ \nu_j+m+1-j\quad(j<k),\qquad
+ \nu_{j+1}+m-j\quad(j\ge k).
+\]
+They are the alternant exponents of $\nu^{\langle k\rangle}$ on $m$ variables. Dividing by the remaining Vandermonde gives \eqref{eq-vi-row-deletion}, with $1\le k\le m+1$. The terms with $k>m+1$ vanish on $m$ variables because their labels have more than $m$ rows.
+
+Increase $m$ and substitute any positive-degree alphabet. The identity stabilizes in each degree: indeed
+\[
+ |\nu^{\langle k\rangle}|=|\nu|-\nu_k+k-1\longrightarrow\infty.
+\]
+This proves the completed identity. It also covers $\nu=\varnothing$, when the alternating sum is $\sum_{j\ge0}(-1)^je_j[Y]$.
+\end{proof}
+
+Define the multiplicity series
+\[
+ N_\nu(q,t)=\sum_{a,b\ge0}
+        [R^A_{n,a}\otimes R^A_{n,b}:[\nu]]q^at^b.
+\]
+The two alphabets of coordinate variables form the $S_n$-module $(\Sym U)^{\otimes n}$. Schur--Weyl duality \citep[Chapter~I, Appendix~A, (5.6) and (7.2)]{Macdonald1995} identifies its $[\nu]$ multiplicity space with $\Schur_\nu(\Sym U)$. The equivariant decomposition of the polynomial ring into the coinvariant representation and the invariant polynomial algebra gives
+\begin{equation}\label{eq-vi-multiplicity-series}
+ N_\nu(q,t)=(q;q)_n(t;t)_n\,s_\nu[1+Y],
+ \qquad
+ Y=\sum_{\substack{i,j\ge0\\i+j>0}}q^it^j,
+\end{equation}
+where $(q;q)_n=\prod_{i=1}^n(1-q^i)$. This decomposition and the one-variable graded character are also given explicitly in \citet[\S2, equations~(2.2)--(2.3)]{Gui2022}.
+
+\begin{proposition}[An exact alternating expansion]\label{prop-vi-exact-character}
+Put
+\[
+ P(q,t)=\prod_{i,j\ge1}(1-q^it^j)^{-1},\qquad
+ T_n(q,t)=\prod_{i>n}(1-q^i)^{-1}(1-t^i)^{-1}.
+\]
+Then
+\begin{equation}\label{eq-vi-exact-character}
+ N_\nu(q,t)=P(q,t)T_n(q,t)
+       \sum_{k\ge1}(-1)^{k-1}s_{\nu^{\langle k\rangle}}[Y].
+\end{equation}
+Moreover,
+\[
+ P(q,t)=\ch\Sym(\det(U)\otimes\Sym U).
+\]
+\end{proposition}
+\begin{proof}
+Insert Lemma~\ref{lem-vi-row-deletion} into \eqref{eq-vi-multiplicity-series}. Separate the pure letters $q^i,t^j$ from the mixed letters in $H[Y]$. The first $n$ pure factors cancel, leaving $P T_n$. For each $d\ge0$, the character of $\det U\otimes\Sym^dU$ is
+\[
+ \sum_{i=0}^d q^{i+1}t^{d-i+1}.
+\]
+As $d$ varies, these are precisely all mixed letters $q^it^j$, $i,j\ge1$, each once. Taking the symmetric algebra proves the last assertion.
+\end{proof}
+
+\begin{lemma}[Extracting a two-row multiplicity]\label{lem-vi-gl-two}
+If $F(q,t)$ is the character of a polynomial $\GL_2$ representation with finite-dimensional homogeneous pieces, then, for $a\ge b\ge0$,
+\[
+ [F:\Schur_{(a,b)}U]
+   =[q^at^b]F-[q^{a+1}t^{b-1}]F.
+\]
+Here the notation on the left denotes the multiplicity of the displayed Schur module in the representation with character $F$.
+\end{lemma}
+\begin{proof}
+The character of $\Schur_{(u,v)}U$, $u\ge v$, is
+\[
+ q^ut^v+q^{u-1}t^{v+1}+\cdots+q^vt^u.
+\]
+For $u+v=a+b$, the difference of its two specified coefficients is one if $(u,v)=(a,b)$ and zero otherwise. Sum over the Schur decomposition in that total degree.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm-vi-type-a}]
+The term $k=1$ in \eqref{eq-vi-exact-character} is $s_\kappa[Y]$. Every letter of $Y$ has degree at least one, so a Schur functor with label $\rho$ has no terms below total degree $|\rho|$. For $k\ge2$,
+\[
+ |\nu^{\langle k\rangle}|=n-\nu_k+k-1
+       \ge n-\nu_2+1.
+\]
+Also $T_n-1$ starts in degree $n+1$. Consequently, through degree $n-\nu_2$, the series $N_\nu$ agrees with $P s_\kappa[Y]=\ch\mathcal M_\kappa$. Lemma~\ref{lem-vi-gl-two} now gives \eqref{eq-vi-type-a}. Since $\nu_2\le n/2$, this proves uniform effectivity through $\lceil n/2\rceil$. The additional degree in the theorem is proved in Proposition~\ref{prop-vi-extra-degree}.
+\end{proof}
+
+\begin{example}[The smallest nontrivial comparison]\label{ex-vi-three}
+For $S_3$, the graded pieces of $R^A_3$ are
+\[
+ \mathbf1,\quad [2,1],\quad [2,1],\quad\sgn.
+\]
+Since $[2,1]\otimes[2,1]=\mathbf1\oplus[2,1]\oplus\sgn$, one has
+\[
+ \Delta_{R^A_3}(1,1)=\mathbf1\oplus\sgn.
+\]
+For $\nu=(3)$, the degree-two part of $\mathcal M_\varnothing$ is $\det U$, giving multiplicity one. For $\nu=(2,1)$, the degree-two part of $\mathcal M_{(1)}$ is $\Sym^2U$, giving zero. For $\nu=(1,1,1)$, its degree-two part is $\Lambda^2U$, giving one. This checks both the orientation of the difference and the two-row convention.
+\end{example}
+
+\section{The boundary of the positive formula}
+\label{sec-vi-boundary}
+This section identifies the first correction instead of interpreting the stable bound as a boundary for log-concavity itself. Let $F[d]$ denote the homogeneous total-degree-$d$ part of a series.
+
+\begin{proposition}[The first omitted term]\label{prop-vi-first-correction}
+If $\nu_2>0$ and $d=n-\nu_2+1$, then
+\begin{equation}\label{eq-vi-first-correction}
+ (N_\nu-\ch\mathcal M_\kappa)[d]
+       =-s_{(\nu_1+1,\nu_3,\nu_4,\ldots)}[U].
+\end{equation}
+This is nonzero exactly when $\ell(\nu)\le3$. In that case the positive model overcounts the difference by one at
+\[
+ (a,b)=(\nu_1+1,\nu_3),
+\]
+where $\nu_3=0$ for a two-row label; it agrees at every other pair of total degree $d$.
+For $\nu=(n)$, the first correction occurs in degree $n+1$ and is
+\begin{equation}\label{eq-vi-first-correction-row}
+ (N_{(n)}-P)[n+1]=-qt\,h_{n-1}(q,t).
+\end{equation}
+\end{proposition}
+\begin{proof}
+When $\nu_2>0$, one has $d\le n$, so the pure tail $T_n$ does not contribute in degree $d$. The first omitted label is $\rho=\nu^{\langle2\rangle}$ of size $d$. The least-degree part of $\Schur_\rho(\Sym_+U)$ is $\Schur_\rho U$. Every later label has strictly larger size, since
+\[
+ |\nu^{\langle k+1\rangle}|-|\nu^{\langle k\rangle}|
+       =\nu_k-\nu_{k+1}+1>0.
+\]
+The constant term of $P$ is one, proving \eqref{eq-vi-first-correction}. A Schur functor on $U$ is nonzero precisely for at most two rows. Deleting the second row leaves at most two rows precisely when $\ell(\nu)\le3$. Lemma~\ref{lem-vi-gl-two} gives the assertion about the multiplicity differences.
+
+For $\nu=(n)$, the terms of degree $n+1$ are the tail contribution $q^{n+1}+t^{n+1}$ and the row-deletion contribution $-h_{n+1}(q,t)$. Their sum is $-qt h_{n-1}(q,t)$, as asserted.
+\end{proof}
+
+\begin{proposition}[One additional uniform degree]\label{prop-vi-extra-degree}
+For $n\ge2$, put $d=\lceil n/2\rceil+1$. For every $\nu\vdash n$, both
+\[
+ N_\nu[d]\qquad\text{and}\qquad ((1-qt)N_\nu)[d]
+\]
+are characters of genuine polynomial $\GL_2$ representations. In particular $\Delta_{R_n^A}(a,b)$ is effective for $a+b\le d$. This effectivity statement also holds for $n=1$.
+\end{proposition}
+\begin{proof}
+Here $d\le n$, so the pure tail contributes nothing. Every label except those with $\nu_2=\lfloor n/2\rfloor$ is still covered by the exact positive formula. For those labels, Proposition~\ref{prop-vi-first-correction} subtracts precisely one Schur character. The complete list is
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$n$ & $\nu$ & character subtracted & a positive summand containing it\\
+\midrule
+$2m$ & $(m,m)$ & $\Sym^{m+1}U$ & $\Sym^{m-1}U\otimes\Sym^2U$\\
+$2m+1$ & $(m+1,m)$ & $\Sym^{m+2}U$ & $\Sym^{m-1}U\otimes\Sym^3U$\\
+$2m+1$ & $(m,m,1)$ & $\Schur_{(m+1,1)}U$ & $\Sym^mU\otimes\Sym^2U$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row $m\ge1$. The last column is a direct summand of $\Schur_\kappa(\Sym_+U)[d]$. In the first two rows, select respectively one quadratic or one cubic input and make the other $m-1$ inputs linear. In the last row, the one-box branching rule selects the bottom removable corner of $(m,1)$ for the quadratic input, leaving the row $(m)$ for the linear inputs. This is the Schur branching identity \citep[Chapter~I, (5.9)]{Macdonald1995} applied to $U\oplus\bigoplus_{j\ge2}\Sym^jU$.
+
+Each tensor product contains the subtracted irreducible once: in the first two rows it is the highest-weight summand, and in the last row the two-variable Schur coefficient difference gives multiplicity one for $\Schur_{(m+1,1)}U$. Consequently deleting this summand leaves a genuine representation. Both $P$ and $(1-qt)P$ are genuine characters with constant term one, so the positive summand remains present in either model. The correction at degree $d$ is the same after multiplication by $1-qt$, since all lower-degree errors vanish. This proves both assertions and, by Lemma~\ref{lem-vi-gl-two}, the desired effectivity. For $n=1$, the coinvariant algebra is $\C$ in degree zero and effectivity is immediate.
+\end{proof}
+
+One can obtain a longer label-dependent range without changing the positive model. List the degrees of the monomial basis of $\Sym_+U$ in nondecreasing order:
+\[
+ d_1,d_2,d_3,\ldots=1,1,2,2,2,3,3,3,3,\ldots,
+ \qquad c(\rho)=\sum_i\rho_i d_i.
+\]
+
+\begin{corollary}[A refined label-dependent range]\label{cor-vi-refined-range}
+For every partition $\nu\vdash n$, formula \eqref{eq-vi-type-a} holds whenever
+\[
+ a+b\le\min\{n,\ c(\nu^{\langle2\rangle})-1\}.
+\]
+\end{corollary}
+\begin{proof}
+The semistandard-tableau formula for Schur functions \citep[Chapter~I, (5.12)]{Macdonald1995} shows that the least total degree in $s_\rho[Y]$ is $c(\rho)$. In each column the entries strictly increase, so the entry in row $i$ has degree at least $d_i$; filling every cell of row $i$ with the $i$th letter attains the bound. The partitions $\nu^{\langle k\rangle}$ are nested as $k$ increases, so no later correction begins earlier. The pure tail still starts in degree $n+1$. Apply Proposition~\ref{prop-vi-exact-character} and Lemma~\ref{lem-vi-gl-two}.
+\end{proof}
+
+\section{Monomial reflection groups}
+\label{sec-vi-wreath}
+We now prove Theorem~\ref{thm-vi-wreath}, keeping the color convention explicit. For an irreducible label $\boldsymbol\nu$, let $N_{\boldsymbol\nu}^{(r)}(q,t)$ be its multiplicity series in $R_n^{(r)}\otimes R_n^{(r)}$.
+
+The wreath-product form of Schur--Weyl duality gives
+\begin{equation}\label{eq-vi-wreath-polynomial}
+ N_{\boldsymbol\nu}^{(r)}(q,t)=
+ \prod_{i=1}^n(1-q^{ri})(1-t^{ri})
+ \prod_{j=0}^{r-1}s_{\nu^{[j]}}[A_j].
+\end{equation}
+For clarity, the polynomial tensor space is obtained by assigning a color to each of the $n$ positions according to the total degree modulo $r$. For fixed numbers of each color, its representation is induced from the product of the corresponding colored symmetric groups. Schur--Weyl decomposition within each color gives the product on the right. This is the standard irreducible parametrization of wreath products \citep[Chapter~I, Appendix~B, (9.4)--(9.7), pp.~177--178]{Macdonald1995}. The polynomial ring $\C[x_1,\ldots,x_n]$ is free over $\C[x_1^r,\ldots,x_n^r]$, with basis the monomials whose individual exponents are below $r$. The latter ring is free over its symmetric invariants by the symmetric-group coinvariant decomposition. Thus the invariants $e_i(x^r)$ form a regular sequence. Their degrees are $ri$, and their Koszul factors give the prefactor in \eqref{eq-vi-wreath-polynomial}.
+
+\begin{proposition}[The colored truncation]\label{prop-vi-colored-truncation}
+Let $\alpha=\nu^{[0]}$, $A=|\alpha|$, and
+\[
+ B=\sum_{j=1}^{r-1}j|\nu^{[j]}|,
+ \qquad L=r(A-\alpha_2+1)+B.
+\]
+Then $N_{\boldsymbol\nu}^{(r)}$ and $\ch\mathcal M_{\boldsymbol\nu}^{(r)}$ agree through every total degree strictly smaller than
+\[
+ \min\{L,\ r(n+1)\}.
+\]
+In particular they agree through degree $n+r-1$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem-vi-row-deletion} to $s_\alpha[A_0]=s_\alpha[1+A_0^+]$. The pure $r$-divisible powers cancel against the prefactor in \eqref{eq-vi-wreath-polynomial}. The remaining mixed product is
+\[
+ \prod_{\substack{i,j\ge1\\i+j\equiv0\ (r)}}(1-q^it^j)^{-1}
+       =\ch\mathcal P_r.
+\]
+There is also a pure tail
+$\prod_{i>n}(1-q^{ri})^{-1}(1-t^{ri})^{-1}$, whose first nonconstant degree is $r(n+1)$. The first row-deletion term has label $\bar\alpha$ and gives \eqref{eq-vi-colored-model}. Each omitted color-zero term starts in degree at least $r(A-\alpha_2+1)$, because the letters of $A_0^+$ have degree at least $r$. The other colors contribute degree at least $B$. Later row deletions only increase this lower bound, proving the first assertion. This argument also applies when $\alpha$ is empty.
+
+Since $B\ge n-A$ and $A\ge2\alpha_2$,
+\[
+ L\ge n+(r-1)A-r\alpha_2+r
+       \ge n+(r-2)\alpha_2+r\ge n+r.
+\]
+Also $r(n+1)\ge n+r$ for $n\ge1$, $r\ge2$. The final assertion follows.
+\end{proof}
+
+\begin{proof}[Proof of the monomial-group assertion in Theorem~\ref{thm-vi-wreath}]
+Apply Lemma~\ref{lem-vi-gl-two} to Proposition~\ref{prop-vi-colored-truncation}. The model \eqref{eq-vi-colored-model} is a genuine polynomial $\GL_2$ representation, so every extracted multiplicity is nonnegative.
+\end{proof}
+
+\begin{example}[The first cyclic boundary]\label{ex-vi-cyclic-boundary}
+The uniform identity for monomial groups cannot be extended by one total degree for all $n$. Take $n=1$ and the label consisting of one box in color $1$. Then $R_1^{(r)}=\C[x]/(x^r)$, so $\Delta(r,1)=0$. The proposed model is $\mathcal P_r\otimes A_1$. Its degree-$(r+1)$ part is the sum of $\Sym^{r+1}U$ and $(\det U\otimes\Sym^{r-2}U)\otimes U$. The latter has a single $q^rt$ weight and no $q^{r+1}$ weight, whereas the former contributes equally to both. The model therefore has $\Schur_{(r,1)}U$ multiplicity one. Thus the identity fails at total degree $n+r$, although the actual comparison is still effective.
+\end{example}
+
+\begin{proof}[Proof of the type-$D$ assertion in Theorem~\ref{thm-vi-wreath}]
+Put $p=x_1\cdots x_n$ and
+\[
+ Q=\C[x_1,\ldots,x_n]/(e_1(x^2),\ldots,e_{n-1}(x^2)).
+\]
+These are part of the basic homogeneous invariant sequence, so $p$ is a nonzerodivisor in $Q$. The quotients are $R_n^D=Q/(p)$ and $R_n^{(2)}=Q/(p^2)$. The exact sequence for multiplication by $p$ gives, as graded $B_n$-representations,
+\[
+ [R_n^{(2)}]=[R_n^D]+q^n[\varepsilon\otimes R_n^D],
+\]
+where $\varepsilon$ is the sign of the product of the coordinate signs. For brevity put $B_j=R_n^{(2)}{}_j$ and $D_j=R_n^D{}_j$. Thus $D_j=B_j$ for $j<n$, and
+\[
+ D_j=B_j-\varepsilon B_{j-n}\qquad(n\le j<2n)
+\]
+in the representation ring of $B_n$. Let $b\ge1$ and $a+b\le n+1$. If $a\le n-2$, all four pieces coincide and $\Delta_D(a,b)$ is the restriction of $\Delta_B(a,b)$. If $a=n-1$, then $b=1$ or $2$, and
+\[
+ \Delta_D(n-1,b)=\operatorname{Res}_{D_n}^{B_n}
+       \bigl(\Delta_B(n-1,b)+\varepsilon B_{b-1}\bigr).
+\]
+If $a=n$, then $b=1$, and the two correction terms $\varepsilon B_1$ cancel, giving $\Delta_D(n,1)=\operatorname{Res}\Delta_B(n,1)$. These exhaust the cases with $b\ge1$. Every type-$B$ difference is effective by the monomial-group assertion. The case $b=0$ is effective by definition. This proves the range $n+1$.
+\end{proof}
+
+\section{Monotonicity and the opposite corner}
+\label{sec-vi-monotonicity}
+The positive model contains more information than the signs of adjacent differences. For types $A$ and $B$, it contains a polynomial factor of character $(1-qt)^{-1}$.
+
+\begin{corollary}[Monotonicity of the differences]\label{cor-vi-monotonicity}
+For $\nu\vdash n$ and $a\ge b\ge0$ with $a+b+2\le n-\nu_2$,
+\[
+ [\Delta_{R_n^A}(a+1,b+1):[\nu]]
+       \ge[\Delta_{R_n^A}(a,b):[\nu]].
+\]
+For $n\ge2$, the representation $\Delta_{R_n^A}(a+1,b+1)-\Delta_{R_n^A}(a,b)$ is effective if $a+b+2\le\lceil n/2\rceil+1$. The analogous statement holds for type $B_n$ if $a+b+2\le n+1$, and for type $D_n$ if $a+b+2\le n+1$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq-vi-model}, the summand $\det U\otimes\Sym^0U$ supplies a polynomial generator transforming as $\det U$. Multiplication by this generator embeds $\det U\otimes\mathcal M_\kappa$ into $\mathcal M_\kappa$. Since $\det U\otimes\Schur_{(a,b)}U=\Schur_{(a+1,b+1)}U$, the corresponding multiplicities are weakly increasing. Apply the exact identity in Theorem~\ref{thm-vi-type-a} in both degrees. At the one additional uniform degree, the two-row boundary corrections occur only at pairs with second coordinate zero and cannot affect an upper pair $(a+1,b+1)$. The only three-row correction affects label $(m,m,1)$ at the upper pair $(m+1,1)$. Its lower pair is $(m,0)$, whose multiplicity is zero because $|\kappa|=m+1$; the upper multiplicity is nonnegative by Proposition~\ref{prop-vi-extra-degree}. Thus the uniform monotonicity bound also gains one degree for $n\ge2$. The qualification is necessary: when $n=1$, the comparison from $(0,0)$ to $(1,1)$ would be $0-\mathbf1$. For $r=2$, the $k=1$ summand of \eqref{eq-vi-colored-model} supplies the same determinant generator, giving the type-$B$ assertion. For type $D$, the lower pair has total degree at most $n-1$, so its difference is exactly the restricted type-$B$ difference. At the upper pair the endpoint argument adds either zero, $\varepsilon B_0$, or $\varepsilon B_1$ to the restricted type-$B$ difference. These additions are effective, proving the assertion.
+\end{proof}
+
+Let $M$ be the top degree of the coinvariant algebra: $M=n(n-1)/2$ in type $A$, $M=n^2$ in type $B$, and $M=n(n-1)$ in type $D$. Poincare duality gives $R_{M-j}\cong\det\otimes R_j$ in these real reflection groups; the representations are self-dual. This is the usual graded duality for coinvariants, and for type $A$ it is also equation~(2.4) of \citet{Gui2022}.
+
+\begin{corollary}[Top degrees and the mixed corner]\label{cor-vi-corners}
+In types $A$, $B$, and $D$, put respectively
+\[
+ L=\lceil n/2\rceil+1,\quad n+1,\quad n+1.
+\]
+The difference $\Delta_R(a,b)$ is effective whenever $0\le b\le a\le M$ and either
+\[
+ a+b\ge2M-L\qquad\text{or}\qquad M-a+b\le L.
+\]
+\end{corollary}
+\begin{proof}
+For the first region, dualize both factors. The difference becomes the dual of $\Delta_R(M-b,M-a)$, with the common determinant-square twist, which is trivial. Its total degree is at most $L$.
+
+For the second, put $c=M-a$. Dualizing just the high-degree factor identifies the difference, up to a determinant twist, with
+\[
+ R_c\otimes R_b-R_{c-1}\otimes R_{b-1}.
+\]
+For each irreducible label in type $A$ or $B$, its multiplicity is the coefficient of $q^ct^b$ in $(1-qt)N(q,t)$. In type $B$, and through total degree $\lceil n/2\rceil$ in type $A$, cancel the determinant polynomial factor in the positive model. The remaining character has nonnegative weight coefficients. The extra type-$A$ degree follows from the second assertion of Proposition~\ref{prop-vi-extra-degree}; the case $n=1$ is immediate since $M=0$. This proves effectivity. For type $D$, put $K_D(c,b)=D_cD_b-D_{c-1}D_{b-1}$, and define $K_B$ similarly. We may exchange $c,b$. If either is zero, effectivity is automatic. If both are below $n$, then $K_D=\operatorname{Res}K_B$. With $c+b\le n+1$, the only remaining case is $(c,b)=(n,1)$, where
+\[
+ K_D(n,1)=\operatorname{Res}_{D_n}^{B_n}
+       \bigl(K_B(n,1)-\varepsilon B_1\bigr).
+\]
+The irreducible $B_n$-representation $\varepsilon B_1$ has bipartition $((1),(n-1))$: the coordinate-sign character interchanges the two colors of the natural reflection representation. Its model is $\mathcal P_2\otimes\Sym^{n-1}(A_1)$. After cancelling the determinant factor, $(1-qt)\mathcal P_2$ has no positive term of degree below four. The lowest degree of $\Sym^{n-1}(A_1)$ is $n-1$. Consequently its contribution in total degree $n+1$ is exactly
+\[
+ \Sym^{n-2}U\otimes\Sym^3U.
+\]
+For $n\ge4$, this character has coefficient two at $q^nt$: either the $t$ occurs in the first factor or it occurs in the second. Hence $[K_B(n,1):\varepsilon B_1]=2$. Subtracting one copy leaves an effective representation, and restriction proves the remaining case.
+\end{proof}
+
+\section{Finite character checks and their scope}
+\label{sec-vi-computation}
+The general theorems above have algebraic proofs. The character computations in this section serve two purposes: they check their conventions independently on finite instances, and they exhibit counterexamples to extending equivariant log-concavity to every finite real reflection group.
+
+For a finite real reflection group $W$ on $V$, with invariant degrees $d_1,\ldots,d_\ell$, the graded trace on its coinvariant algebra is
+\begin{equation}\label{eq-vi-character-computation}
+ C_w(z)=\frac{\prod_{i=1}^\ell(1-z^{d_i})}{\det(1-zw\mid V)}.
+\end{equation}
+If $c_j(w)=[z^j]C_w(z)$ and $\chi$ is an irreducible character, the exact difference is
+\begin{equation}\label{eq-vi-inner-product}
+ [\Delta_R(a,b):\chi]=\frac1{|W|}
+ \sum_{\mathcal C}|\mathcal C|\chi(w)
+       \bigl(c_a(w)c_b(w)-c_{a+1}(w)c_{b-1}(w)\bigr),
+\end{equation}
+with one representative $w$ per conjugacy class. All the character values used here are real. The character formula follows from the coinvariant decomposition and the symmetric-power trace identity; it is valid as a polynomial of degree $M=\sum_i(d_i-1)$ \citep[Theorems~A--B, pp.~778--779]{Chevalley1955}.
+
+
+\subsection{Three exceptional counterexamples}
+Put $h_j(w)=\operatorname{tr}(w\mid\Sym^jV)$ and $h_0=1$, where $V$ is the reflection representation. Products of the $h_j$ below are products of characters. Define integral virtual characters
+\begin{align}
+ \eta_{F_4}&=h_2-1,\label{eq-vi-exceptional-characters}\\
+ \eta_{H_3}&=h_4-2h_2+1,\notag\\
+ \eta_{H_4}&=-1+h_8+h_1^2+h_2^2-h_3h_1-h_5h_1-h_6h_2+h_9h_1.\notag
+\end{align}
+
+\begin{proposition}[Exceptional failures]\label{prop-vi-exceptional}
+Each character in \eqref{eq-vi-exceptional-characters} is irreducible. The following tensor-product multiplicities show that ordinary equivariant log-concavity fails in all three types:
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$W$ & $\dim\eta_W$ & $a$ & $[R_a\otimes R_a:\eta_W]$ & $[R_{a+1}\otimes R_{a-1}:\eta_W]$\\
+\midrule
+$F_4$ & 9 & 9 & 102 & 103\\
+$H_3$ & 4 & 7 & 9 & 10\\
+$H_4$ & 16 & 12 & 64 & 65\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus each displayed difference has multiplicity $-1$.
+\end{proposition}
+\begin{proof}
+We give the matrix inputs, recurrences, and integer sums for the finite calculation, so that no character table is required. Put $\phi=(1+\sqrt5)/2$. The Cartan matrices are
+\[
+ C_{F_4}=\begin{pmatrix}2&-1&0&0\\-1&2&-1&0\\0&-2&2&-1\\0&0&-1&2\end{pmatrix},\qquad
+ C_{H_4}=\begin{pmatrix}2&-\phi&0&0\\-\phi&2&-1&0\\0&-1&2&-1\\0&0&-1&2\end{pmatrix},
+\]
+and $C_{H_3}$ is the leading $3\times3$ submatrix of $C_{H_4}$. In the simple-root basis let $s_i$ be the identity matrix with row $i$ replaced by $(\delta_{ij}-C_{ij})_j$. Starting with the identity, repeatedly multiply each matrix on the left by every $s_i$, adding a matrix precisely when its entries have not occurred before. This finite enumeration is closed under all generators and produces respectively $1152$, $120$, and $14400$ matrices. It therefore is the full group in each case.
+
+For an enumerated matrix $A$, write $d_A(z)=\det(1-zA)=\sum_{k=0}^{\ell}d_kz^k$. Its coefficients may be calculated without polynomial factorization by Newton's identities:
+\[
+ d_0=1,\qquad d_k=-\frac1k\sum_{j=1}^k d_{k-j}\operatorname{tr}(A^j).
+\]
+All entries lie in $\mathbb Z[\phi]$; represent them by pairs $(u,v)$, with
+\[
+ (u,v)(u',v')=(uu'+vv',\ uv'+vu'+vv').
+\]
+The divisions in Newton's identities are exact in this ring. The coefficients of $1/d_A(z)$ are $h_0=1$ and
+\[
+ h_d=-\sum_{k=1}^{\min(d,\ell)}d_kh_{d-k}\quad(d\ge1).
+\]
+The invariant degrees are $(2,6,8,12)$, $(2,6,10)$, and $(2,12,20,30)$, respectively. They can be recovered in the same enumeration: for each $d$ through $12$, $10$, or $30$, average $h_d(A)$ over the group. These averages agree with the corresponding coefficients of $\prod_i(1-z^{d_i})^{-1}$. Chevalley's theorem says the invariant algebra is polynomial on exactly $\ell$ generators. Successively subtracting monomials in previously found generators from these averages identifies all $\ell$ degrees by the stated cutoff, and leaves no unlisted generator. If $Q(z)=\prod_i(1-z^{d_i})=\sum_j Q_jz^j$, then
+\[
+ c_d(A)=\sum_{j=0}^dQ_jh_{d-j}(A).
+\]
+These recurrences require only $h_0,\ldots,h_{\max(a+1,9)}$ for the three claims. Evaluating \eqref{eq-vi-exceptional-characters} and adding over the enumerated matrices gives
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$W$ & $\eta_W(1)$ & $\sum_A\eta_W(A)^2$ & $\sum_A\eta_W(A)c_a(A)^2$ & $\sum_A\eta_W(A)c_{a+1}(A)c_{a-1}(A)$\\
+\midrule
+$F_4$&9&1152&117504&118656\\
+$H_3$&4&120&1080&1200\\
+$H_4$&16&14400&921600&936000\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every sum the coefficient of $\phi$ is zero. Each $\eta_W$ is an integral virtual character by its displayed expression in symmetric-power characters. Its norm is one and its dimension is positive, so orthogonality of irreducible characters implies that it is an irreducible character, with positive sign. Dividing the final two columns by $|W|$ proves the proposition. The enumeration, determinant recurrence, and full distribution of determinant polynomials are reproduced by the \emph{Exceptional coinvariant witness} program, available with the other computations through the workbench.
+\end{proof}
+
+\subsection{Finite ranges and exact arithmetic}
+The general formulas have also been compared with independently calculated characters in every degree for $S_n$ with $n\le22$, for $B_n$ with $3\le n\le12$, for $D_n$ with $4\le n\le12$, and for $E_6,E_7,E_8$. No negative adjacent difference occurs in those cases. The dihedral failures $I_2(m)$, $m\ge4$, are the known counterexamples of \citet[\S4.1]{Gui2022}. The type-$A$ positive formula and its first correction were checked for every label with $n\le10$ in the degrees to which their statements apply; the type-$B$ formula was checked for $n\le6$.
+
+Here are the exact inputs and the arithmetic method for these finite assertions. In type $A$, classes are indexed by cycle partitions $\rho$, have size $n!/z_\rho$, where $z_\rho=\prod_j j^{m_j}m_j!$, and have determinant polynomial $\prod_i(1-z^{\rho_i})$ on the permutation representation. The invariant degrees are $1,\ldots,n$. The Murnaghan--Nakayama rule \citep[Chapter~I, \S7, Example~5, p.~117]{Macdonald1995} constructs the character table: for each sequence of border strips of sizes $\rho_i$ ending at $\nu$, sum $(-1)^{\text{sum of strip heights}}$. In type $B$, use signed cycle partitions, with factors $1-z^j$ for positive cycles and $1+z^j$ for negative cycles, and invariant degrees $2,4,\ldots,2n$. The wreath-product character construction is the one in \citet[Chapter~I, Appendix~B, (9.4)--(9.7)]{Macdonald1995}. In type $D$, retain the signed-cycle classes with an even number of negative cycles, and use degrees $2,4,\ldots,2n-2,n$. A split pair of irreducibles has equal multiplicity in these tensor products: the outer automorphism induced by $B_n$ interchanges the pair and preserves every graded piece. Thus their common sum suffices for the sign test. The exceptional class data are those of \citet[\S2]{Geck2012}. Before use, their character orthogonality, integral fake-degree coefficients, and total fake degrees were checked.
+
+For each group, compute $c_d$ from \eqref{eq-vi-character-computation} by the recurrence in the preceding proof, then apply \eqref{eq-vi-inner-product} to every $0\le b\le a\le M$. Integer values were reconstructed from modular products by the Chinese remainder theorem. The bound
+\[
+ \sum_{a,b}[R_a\otimes R_b:\chi]=|W|\chi(1)
+\]
+follows because the ungraded coinvariant representation is regular. It bounds the absolute value of each difference as well. The product of the moduli is chosen greater than $16|W|\max_\chi\chi(1)$, so signed reconstruction is unique. The modular dot products use primes below $2^{21}$ and verify the bound $k(2^{21}-1)^2<2^{53}$, where $k$ is the number of classes. Thus the floating-point dot products in that part of the implementation are exact integer operations; the noncrystallographic calculations instead use pairs in $\mathbb Z[\phi]$ throughout.
+
+One finite check extends to all $n$: every adjacent comparison of total degree at most $20$ is effective for every symmetric group. For $n\le38$, expand the exact formula \eqref{eq-vi-exact-character} through degree $20$, using the Frobenius expansion $s_\nu=\sum_{\rho\vdash|\nu|}\chi^\nu_\rho p_\rho/z_\rho$ \citep[Chapter~I, (7.2) and (7.7)]{Macdonald1995}; every coefficient difference is nonnegative. For $n\ge39$, this follows directly from Theorem~\ref{thm-vi-type-a}. This is a finite consequence with an algebraic stability bound, not a proof of the conjecture in unrestricted degree.
+
+
+\section{What remains open}
+\label{sec-vi-open}
+Gui's conjecture for all degrees, and the strong form away from the ranges above, remain open. The alternating expansion \eqref{eq-vi-exact-character} is exact in every degree, but after the first row-deletion correction it is a virtual character. Its terms do not separately yield a nonnegative Schur expansion. The correction in Proposition~\ref{prop-vi-first-correction} states precisely where the first-term argument stops.
+
+One would also like explicit equivariant injections on the coinvariant tensor products that realize the effective differences. Semisimplicity supplies existence from nonnegative multiplicities, but does not choose a natural map. The $\GL_2$ modules in the theorem are multiplicity models; no global $\GL_2$ action on $R_n^A\otimes R_n^A$ is asserted.
+
+\section{Results not yet established}
+\label{sec-vi-unestablished}
+A natural route to a larger type-$A$ range uses polarized invariant polynomials. Here we state the precise missing assertion, rather than infer an action on the coinvariant tensor product from an action on a related quotient. Put
+\[
+ P_n=\C[x_1,\ldots,x_n,y_1,\ldots,y_n],\qquad
+ p_{a,b}=\sum_{i=1}^n x_i^a y_i^b,
+\]
+and let $C_n$ be the quotient of $P_n$ by all $p_{a,b}$ with $1\le a+b\le n$. This ideal is $\GL_2\times S_n$-stable. Let
+\[
+ T_n^{\mathrm{pol}}=\bigoplus_{j=1}^n\Sym^jU.
+\]
+Sending its monomial basis to the corresponding $p_{a,b}$ defines an algebra homomorphism $\Sym(T_n^{\mathrm{pol}})\to P_n$. Choose a graded $\GL_2\times S_n$-equivariant vector-space section $C_n\to P_n$; such a section exists degree by degree by complete reducibility. Multiplication then defines a surjection
+\begin{equation}\label{eq-vi-missing-factorization}
+ \Sym(T_n^{\mathrm{pol}})\otimes C_n\longrightarrow P_n.
+\end{equation}
+Surjectivity follows by induction on total degree: subtract a representative of the quotient class and express the remainder as a sum of the positive-degree $p_{a,b}$ times polynomials of lower degree.
+
+The unresolved assertion is that \eqref{eq-vi-missing-factorization} is injective through total degree $n$. If it were, the pure invariant factors for $R_n^A\otimes R_n^A$ would cancel, leaving, through that degree, the character
+\[
+ \Sym\!\left(\bigoplus_{j=2}^n\det U\otimes\Sym^{j-2}U\right)
+       \otimes C_n.
+\]
+Taking $S_n$ multiplicity spaces would then prove strong equivariant log-concavity in total degree at most $n$. This consequence is rigorous; injectivity in the indicated truncation is the missing step. Global freeness is impossible in general, because the number $n(n+3)/2$ of proposed polynomial generators exceeds $2n$ for $n\ge2$. This dimension obstruction alone does not settle the truncated assertion.
+
+There is also a concrete obstruction to a simple multiplication construction of Lefschetz maps. For $n=3$, write $u=x_2$, $v=x_3$, so $x_1=-u-v$ and
+\[
+ R_3^A=\C[u,v]/(u^2+uv+v^2,\ v^3).
+\]
+The degree-one basis is $(u,v)$ and the degree-two basis is $(uv,v^2)$. In the induced tensor bases, multiplication by $\Omega=\sum_{i=1}^3x_i\otimes x_i$ from $R_1\otimes R_1$ to $R_2\otimes R_2$ is the matrix
+\[
+ \begin{pmatrix}
+ 2&-1&-1&2\\
+ 1&1&-2&1\\
+ 1&-2&1&1\\
+ 2&-1&-1&2
+ \end{pmatrix}.
+\]
+Its first and fourth rows equal the sum of its second and third rows, and the latter two are independent. Its rank is therefore two, although both spaces have dimension four. This rules out this particular multiplication map as a general Lefschetz isomorphism. It does not rule out other operators or disprove \eqref{eq-vi-missing-factorization} in its proposed truncation.
+
+\section*{Method and availability}
+\emph{Who did what.} This paper is AI-produced. Its starting theorem and character argument were produced by Claude Opus 5.5 (Anthropic), effort max, on 1 December 2026. The proofs and text in this version were developed by GPT-6 Astra (OpenAI), ChatGPT Pro mode, on 1 December 2026. On 4~December~2026 the abstract, the first paragraph of the first section and this section were rewritten by Claude Fable~5.2 (Anthropic) at effort max, without change to any statement or proof.
+
+\emph{Checks.} A separate instance of GPT-6 Astra independently re-proved the main theorems from their statements before reading this paper, and subsequently refereed every argument on the same date. The final check record identifies each mathematical and computational check separately. Before posting, Claude Opus~5.5 (Anthropic) at effort max read the paper, followed the proofs of Sections 2 and 3, and checked with programs of its own, written from the definitions: the identity of Theorem~1.1 and the uniform range for every label with $n\le8$ (803 cases), and the three exceptional failures, with the groups generated from their reflections and $\det(1-zA)$ expanded directly. No human has checked the mathematics.
+
+\emph{Records.} Programs and check records are in the \href{\workbenchurl}{geometric complexity theory workbench}; the index of the records is \href{\recordurl}{Mathematics Workbenches}. Every mathematical argument used to establish a new result is given in this paper. Our text and original programs are dedicated to the public domain under CC0 1.0.
+
+\begin{thebibliography}{8}
+\bibitem[Chevalley(1955)]{Chevalley1955}
+Chevalley, C. (1955). Invariants of finite groups generated by reflections.
+\emph{American Journal of Mathematics, 77}(4), 778--782.
+\url{https://doi.org/10.2307/2372597}
+
+\bibitem[Geck(2012)]{Geck2012}
+Geck, M. (2012). PyCox: Computing with (finite) Coxeter groups and Iwahori--Hecke algebras.
+\emph{LMS Journal of Computation and Mathematics, 15}, 231--256.
+\url{https://doi.org/10.1112/S1461157012001064}
+
+\bibitem[Gui(2022)]{Gui2022}
+Gui, T. (2022). \emph{On the equivariant log-concavity for the cohomology of the flag varieties}
+(arXiv:2205.05408v2). arXiv. \url{https://arxiv.org/abs/2205.05408v2}
+
+\bibitem[Gui and Xiong(2024)]{GuiXiong2024}
+Gui, T., \& Xiong, R. (2024). Equivariant log-concavity and equivariant K\"ahler packages.
+\emph{Journal of Algebra, 657}, 379--401.
+\url{https://doi.org/10.1016/j.jalgebra.2024.05.018}
+
+\bibitem[Homan(2026)]{Homan2026}
+Homan, B. (2026). Equivariant log concavity and the $\mathrm{FI}^{\sharp}$-module structure on
+$H^i(\operatorname{Conf}(n,\mathbb R^d))$.
+\emph{Experimental Mathematics}. Advance online publication.
+\url{https://doi.org/10.1080/10586458.2026.2727478}
+
+\bibitem[Macdonald(1995)]{Macdonald1995}
+Macdonald, I. G. (1995). \emph{Symmetric functions and Hall polynomials} (2nd ed.).
+Oxford University Press.
+
+\bibitem[Matherne et~al.(2023)]{MMPR2023}
+Matherne, J. P., Miyata, D., Proudfoot, N., \& Ramos, E. (2023).
+Equivariant log concavity and representation stability.
+\emph{International Mathematics Research Notices, 2023}(5), 3885--3906.
+\url{https://doi.org/10.1093/imrn/rnab352}
+
+\bibitem[Szendr\H{o}i(2026)]{Szendroi2026}
+Szendr\H{o}i, B. (2026). \emph{The projective coinvariant algebra, Young invariants and bigraded coordinate rings of Segre embeddings}
+(arXiv:2602.15017v1). arXiv. \url{https://arxiv.org/abs/2602.15017v1}
+\end{thebibliography}
+\end{document}
