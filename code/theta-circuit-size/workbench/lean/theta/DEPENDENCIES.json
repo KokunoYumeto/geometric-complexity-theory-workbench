@@ -1,0 +1,453 @@
+{
+  "lean": "leanprover/lean4:v4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib_repository": "https://github.com/leanprover-community/mathlib4",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": "7215e5fd015615b1db13d9b6a126446280f62cce18e31b121f52b2d19c08a1ad",
+  "sources": [
+    {
+      "path": "PEqualNP/Defs.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs.lean",
+      "sha256": "5c1c838c9d27f7d7467e86546f0abd26972fc675a3b9f3d3219937ac5b018e7c",
+      "bytes": 2929
+    },
+    {
+      "path": "PEqualNP/Defs/Classes.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Classes.lean",
+      "sha256": "220a8ab751e1511cb25d116667b37f5d9b462158bbd29816239ffc8376942baf",
+      "bytes": 1547
+    },
+    {
+      "path": "PEqualNP/Defs/MetaComplexityLocal.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MetaComplexityLocal.lean",
+      "sha256": "5b8c9738483588314f326a1493b6037f0651d8532c023e34074492daf8e59c9c",
+      "bytes": 1290
+    },
+    {
+      "path": "PEqualNP/Defs/SharedOr.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SharedOr.lean",
+      "sha256": "f9ca7d7157f40269f8d808198ecbdd78b2888be846d4162a89ac0c8d0bd4c858",
+      "bytes": 7039
+    },
+    {
+      "path": "PEqualNP/Defs/Algebraic.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Algebraic.lean",
+      "sha256": "3a63e982154f8681af693149da8dbef279f62a4943e0b955c11920d9318a0456",
+      "bytes": 3507
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityLin.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityLin.lean",
+      "sha256": "604f32f049e7997416e12e74b59f69a5cefc4e75b17a8dc98592507e505dfaee",
+      "bytes": 3201
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityGeneral.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityGeneral.lean",
+      "sha256": "ff642db2a37bc87554ac4ed2ae39e188402b994e2802f027a37402dcaf6e8529",
+      "bytes": 1368
+    },
+    {
+      "path": "PEqualNP/Defs/TimeAlt.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/TimeAlt.lean",
+      "sha256": "5d2da1d12e0a7d44c1c4407732fa508d1f43d0b4579bb183829c9b02c336fbc6",
+      "bytes": 3881
+    },
+    {
+      "path": "PEqualNP/Defs/MetaComplexityLgp.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MetaComplexityLgp.lean",
+      "sha256": "4c2cc3d969e23835b91ef4f0157c9cc04f4f7bb4bb845059e59193f4b8b65b89",
+      "bytes": 2363
+    },
+    {
+      "path": "PEqualNP/Defs/BinaryCircuit.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/BinaryCircuit.lean",
+      "sha256": "a0a4f237ff5e7167ebb59fa94cfbfad38f5f8ded3fb3feab83847c174dfb443b",
+      "bytes": 2551
+    },
+    {
+      "path": "PEqualNP/Defs/Pebble.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Pebble.lean",
+      "sha256": "0c829c5a69bcd5913773e96c049f51dde15fd0824bd518c2c5953d34d9ecd847",
+      "bytes": 6568
+    },
+    {
+      "path": "PEqualNP/Defs/PendantBit.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/PendantBit.lean",
+      "sha256": "267f0b189b7bc05f3b5fe8a149bce6224a40228be906073d8980e6ccbe785683",
+      "bytes": 3308
+    },
+    {
+      "path": "PEqualNP/Defs/MetaComplexity.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MetaComplexity.lean",
+      "sha256": "863a9682c4e45a88aa71112f51d40cd2e308d2790acbcbcc4cf388cc8e8ce303",
+      "bytes": 5744
+    },
+    {
+      "path": "PEqualNP/Defs/Subdivision.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Subdivision.lean",
+      "sha256": "6f0a74735a03585203ce3ea9cbb775de1541e340402bb2fffec47a57628fb6fa",
+      "bytes": 4162
+    },
+    {
+      "path": "PEqualNP/Defs/MinimumComplex.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MinimumComplex.lean",
+      "sha256": "980c89ecb3c28a4f9f1824e29ebe78c618f0470260ac6e0fb0b62c03dea85b43",
+      "bytes": 9008
+    },
+    {
+      "path": "PEqualNP/Defs/CarriedProduct.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/CarriedProduct.lean",
+      "sha256": "8cae3a5378c009b0c1f4baa661614641f4a12315199516fd82a2b8bc0736960d",
+      "bytes": 6837
+    },
+    {
+      "path": "PEqualNP/Defs/MetaComplexityLgpMono.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MetaComplexityLgpMono.lean",
+      "sha256": "dfecf7726cea5a2adbf2976c6e4aac2a4fe5c968713ba6ec84b267753b55c969",
+      "bytes": 2703
+    },
+    {
+      "path": "PEqualNP/Defs/LineDegree.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/LineDegree.lean",
+      "sha256": "449b9eb5ea17a6f07de797b624416a83905fa3c0b1fe7caebfa93f10204d32d0",
+      "bytes": 5354
+    },
+    {
+      "path": "PEqualNP/Defs/PebbleThreeWay.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/PebbleThreeWay.lean",
+      "sha256": "b701ed632d54f57d008ca8ed91fc8a9019b723ce6d9ce52a11d9455bf476932b",
+      "bytes": 2745
+    },
+    {
+      "path": "PEqualNP/Defs/Gct.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Gct.lean",
+      "sha256": "d22dbd99d0ac0f2cda45ce451f76c9b566bcea76a1cea4d4329f22e604d1259d",
+      "bytes": 4871
+    },
+    {
+      "path": "PEqualNP/Defs/PencilGate.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/PencilGate.lean",
+      "sha256": "f8f4bfab335c6b1838f7a0445d5e2894f1beffdb4e582a13f8c48b3438a3e822",
+      "bytes": 5335
+    },
+    {
+      "path": "PEqualNP/Defs/CoLevel.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/CoLevel.lean",
+      "sha256": "3328702382ce9669fb8ecaca328dede73e77841c79d03db3c72a84a4d536c7e0",
+      "bytes": 3557
+    },
+    {
+      "path": "PEqualNP/Defs/TopFormNames.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/TopFormNames.lean",
+      "sha256": "da3fbcf03e2ed9c772ea58a955e4c902ce3b298b65a3cd3c730aca9da68486c3",
+      "bytes": 4709
+    },
+    {
+      "path": "PEqualNP/Defs/SingleLevel.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SingleLevel.lean",
+      "sha256": "1ff7e0b70672dada573be86883d773db03ef9ba186e9ef8cafd2b26a71e35ee8",
+      "bytes": 5910
+    },
+    {
+      "path": "PEqualNP/Defs/MetaComplexitySparse.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MetaComplexitySparse.lean",
+      "sha256": "198cf3b6a21934e3f6a028a24465be3655917afe5d113d78e901d444cdd565b5",
+      "bytes": 1867
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityMoment.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityMoment.lean",
+      "sha256": "855f693d735c73d2c82b9615afe5807cea2c358eb05bdc094f231d6f0548e69d",
+      "bytes": 1972
+    },
+    {
+      "path": "PEqualNP/Defs/SearchRUP.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SearchRUP.lean",
+      "sha256": "c522125ff2f8bbd9da3b3c88fa6dc6fca64c5174a12761b3d418e0f15a4186b6",
+      "bytes": 2126
+    },
+    {
+      "path": "PEqualNP/Defs/Search.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Search.lean",
+      "sha256": "2df0484c0554e95c92bcedd7af3c3db95aa944d894dfe7c59bf6589d7c1368e5",
+      "bytes": 6490
+    },
+    {
+      "path": "PEqualNP/Defs/BicliqueBlockCost.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/BicliqueBlockCost.lean",
+      "sha256": "36f84880055a5ab87a000e9c1c5880a290444df8066e8fb9d9a8a0c3b4d065ce",
+      "bytes": 5023
+    },
+    {
+      "path": "PEqualNP/Defs/DeMorganFormula.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/DeMorganFormula.lean",
+      "sha256": "b90d4e2b0289f04d29dc060aae514a81fb84933e88727b24ee0b8a45ddd0b100",
+      "bytes": 2044
+    },
+    {
+      "path": "PEqualNP/Defs/Peelable.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Peelable.lean",
+      "sha256": "15da5d0963895fd6a750ed94ec8d6a339cf513319554de97af2207c77db74359",
+      "bytes": 5121
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityBit.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityBit.lean",
+      "sha256": "d2c3fc8944fef34cef7374ae28482b7ac4ab93b3c171066504b44824d043e62b",
+      "bytes": 2043
+    },
+    {
+      "path": "PEqualNP/Defs/RiffleRank.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/RiffleRank.lean",
+      "sha256": "a43edc0c5d5e2fb75251499571cff0738a44ebb4976d1e2c8d4a3e7ebe856d02",
+      "bytes": 2333
+    },
+    {
+      "path": "PEqualNP/Defs/NestedCoverCircuit.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/NestedCoverCircuit.lean",
+      "sha256": "caee1d86e772be38b0354924e9ebb682285f602b4946b1592fd661fd2fe69571",
+      "bytes": 14532
+    },
+    {
+      "path": "PEqualNP/Defs/MetaComplexityTypedRank.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MetaComplexityTypedRank.lean",
+      "sha256": "647c4a5ab173710cfcfa214c93b97b536bafaefed6b763f5de38f1d80c07ceba",
+      "bytes": 2796
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityRestrict.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityRestrict.lean",
+      "sha256": "715d5a762de5070e3f916a4a9f8ce56d00a1f4635ba53cceafdf2c2bf84d26fc",
+      "bytes": 1563
+    },
+    {
+      "path": "PEqualNP/Defs/SearchSoS.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SearchSoS.lean",
+      "sha256": "f32e0efdba1c089bab61de243ad1a4a57450c2936765a3fbfcf490ceb126c796",
+      "bytes": 3554
+    },
+    {
+      "path": "PEqualNP/Defs/SyntacticMultilinear.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SyntacticMultilinear.lean",
+      "sha256": "877c72a533d80347c87172af97bdf5b9b44522ff412a98fa1254a1c2e4f52997",
+      "bytes": 5505
+    },
+    {
+      "path": "PEqualNP/Defs/NewLowMerge.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/NewLowMerge.lean",
+      "sha256": "004c63f6904523f378e082ddfa8f3410d853c6c14936e8d74dd448846187e47a",
+      "bytes": 6242
+    },
+    {
+      "path": "PEqualNP/Defs/AffinePlane.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/AffinePlane.lean",
+      "sha256": "cdbe8c67613572eba45565d50202ecb7ebecaf642b61b0e092e876d8888bf553",
+      "bytes": 4328
+    },
+    {
+      "path": "PEqualNP/Defs/AndCountCircuit.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/AndCountCircuit.lean",
+      "sha256": "4e9aa467f041254025f1d29d39b5f21dcc4bf31adb64de2e7d3d7fd36bd02530",
+      "bytes": 6282
+    },
+    {
+      "path": "PEqualNP/Defs/BlindGate.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/BlindGate.lean",
+      "sha256": "7534d95a3bd426e6ab5f5dc9d29dd3b506066ec1f80789757958cd22a7aca6e1",
+      "bytes": 4722
+    },
+    {
+      "path": "PEqualNP/Defs/CircuitLowerBounds.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/CircuitLowerBounds.lean",
+      "sha256": "695e454d3e424e2cae4fa4677741681eac11de0462d0d9bc087a0e6a6ba03f69",
+      "bytes": 9816
+    },
+    {
+      "path": "PEqualNP/Defs/LiteralPartition.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/LiteralPartition.lean",
+      "sha256": "8debc712188d003ed6509057c32b78050f9ff23a9384f81d26921afaff202e5e",
+      "bytes": 3345
+    },
+    {
+      "path": "PEqualNP/Defs/MetaComplexityCoverCircuit.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MetaComplexityCoverCircuit.lean",
+      "sha256": "12a24fd2e1bbbb286158d9906e3812214b2f117e1c6e9fcc3447862ed5328792",
+      "bytes": 2677
+    },
+    {
+      "path": "PEqualNP/Defs/CircuitMoves.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/CircuitMoves.lean",
+      "sha256": "9862024b5fc02e2d15fb22ddb9d5a5f71fe9f604987fd13320ca0d3484d098ec",
+      "bytes": 7198
+    },
+    {
+      "path": "PEqualNP/Defs/SearchQTree.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SearchQTree.lean",
+      "sha256": "4c88e466ebe9e50a5e3ea445342ff3f50e449613f37049ea6f2b55e4fb8f1814",
+      "bytes": 1615
+    },
+    {
+      "path": "PEqualNP/Defs/NotBracket.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/NotBracket.lean",
+      "sha256": "f4ace03906af002637aade284753b90fea5c8363810789f9cd8de7aaba53f6bc",
+      "bytes": 9470
+    },
+    {
+      "path": "PEqualNP/Defs/MergeCost.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MergeCost.lean",
+      "sha256": "b7fe6f0890bd9fb410deffee1061c84136687d607a568a9c61cc0b0ab5375f1d",
+      "bytes": 6619
+    },
+    {
+      "path": "PEqualNP/Defs/SearchQSyn.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SearchQSyn.lean",
+      "sha256": "9959ea8d5b748655c601de262a62ec0bbbdc6821e74d3bbb79800e0199314105",
+      "bytes": 2726
+    },
+    {
+      "path": "PEqualNP/Defs/LowMerge.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/LowMerge.lean",
+      "sha256": "b8e828a85f6f9cdb8b4990e842f68ea4fb63aaf14cf203174627de8ac1eb9d3b",
+      "bytes": 6706
+    },
+    {
+      "path": "PEqualNP/Defs/SharingOrder.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SharingOrder.lean",
+      "sha256": "8cec9187c49ed60098f5a32fb6f4828a20adc2a7721dcc85ad0bdd6c4138250c",
+      "bytes": 5830
+    },
+    {
+      "path": "PEqualNP/Defs/PairShadow.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/PairShadow.lean",
+      "sha256": "9fd38beeebdcf33af3bb4f577939284804183d5735a105810d81c869f4188ec7",
+      "bytes": 4634
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityResK.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityResK.lean",
+      "sha256": "d2bff56173acbbf1614de283852124d3d86c7f46bc4f818d2beac4a58dfd5145",
+      "bytes": 3908
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityLift.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityLift.lean",
+      "sha256": "1c034d015d0409802e3ce9caf384f6cfe7c19c624f86a879b410c51f3b4b44e4",
+      "bytes": 2510
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityLinK.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityLinK.lean",
+      "sha256": "9b6a214c2fa7265ed8d7762a3dc6b65223c404e5a992941006307d021277e856",
+      "bytes": 5226
+    },
+    {
+      "path": "PEqualNP/Defs/TopForm.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/TopForm.lean",
+      "sha256": "8a8ddba048b66d46a1bdf0a3e8aaedfad821b582149544bfd1ff49f970ad7058",
+      "bytes": 9634
+    },
+    {
+      "path": "PEqualNP/Defs/MetaComplexityMinimal.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/MetaComplexityMinimal.lean",
+      "sha256": "d2d1cce5cd4a6b25815147cdf37d09436c2b50e6a528bb4b4bb687b6f4ffaabc",
+      "bytes": 2068
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexity.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexity.lean",
+      "sha256": "c75fde5933550d478fe76a0e5d2153f886f1c919e2c2823b68a5426211797784",
+      "bytes": 3652
+    },
+    {
+      "path": "PEqualNP/Defs/CoverPromise.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/CoverPromise.lean",
+      "sha256": "4552f288f2ec1eb23c4fded9b5d553e5699b8bdea84a91868dc12aac33759772",
+      "bytes": 4166
+    },
+    {
+      "path": "PEqualNP/Defs/BorrowedCoverCircuit.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/BorrowedCoverCircuit.lean",
+      "sha256": "5da8d25976b06d2a8bbaa4f1ab90ed5213b20ea2a4368fe9ce11c46f94a21a1a",
+      "bytes": 9157
+    },
+    {
+      "path": "PEqualNP/Defs/CleanedNonEdge.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/CleanedNonEdge.lean",
+      "sha256": "cb630025b0d4e63bd69e3fce4063920330c455bef9128795aeddab92b96b0f88",
+      "bytes": 10712
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityPC.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityPC.lean",
+      "sha256": "f37a64e23b632d3d6ca475b2d3c93f7631094b8168d3c4c48a4722bc9b89ac16",
+      "bytes": 4232
+    },
+    {
+      "path": "PEqualNP/Defs/Oracle.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Oracle.lean",
+      "sha256": "d2076f5c6fc5c856873b02c221a89f8500cb57f786e345443fe6146c175c0bb9",
+      "bytes": 4539
+    },
+    {
+      "path": "PEqualNP/Defs/NotPremium.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/NotPremium.lean",
+      "sha256": "bac93600efc00f7c4ef38aee4d695ded8d5aae5090a5d5ce56b49158ff2c8c66",
+      "bytes": 7844
+    },
+    {
+      "path": "PEqualNP/Defs/ProofComplexityChain.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/ProofComplexityChain.lean",
+      "sha256": "e1387200ea3cd269d1db5ed89780b894d9d3a863592586afef86d95a7d1b9c8c",
+      "bytes": 4401
+    },
+    {
+      "path": "PEqualNP/Defs/Expanders.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Expanders.lean",
+      "sha256": "345e1da8e8d1fda03b0a0220736f528b6567d83461309614c2793da3a2ac44e4",
+      "bytes": 3461
+    },
+    {
+      "path": "PEqualNP/Defs/EdgeOwnership.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/EdgeOwnership.lean",
+      "sha256": "0322df743719c32de60a30b67ae1b9eab7996392e6928581c1b4b25dcb083d97",
+      "bytes": 7399
+    },
+    {
+      "path": "PEqualNP/Defs/SearchQ.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SearchQ.lean",
+      "sha256": "27b64f54c1e91bffceb571025c33f7e2375d0085be47a8872b1d69596cc62d69",
+      "bytes": 6331
+    },
+    {
+      "path": "PEqualNP/Defs/InvisibleWire.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/InvisibleWire.lean",
+      "sha256": "1ae5ae6aab8fe392058177c399c08346b27d9c81dd8b7b48937fdfb3b8b4d133",
+      "bytes": 3075
+    },
+    {
+      "path": "PEqualNP/Defs/SearchCP.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/SearchCP.lean",
+      "sha256": "783773afbadd94bcb9f7c4bc82cd79d1defea4c2dfb13f381c5f9352674fe49f",
+      "bytes": 4531
+    },
+    {
+      "path": "PEqualNP/Defs/Base.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Defs/Base.lean",
+      "sha256": "6b010a3577605e43ecd3f9121c1c2d0cfa82d8cfeb204c89a2c23154bc166e04",
+      "bytes": 3989
+    },
+    {
+      "path": "PEqualNP/Outside/L_meta_615.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/554253c04c90db722fc689346a6947081d8c4dbc/lean/PEqualNP/Outside/L_meta_615.lean",
+      "sha256": "88a84586961ee935dbc1c85c8d79360d7ce1049df596df4fe8e0e548d7a7b995",
+      "bytes": 106692
+    },
+    {
+      "path": "PEqualNP/Outside/L_meta_1549.lean",
+      "url": "https://raw.githubusercontent.com/brilliant-hq/pequalnp-proofs/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Outside/L_meta_1549.lean",
+      "sha256": "35c4f530e1a2de8712f2fb7efe6aa29efbc0ca0da62cb65a3c5fc8eb7cc89724",
+      "bytes": 322455
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+/workspace/scratch/4146cedf6a01/deliverable/workbench/lean/theta/ThetaDecision.lean:87:37: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [last, lastb] at order
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'ClosingTheta.not_hasCircuitSize_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClosingTheta.cover_from_groups' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,25 @@
+{
+  "date_utc": "2026-11-26T18:53:00Z",
+  "theorem": "ClosingTheta.not_hasCircuitSize_seventeen",
+  "statement": "\u00ac PEqualNP.MetaComplexity.HasCircuitSize 12 ClosingTheta.thetaF 17",
+  "source": "workbench/lean/theta/ThetaDecision.lean",
+  "source_sha256": "7215e5fd015615b1db13d9b6a126446280f62cce18e31b121f52b2d19c08a1ad",
+  "lean_version": "Lean 4.36.0",
+  "lean_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axioms_for": [
+    "ClosingTheta.not_hasCircuitSize_seventeen",
+    "ClosingTheta.cover_from_groups"
+  ],
+  "source_log": "workbench/records/theta/formal_compile_final.log",
+  "contains_sorry": false,
+  "contains_unproved_lower_bound_hypothesis": false,
+  "scope": "literal project HasCircuitSize lower bound; upper bound and general family not formalized in this file",
+  "dependency_build": "both imported outside proof modules rebuilt from the hash-pinned Lean sources; imported project definitions rebuilt; Mathlib official cache at pinned commit"
+}
