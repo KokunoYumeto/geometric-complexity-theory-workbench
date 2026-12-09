@@ -1,0 +1,14 @@
+{
+  "name": "independent_binary_pure",
+  "command": [
+    "/tmp/a3_07_verifier_chmveuoq/independent",
+    "pure",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/independent_binary_pure.json"
+  ],
+  "started_utc": "2026-12-09T16:15:24.326744+00:00",
+  "finished_utc": "2026-12-09T16:15:24.427004+00:00",
+  "elapsed_seconds": 0.1002750930001639,
+  "exit_code": 0,
+  "stdout": "pure rank 441 coefficient_nonzeros 1 matrix_nonzeros 441 bound 1\n",
+  "stderr": ""
+}

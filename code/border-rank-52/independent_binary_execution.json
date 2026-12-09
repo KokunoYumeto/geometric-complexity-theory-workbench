@@ -1,0 +1,44 @@
+[
+  {
+    "command": [
+      "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209_work/A3-07/independent_binary",
+      "pure",
+      "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/independent_binary_pure.json"
+    ],
+    "started_utc": "2026-12-09T16:03:51.130935+00:00",
+    "finished_utc": "2026-12-09T16:03:51.394272+00:00",
+    "elapsed_seconds": 0.263330200999917,
+    "exit_code": 0,
+    "stdout": "pure rank 441 coefficient_nonzeros 1 matrix_nonzeros 441 bound 1\n",
+    "stderr": "",
+    "source_sha256": "a01afed4c593797bc40b324469d44b9759e2b6303df670f69301e99642f8b35a"
+  },
+  {
+    "command": [
+      "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209_work/A3-07/independent_binary",
+      "zero",
+      "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/independent_binary_zero.json"
+    ],
+    "started_utc": "2026-12-09T16:03:51.395385+00:00",
+    "finished_utc": "2026-12-09T16:03:51.660948+00:00",
+    "elapsed_seconds": 0.2655745719985134,
+    "exit_code": 0,
+    "stdout": "zero rank 0 coefficient_nonzeros 0 matrix_nonzeros 0 bound 0\n",
+    "stderr": "",
+    "source_sha256": "a01afed4c593797bc40b324469d44b9759e2b6303df670f69301e99642f8b35a"
+  },
+  {
+    "command": [
+      "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209_work/A3-07/independent_binary",
+      "full",
+      "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/independent_binary_full.json"
+    ],
+    "started_utc": "2026-12-09T16:03:51.661513+00:00",
+    "finished_utc": "2026-12-09T16:04:01.897657+00:00",
+    "elapsed_seconds": 10.23669589200108,
+    "exit_code": 0,
+    "stdout": "full rank 22666 coefficient_nonzeros 4444 matrix_nonzeros 1959804 bound 52\n",
+    "stderr": "",
+    "source_sha256": "a01afed4c593797bc40b324469d44b9759e2b6303df670f69301e99642f8b35a"
+  }
+]

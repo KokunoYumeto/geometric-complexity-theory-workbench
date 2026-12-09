@@ -1,0 +1,16 @@
+{
+  "name": "mod3_zero",
+  "command": [
+    "/tmp/a3_07_verifier_chmveuoq/modular",
+    "3",
+    "permanent",
+    "zero",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/mod3_zero.json"
+  ],
+  "started_utc": "2026-12-09T16:13:47.346729+00:00",
+  "finished_utc": "2026-12-09T16:13:47.383443+00:00",
+  "elapsed_seconds": 0.03673366400107625,
+  "exit_code": 0,
+  "stdout": "permanent F3 coefficients 0 rank 0 cost 441 bound 0\n",
+  "stderr": ""
+}

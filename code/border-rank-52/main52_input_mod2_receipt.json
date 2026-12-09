@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209_work/A3-07/input_modular",
+    "2",
+    "permanent"
+  ],
+  "started_utc": "2026-12-09T16:01:28.079115+00:00",
+  "finished_utc": "2026-12-09T16:01:38.446509+00:00",
+  "elapsed_seconds": 10.367393954998988,
+  "exit_code": 0,
+  "stdout": "permanent F2 coefficients 4444 rank 22666 cost 441 bound 52\n",
+  "stderr": "",
+  "source_sha256": "3cec03ca206954a3642ce8ef70a800966104b357a2a20aa1b292a4e9ed783a50"
+}

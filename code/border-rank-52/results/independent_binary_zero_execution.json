@@ -1,0 +1,14 @@
+{
+  "name": "independent_binary_zero",
+  "command": [
+    "/tmp/a3_07_verifier_chmveuoq/independent",
+    "zero",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/independent_binary_zero.json"
+  ],
+  "started_utc": "2026-12-09T16:15:24.427505+00:00",
+  "finished_utc": "2026-12-09T16:15:24.543260+00:00",
+  "elapsed_seconds": 0.11576709600012691,
+  "exit_code": 0,
+  "stdout": "zero rank 0 coefficient_nonzeros 0 matrix_nonzeros 0 bound 0\n",
+  "stderr": ""
+}

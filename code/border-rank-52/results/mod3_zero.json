@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "kind": "permanent",
+  "mode": "zero",
+  "prime": 3,
+  "dimension": 25088,
+  "coefficient_nonzeros": 0,
+  "matrix_nonzeros": 0,
+  "rank": 0,
+  "pure_cost": 441,
+  "bound": 0,
+  "original_rows": [],
+  "pivot_columns": []
+}

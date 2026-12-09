@@ -1,0 +1,16 @@
+{
+  "name": "main52_mod2_permanent",
+  "command": [
+    "/tmp/a3_07_verifier_chmveuoq/modular",
+    "2",
+    "permanent",
+    "full",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/main52_mod2_permanent.json"
+  ],
+  "started_utc": "2026-12-09T16:12:39.790995+00:00",
+  "finished_utc": "2026-12-09T16:12:57.784774+00:00",
+  "elapsed_seconds": 17.99381080800049,
+  "exit_code": 0,
+  "stdout": "permanent F2 coefficients 4444 rank 22666 cost 441 bound 52\n",
+  "stderr": ""
+}

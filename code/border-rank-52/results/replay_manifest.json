@@ -1,0 +1,250 @@
+{
+  "status": "PASS",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_sha256": {
+    "modular_certificate.cpp": "7156d290aed04e18c487731967835165b10a70c8a5b103fb525d50eb01e1ef2f",
+    "integral_certificate.py": "72fefe4ea1254b956bc0ee2a01455b6f770bd0cfc14e5042273d87f4229a1b02",
+    "double_koszul_binary_independent.cpp": "a01afed4c593797bc40b324469d44b9759e2b6303df670f69301e99642f8b35a",
+    "small_exact_controls.py": "3e3a62ea55fce99fa40c5f2e7024d1215a51fe155994de26a7f5a6e1face5c98",
+    "replay.py": "2987b7eeb77e21a2051ee4adb64aa996014109b28411a96d03ae55b3369e62d1"
+  },
+  "commands": [
+    {
+      "name": "compile_modular",
+      "command": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/modular_certificate.cpp",
+        "-o",
+        "/tmp/a3_07_verifier_chmveuoq/modular"
+      ],
+      "started_utc": "2026-12-09T16:12:37.405238+00:00",
+      "finished_utc": "2026-12-09T16:12:38.770485+00:00",
+      "elapsed_seconds": 1.3652663560005749,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "compile_independent",
+      "command": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/double_koszul_binary_independent.cpp",
+        "-o",
+        "/tmp/a3_07_verifier_chmveuoq/independent"
+      ],
+      "started_utc": "2026-12-09T16:12:38.770864+00:00",
+      "finished_utc": "2026-12-09T16:12:39.790333+00:00",
+      "elapsed_seconds": 1.0194842189994233,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "main52_mod2_permanent",
+      "command": [
+        "/tmp/a3_07_verifier_chmveuoq/modular",
+        "2",
+        "permanent",
+        "full",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/main52_mod2_permanent.json"
+      ],
+      "started_utc": "2026-12-09T16:12:39.790995+00:00",
+      "finished_utc": "2026-12-09T16:12:57.784774+00:00",
+      "elapsed_seconds": 17.99381080800049,
+      "exit_code": 0,
+      "stdout": "permanent F2 coefficients 4444 rank 22666 cost 441 bound 52\n",
+      "stderr": ""
+    },
+    {
+      "name": "main52_mod3_determinant",
+      "command": [
+        "/tmp/a3_07_verifier_chmveuoq/modular",
+        "3",
+        "determinant",
+        "full",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/main52_mod3_determinant.json"
+      ],
+      "started_utc": "2026-12-09T16:12:39.791395+00:00",
+      "finished_utc": "2026-12-09T16:13:47.298947+00:00",
+      "elapsed_seconds": 67.50755286700041,
+      "exit_code": 0,
+      "stdout": "determinant F3 coefficients 5040 rank 22560 cost 441 bound 52\n",
+      "stderr": ""
+    },
+    {
+      "name": "main52_mod3_permanent",
+      "command": [
+        "/tmp/a3_07_verifier_chmveuoq/modular",
+        "3",
+        "permanent",
+        "full",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/main52_mod3_permanent.json"
+      ],
+      "started_utc": "2026-12-09T16:12:57.785226+00:00",
+      "finished_utc": "2026-12-09T16:14:05.300398+00:00",
+      "elapsed_seconds": 67.5151930459997,
+      "exit_code": 0,
+      "stdout": "permanent F3 coefficients 6144 rank 22666 cost 441 bound 52\n",
+      "stderr": ""
+    },
+    {
+      "name": "mod3_pure",
+      "command": [
+        "/tmp/a3_07_verifier_chmveuoq/modular",
+        "3",
+        "permanent",
+        "pure",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/mod3_pure.json"
+      ],
+      "started_utc": "2026-12-09T16:13:47.299427+00:00",
+      "finished_utc": "2026-12-09T16:13:47.346409+00:00",
+      "elapsed_seconds": 0.04699807599899941,
+      "exit_code": 0,
+      "stdout": "permanent F3 coefficients 1 rank 441 cost 441 bound 1\n",
+      "stderr": ""
+    },
+    {
+      "name": "mod3_zero",
+      "command": [
+        "/tmp/a3_07_verifier_chmveuoq/modular",
+        "3",
+        "permanent",
+        "zero",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/mod3_zero.json"
+      ],
+      "started_utc": "2026-12-09T16:13:47.346729+00:00",
+      "finished_utc": "2026-12-09T16:13:47.383443+00:00",
+      "elapsed_seconds": 0.03673366400107625,
+      "exit_code": 0,
+      "stdout": "permanent F3 coefficients 0 rank 0 cost 441 bound 0\n",
+      "stderr": ""
+    },
+    {
+      "name": "main44_determinant",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/integral_certificate.py",
+        "determinant",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/main44_determinant.json"
+      ],
+      "started_utc": "2026-12-09T16:13:47.383772+00:00",
+      "finished_utc": "2026-12-09T16:15:11.888447+00:00",
+      "elapsed_seconds": 84.50468726600047,
+      "exit_code": 0,
+      "stdout": "0 (-1, 2, 4) 31 0 1 {} 31\n1 (-1, 3, 3) 63 0 1 {} 63\n2 (-1, 4, 2) 32 0 0 {} 32\n3 (0, 1, 4) 108 0 0 {} 108\n4 (0, 2, 3) 477 28 9 {3: 31} 505\n5 (0, 3, 2) 488 20 1 {} 508\n6 (0, 4, 1) 108 0 0 {} 108\n7 (1, 0, 4) 111 3 1 {} 114\n8 (1, 1, 3) 859 123 1 {} 982\n9 (1, 2, 2) 1571 430 27 {3: 433} 2001\n10 (1, 3, 1) 861 122 3 {3: 123} 983\n11 (1, 4, 0) 113 1 5 {5: 1} 114\n12 (2, -1, 4) 31 3 1 {} 34\n13 (2, 0, 3) 560 94 1 {} 654\n14 (2, 1, 2) 1915 524 27 {3: 522} 2437\ndeterminant uniform rank 17348 cost 400 bound 44\n",
+      "stderr": ""
+    },
+    {
+      "name": "main44_permanent",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/integral_certificate.py",
+        "permanent",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/main44_permanent.json"
+      ],
+      "started_utc": "2026-12-09T16:14:05.300771+00:00",
+      "finished_utc": "2026-12-09T16:15:24.326271+00:00",
+      "elapsed_seconds": 79.02551838199906,
+      "exit_code": 0,
+      "stdout": "0 (-1, 2, 4) 31 0 1 {} 31\n1 (-1, 3, 3) 63 0 1 {} 63\n2 (-1, 4, 2) 32 0 0 {} 32\n3 (0, 1, 4) 108 0 0 {} 108\n4 (0, 2, 3) 446 59 3 {3: 62} 505\n5 (0, 3, 2) 468 40 1 {} 508\n6 (0, 4, 1) 108 0 0 {} 108\n7 (1, 0, 4) 97 17 1 {} 114\n8 (1, 1, 3) 839 143 1 {} 982\n9 (1, 2, 2) 1496 505 1 {} 2001\n10 (1, 3, 1) 882 101 1 {} 983\n11 (1, 4, 0) 109 5 5 {5: 5} 114\n12 (2, -1, 4) 28 6 3 {3: 8} 34\n13 (2, 0, 3) 530 124 9 {3: 126} 654\n14 (2, 1, 2) 1867 572 1 {} 2439\npermanent uniform rank 17352 cost 400 bound 44\n",
+      "stderr": ""
+    },
+    {
+      "name": "independent_binary_full",
+      "command": [
+        "/tmp/a3_07_verifier_chmveuoq/independent",
+        "full",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/independent_binary_full.json"
+      ],
+      "started_utc": "2026-12-09T16:15:11.888754+00:00",
+      "finished_utc": "2026-12-09T16:15:27.443828+00:00",
+      "elapsed_seconds": 15.555090644998927,
+      "exit_code": 0,
+      "stdout": "full rank 22666 coefficient_nonzeros 4444 matrix_nonzeros 1959804 bound 52\n",
+      "stderr": ""
+    },
+    {
+      "name": "independent_binary_pure",
+      "command": [
+        "/tmp/a3_07_verifier_chmveuoq/independent",
+        "pure",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/independent_binary_pure.json"
+      ],
+      "started_utc": "2026-12-09T16:15:24.326744+00:00",
+      "finished_utc": "2026-12-09T16:15:24.427004+00:00",
+      "elapsed_seconds": 0.1002750930001639,
+      "exit_code": 0,
+      "stdout": "pure rank 441 coefficient_nonzeros 1 matrix_nonzeros 441 bound 1\n",
+      "stderr": ""
+    },
+    {
+      "name": "independent_binary_zero",
+      "command": [
+        "/tmp/a3_07_verifier_chmveuoq/independent",
+        "zero",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/independent_binary_zero.json"
+      ],
+      "started_utc": "2026-12-09T16:15:24.427505+00:00",
+      "finished_utc": "2026-12-09T16:15:24.543260+00:00",
+      "elapsed_seconds": 0.11576709600012691,
+      "exit_code": 0,
+      "stdout": "zero rank 0 coefficient_nonzeros 0 matrix_nonzeros 0 bound 0\n",
+      "stderr": ""
+    },
+    {
+      "name": "small_exact",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/small_exact_controls.py",
+        "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/small_exact_results.json"
+      ],
+      "started_utc": "2026-12-09T16:21:29.537438+00:00",
+      "finished_utc": "2026-12-09T16:21:29.691180+00:00",
+      "elapsed_seconds": 0.15374689400050556,
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"PASS\",\n  \"python\": \"3.12.16\",\n  \"python_flint\": \"0.9.0\",\n  \"source_sha256\": \"3e3a62ea55fce99fa40c5f2e7024d1215a51fe155994de26a7f5a6e1face5c98\",\n  \"projected_nonzeros\": {\n    \"permanent_mod2\": 4444,\n    \"permanent_mod3\": 6144,\n    \"determinant_mod2\": 4444,\n    \"determinant_mod3\": 5040\n  },\n  \"ceilings\": [\n    {\n      \"p\": 2,\n      \"q\": 5,\n      \"dimension\": 25088,\n      \"pure_cost\": 441,\n      \"symmetry_rank_ceiling\": 22680,\n      \"largest_bound\": 52\n    },\n    {\n      \"p\": 3,\n      \"q\": 4,\n      \"dimension\": 62720,\n      \"pure_cost\": 1225,\n      \"symmetry_rank_ceiling\": 57624,\n      \"largest_bound\": 48\n    }\n  ],\n  \"propagation\": {\n    \"44\": {\n      \"5\": 115,\n      \"6\": 415,\n      \"7\": 1268,\n      \"8\": 4943,\n      \"9\": 15990,\n      \"10\": 63618,\n      \"11\": 213858,\n      \"12\": 854190\n    },\n    \"52\": {\n      \"5\": 115,\n      \"6\": 415,\n      \"7\": 1276,\n      \"8\": 4951,\n      \"9\": 15990,\n      \"10\": 63618,\n      \"11\": 213858,\n      \"12\": 854190\n    }\n  },\n  \"direct_four_seed\": {\n    \"44\": {\n      \"4\": 44,\n      \"5\": 68,\n      \"6\": 268,\n      \"7\": 1268,\n      \"8\": 4943,\n      \"9\": 15919,\n      \"10\": 44143,\n      \"11\": 108943,\n      \"12\": 245068\n    },\n    \"52\": {\n      \"4\": 52,\n      \"5\": 76,\n      \"6\": 276,\n      \"7\": 1276,\n      \"8\": 4951,\n      \"9\": 15927,\n      \"10\": 44151,\n      \"11\": 108951,\n      \"12\": 245076\n    }\n  },\n  \"nine_dimensional\": {\n    \"rank_ceiling\": 41508,\n    \"pure_cost\": 784,\n    \"largest_bound\": 53\n  },\n  \"negative_controls\": {\n    \"zeroed_minor_rejected\": true,\n    \"signs_distinct_mod3\": true,\n    \"bound53_rejected\": true\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "result_sha256": {
+    "compile_independent_execution.json": "482dbbafd926b2eda1bef5887ae149dfc436436ddc267f22ee9b652233aec456",
+    "compile_modular_execution.json": "5930a4b0f9e2e5bd68fc75112cb94f4ea9679346e047add5878da9ca9c8b97ab",
+    "compiler_version_execution.json": "2c0022a5cde2c8dd86cdb286aeb8c625345709ee06ab2b98289e735789940f28",
+    "independent_binary_full.json": "890d76840503a6c38ce50d6d9e683a2db024e1465be44b3752016f2bfcb2c44d",
+    "independent_binary_full_execution.json": "41bccefc143d195a5be8055ef72f1927708976341220617e73b67e664dbd2346",
+    "independent_binary_pure.json": "7a323175c43cbd235ebf614d3bdcb2699bb30e5e436430f78024ccf95249713a",
+    "independent_binary_pure_execution.json": "e7c8fd3544b9227a8199f025d3aefe79cbc3969cf15005c3af7bcbc52cc6f6db",
+    "independent_binary_zero.json": "5ce49e340fa8d0b5fbad1fa37cd318e8e5d39f8b66bf45e33b89b4f1ff1560ce",
+    "independent_binary_zero_execution.json": "8c6af7d1905f2903aefd4b96482d0488926f4fbaa139405c360cbb27f3eb49c5",
+    "main44_determinant.json": "0ccff2cd3260fafbbfbf1b1a9a30a346e85fb156fae5aa0c96b4bcd1cceae9e0",
+    "main44_determinant_execution.json": "33667f7267dbe94be2b59f1455f19ff9b72dd5b36be1adefe2a9a38d4159bc9e",
+    "main44_permanent.json": "0919955f42e4ec07c66f78f6ad3565705df94a2c7d1a0f381e33ee59c5f0ad80",
+    "main44_permanent_execution.json": "dfac6081950a0ff2e9563582f520e1df70e7b3e9ad5037144b3479a559ddcf33",
+    "main52_mod2_permanent.json": "8993382e861fff938b37dfbbf345ceca0d2c2dd4752f16fdd8f551de6a88b600",
+    "main52_mod2_permanent_execution.json": "1c5fc56f970abebfd5e6a3b717368fc7b6f904d162ca23de649762458710f87b",
+    "main52_mod3_determinant.json": "af48d68b882f03d8da30ea449a627e2ca34f398812d03c0ba76c06daa2931b42",
+    "main52_mod3_determinant_execution.json": "ece61feb04386bf9e1c591c7eb4a3ff95478b24079c90e24480fa550f21cbc87",
+    "main52_mod3_permanent.json": "54f8948503635ae4d29ad4f76b7bd6b9f97277350f0ce17e40d51544ba8690df",
+    "main52_mod3_permanent_execution.json": "4b5c8439c37a6699e3535352c9edc099cd5e2ec350cfc0ff8f645b872f6bf358",
+    "mod3_pure.json": "1e7e476436a8c152b9bcef2efc9714a12d445b718048d3b6c61245330d777e27",
+    "mod3_pure_execution.json": "3b385a3181a2121683de4752713d628aea4e9091d668ddb5a8e5531b42419e55",
+    "mod3_zero.json": "dd46753c7c1d0502096ff1483822df32374f46326ca87688917bedbc83f7c91f",
+    "mod3_zero_execution.json": "b868cd7f6f6ffbc7fee6cdf0aa2b41598f968409be1c0c0a586d55042e078ae1",
+    "small_exact_execution.json": "19d944638e8bc5d3eeb3e1e48db697280e5462e574c33a1bbbfb6a61577f3027",
+    "small_exact_results.json": "88cc9510c9410feb9fd5ac65114c086ef7579e56f671f127054672833798058f"
+  },
+  "finished_utc": "2026-12-09T16:21:29.697232+00:00",
+  "incremental_refreshes": [
+    {
+      "reason": "Serialize the already checked direct fourth-order propagation bounds separately from the recurrence table.",
+      "reexecuted": "small_exact",
+      "other_executable_sources_unchanged": true,
+      "utc": "2026-12-09T16:21:29.691538+00:00"
+    }
+  ]
+}

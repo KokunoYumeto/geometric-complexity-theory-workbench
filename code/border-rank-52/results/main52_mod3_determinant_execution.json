@@ -1,0 +1,16 @@
+{
+  "name": "main52_mod3_determinant",
+  "command": [
+    "/tmp/a3_07_verifier_chmveuoq/modular",
+    "3",
+    "determinant",
+    "full",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/main52_mod3_determinant.json"
+  ],
+  "started_utc": "2026-12-09T16:12:39.791395+00:00",
+  "finished_utc": "2026-12-09T16:13:47.298947+00:00",
+  "elapsed_seconds": 67.50755286700041,
+  "exit_code": 0,
+  "stdout": "determinant F3 coefficients 5040 rank 22560 cost 441 bound 52\n",
+  "stderr": ""
+}

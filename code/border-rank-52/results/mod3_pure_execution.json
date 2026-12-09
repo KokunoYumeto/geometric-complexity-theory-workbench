@@ -1,0 +1,16 @@
+{
+  "name": "mod3_pure",
+  "command": [
+    "/tmp/a3_07_verifier_chmveuoq/modular",
+    "3",
+    "permanent",
+    "pure",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/mod3_pure.json"
+  ],
+  "started_utc": "2026-12-09T16:13:47.299427+00:00",
+  "finished_utc": "2026-12-09T16:13:47.346409+00:00",
+  "elapsed_seconds": 0.04699807599899941,
+  "exit_code": 0,
+  "stdout": "permanent F3 coefficients 1 rank 441 cost 441 bound 1\n",
+  "stderr": ""
+}

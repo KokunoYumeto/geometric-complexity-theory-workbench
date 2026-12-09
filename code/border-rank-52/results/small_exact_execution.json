@@ -1,0 +1,14 @@
+{
+  "name": "small_exact",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/small_exact_controls.py",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/small_exact_results.json"
+  ],
+  "started_utc": "2026-12-09T16:21:29.537438+00:00",
+  "finished_utc": "2026-12-09T16:21:29.691180+00:00",
+  "elapsed_seconds": 0.15374689400050556,
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"PASS\",\n  \"python\": \"3.12.16\",\n  \"python_flint\": \"0.9.0\",\n  \"source_sha256\": \"3e3a62ea55fce99fa40c5f2e7024d1215a51fe155994de26a7f5a6e1face5c98\",\n  \"projected_nonzeros\": {\n    \"permanent_mod2\": 4444,\n    \"permanent_mod3\": 6144,\n    \"determinant_mod2\": 4444,\n    \"determinant_mod3\": 5040\n  },\n  \"ceilings\": [\n    {\n      \"p\": 2,\n      \"q\": 5,\n      \"dimension\": 25088,\n      \"pure_cost\": 441,\n      \"symmetry_rank_ceiling\": 22680,\n      \"largest_bound\": 52\n    },\n    {\n      \"p\": 3,\n      \"q\": 4,\n      \"dimension\": 62720,\n      \"pure_cost\": 1225,\n      \"symmetry_rank_ceiling\": 57624,\n      \"largest_bound\": 48\n    }\n  ],\n  \"propagation\": {\n    \"44\": {\n      \"5\": 115,\n      \"6\": 415,\n      \"7\": 1268,\n      \"8\": 4943,\n      \"9\": 15990,\n      \"10\": 63618,\n      \"11\": 213858,\n      \"12\": 854190\n    },\n    \"52\": {\n      \"5\": 115,\n      \"6\": 415,\n      \"7\": 1276,\n      \"8\": 4951,\n      \"9\": 15990,\n      \"10\": 63618,\n      \"11\": 213858,\n      \"12\": 854190\n    }\n  },\n  \"direct_four_seed\": {\n    \"44\": {\n      \"4\": 44,\n      \"5\": 68,\n      \"6\": 268,\n      \"7\": 1268,\n      \"8\": 4943,\n      \"9\": 15919,\n      \"10\": 44143,\n      \"11\": 108943,\n      \"12\": 245068\n    },\n    \"52\": {\n      \"4\": 52,\n      \"5\": 76,\n      \"6\": 276,\n      \"7\": 1276,\n      \"8\": 4951,\n      \"9\": 15927,\n      \"10\": 44151,\n      \"11\": 108951,\n      \"12\": 245076\n    }\n  },\n  \"nine_dimensional\": {\n    \"rank_ceiling\": 41508,\n    \"pure_cost\": 784,\n    \"largest_bound\": 53\n  },\n  \"negative_controls\": {\n    \"zeroed_minor_rejected\": true,\n    \"signs_distinct_mod3\": true,\n    \"bound53_rejected\": true\n  }\n}\n",
+  "stderr": ""
+}

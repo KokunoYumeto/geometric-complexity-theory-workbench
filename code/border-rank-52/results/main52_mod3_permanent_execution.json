@@ -1,0 +1,16 @@
+{
+  "name": "main52_mod3_permanent",
+  "command": [
+    "/tmp/a3_07_verifier_chmveuoq/modular",
+    "3",
+    "permanent",
+    "full",
+    "/workspace/scratch/a4baadaefe4c/AUDITS_3_20261209/items/A3-07/code/results/main52_mod3_permanent.json"
+  ],
+  "started_utc": "2026-12-09T16:12:57.785226+00:00",
+  "finished_utc": "2026-12-09T16:14:05.300398+00:00",
+  "elapsed_seconds": 67.5151930459997,
+  "exit_code": 0,
+  "stdout": "permanent F3 coefficients 6144 rank 22666 cost 441 bound 52\n",
+  "stderr": ""
+}
