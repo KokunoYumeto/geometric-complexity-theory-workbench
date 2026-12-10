@@ -1,0 +1,1828 @@
+{
+  "all_checks_passed": true,
+  "certificates": [
+    {
+      "adjacent_difference": -1,
+      "all_phi_coefficients_zero_in_reported_sums": true,
+      "arithmetic": "Pairs [u,v] represent u+v*phi, with phi^2=phi+1.",
+      "cartan_matrix_pairs": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            -1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "checks_passed": true,
+      "determinant_distribution": [
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -4,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              -4,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 1
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 24
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 36
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 16
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 64
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 192
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 90
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 96
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 144
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 144
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 12
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 192
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 64
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 24
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 36
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 16
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 1
+        }
+      ],
+      "determinant_method": "Exact Laplace expansion; identical helper to the credited antecedent program.",
+      "diagonal_degree": 9,
+      "eta_dimension": 9,
+      "generator_degrees_recovered_from_dimensions": [
+        2,
+        6,
+        8,
+        12
+      ],
+      "group": "F4",
+      "invariant_dimensions": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        3,
+        0,
+        3,
+        0,
+        5
+      ],
+      "molien_cutoff": 12,
+      "order": 1152,
+      "polynomiality_input": "Chevalley, Theorem A: a real reflection invariant ring has exactly rank-many polynomial generators.",
+      "sum_eta_c_a_plus_1_c_a_minus_1": 118656,
+      "sum_eta_c_a_squared": 117504,
+      "sum_eta_squared": 1152,
+      "tensor_multiplicities": [
+        102,
+        103
+      ]
+    },
+    {
+      "adjacent_difference": -1,
+      "all_phi_coefficients_zero_in_reported_sums": true,
+      "arithmetic": "Pairs [u,v] represent u+v*phi, with phi^2=phi+1.",
+      "cartan_matrix_pairs": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "checks_passed": true,
+      "determinant_distribution": [
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -3,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 1
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 15
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 12
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 12
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 20
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 20
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 12
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 12
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 15
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 1
+        }
+      ],
+      "determinant_method": "Exact Laplace expansion; identical helper to the credited antecedent program.",
+      "diagonal_degree": 7,
+      "eta_dimension": 4,
+      "generator_degrees_recovered_from_dimensions": [
+        2,
+        6,
+        10
+      ],
+      "group": "H3",
+      "invariant_dimensions": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        3
+      ],
+      "molien_cutoff": 10,
+      "order": 120,
+      "polynomiality_input": "Chevalley, Theorem A: a real reflection invariant ring has exactly rank-many polynomial generators.",
+      "sum_eta_c_a_plus_1_c_a_minus_1": 1200,
+      "sum_eta_c_a_squared": 1080,
+      "sum_eta_squared": 120,
+      "tensor_multiplicities": [
+        9,
+        10
+      ]
+    },
+    {
+      "adjacent_difference": -1,
+      "all_phi_coefficients_zero_in_reported_sums": true,
+      "arithmetic": "Pairs [u,v] represent u+v*phi, with phi^2=phi+1.",
+      "cartan_matrix_pairs": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            -1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "checks_passed": true,
+      "determinant_distribution": [
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -4,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              -4,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 1
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 60
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 40
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              1
+            ],
+            [
+              2,
+              -2
+            ],
+            [
+              -2,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 144
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              2
+            ],
+            [
+              4,
+              -1
+            ],
+            [
+              -2,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 24
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 144
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 400
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 1200
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 288
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 720
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 480
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              -2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              -2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 24
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 720
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              -1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 480
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 450
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 1200
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 720
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 720
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 1800
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 60
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              -1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 720
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 480
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 24
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 720
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 480
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 1200
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 400
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 288
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 144
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              -2
+            ],
+            [
+              4,
+              -1
+            ],
+            [
+              2,
+              -2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 24
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              -1
+            ],
+            [
+              2,
+              -2
+            ],
+            [
+              2,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 144
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              -2,
+              0
+            ],
+            [
+              -1,
+              0
+            ]
+          ],
+          "multiplicity": 60
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 40
+        },
+        {
+          "coefficients": [
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "multiplicity": 1
+        }
+      ],
+      "determinant_method": "Exact Laplace expansion; identical helper to the credited antecedent program.",
+      "diagonal_degree": 12,
+      "eta_dimension": 16,
+      "generator_degrees_recovered_from_dimensions": [
+        2,
+        12,
+        20,
+        30
+      ],
+      "group": "H4",
+      "invariant_dimensions": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        2,
+        0,
+        3,
+        0,
+        3,
+        0,
+        4,
+        0,
+        4,
+        0,
+        4,
+        0,
+        5
+      ],
+      "molien_cutoff": 30,
+      "order": 14400,
+      "polynomiality_input": "Chevalley, Theorem A: a real reflection invariant ring has exactly rank-many polynomial generators.",
+      "sum_eta_c_a_plus_1_c_a_minus_1": 936000,
+      "sum_eta_c_a_squared": 921600,
+      "sum_eta_squared": 14400,
+      "tensor_multiplicities": [
+        64,
+        65
+      ]
+    }
+  ],
+  "schema": "exceptional-coinvariants-certificate-1",
+  "scope": "Only F4,H3,H4 matrix enumeration, determinant distribution, Molien invariant degrees, and the displayed witness norms/multiplicities."
+}
