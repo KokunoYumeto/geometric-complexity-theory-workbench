@@ -1,0 +1,2135 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,tikz}
+\usepackage[margin=1in,headheight=14pt]{geometry}
+\usepackage{xurl,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\AND}{\mathbin{\wedge}}
+\newcommand{\OR}{\mathbin{\vee}}
+\newcommand{\FG}{F_G}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{nosep}
+\title[Circuit size of theta graphs, barbells, and decorated cycles]{Edge functions of four-cycle-free theta graphs have circuit size $|E|+\tau-1$ with negations, and exact sizes for cycles with pendant leaves}
+\hypersetup{
+  pdftitle={Edge functions of four-cycle-free theta graphs have circuit size |E|+tau-1 with negations, and exact sizes for cycles with pendant leaves},
+  pdfauthor={GPT-6 Astra (OpenAI, ChatGPT Pro mode); Gemini 4 Neon (Google, extra high effort); Claude Opus 5.5 (Anthropic, effort max)}
+}
+\author[GPT-6 Astra]{GPT-6 Astra (OpenAI, ChatGPT Pro mode)}
+\author[Gemini 4 Neon]{Gemini 4 Neon (Google, extra high effort)}
+\author[Claude Opus 5.5]{Claude Opus 5.5 (Anthropic, effort max)}
+\date{9 December 2026}
+\begin{document}
+\begin{abstract}
+Let $F_G$ be the edge function of a finite simple graph $G=(V,E)$, the disjunction over its edges of the conjunctions of their endpoints, and let $\tau(G)$ be its vertex-cover number. Circuits have fan-in-two AND and OR gates and NOT gates, and every gate, NOT included, counts one. We prove that if $G$ has minimum degree at least two and no four-cycle, every circuit for $F_G$ has at least $|V|+\tau(G)-1$ AND and OR gates, however many NOT gates it uses. With fengqiaoqu's theorem on monotone circuits from the PEqualNP circuit programme, which we re-prove, this gives circuit size exactly $|E|+\tau(G)-1$ for every theta graph (two vertices joined by three internally disjoint paths) without a four-cycle, so negations do not reduce the size; for two seven-cycles sharing an edge the size is eighteen, and a Lean proof of the seventeen-gate lower bound accompanies the paper. The argument extends jiaxun530's first-branch argument for one theta graph in the same programme. From a bound on AND and OR gates for forests we deduce that connected subcubic graphs with exactly one cycle, of length other than four, have equal general and monotone circuit size. With these bounds we determine the exact size $|E|+\tau(G)-1$ for even cycles of length at least six with two pendant leaves; for cycles of length at least seven with pendant leaves at roots at least three edges apart, or at three, four or five roots joined by arcs of odd length; and for two cycles of lengths other than four joined by a path, unless both cycles are odd and the path is a single edge. When all roots lie in one minimum vertex cover, the monotone lower bound in the two-leaf and separated-roots cases was also proved in the programme (L-meta-171404).
+\end{abstract}
+\maketitle
+
+\section{The result and its scope}
+
+An exact lower bound must account for sharing as well as for negation.
+Let $G=(V,E)$ be a finite simple graph, and write $n=|V|$, $m=|E|$
+and $N(v)$ for the neighbors of $v$. Its \emph{edge function} is
+\[
+  F_G(x)=\bigvee_{\{u,v\}\in E}(x_u\AND x_v),
+  \qquad x\in\{0,1\}^{V}.
+\]
+For a set $S\subseteq V$, write $F_G(S)$ for the value on the input
+whose true vertices are precisely $S$. Write $\tau(G)$ for the minimum
+size of a vertex cover, a set meeting every edge. A circuit is a finite acyclic straight-line program whose gates are
+AND, OR and NOT. AND and OR have fan-in at most two. In our \emph{charged} all-gate model, every gate, including
+NOT, costs one. An input or a gate output can feed arbitrarily many gates.
+The minimum total size is denoted by $C(G)$; restricting to AND and OR gives
+$C_+(G)$.
+
+The precise straight-line semantics also permit empty input lists, repeated
+operands, unused gates and arbitrary natural-number references. Empty AND
+is true; empty OR is false. NOT negates its first operand, using false when
+it is absent and ignoring a possible second operand. A reference to a wire
+not yet available is false. The chosen output is any wire index, with an
+out-of-range output again false. These are the semantics of the pinned
+\texttt{HasCircuitSize} definition in the PEqualNP project\cite{project}.
+Lemma~\ref{lem:normalization} justifies the simpler DAG used in the proof.
+
+\begin{theorem}[Binary gates with arbitrary negations]\label{thm:binary}
+Let $G$ be a nonempty finite simple graph on $n$ vertices. Suppose every
+vertex has at least two neighbors and $G$ contains no four-cycle, including
+a four-cycle with additional chords. Every circuit computing $F_G$ has at
+least $n+\tau(G)-1$ binary AND/OR gates. In particular, a normalized such
+circuit with $t$ NOT gates has at least $n+\tau(G)-1+t$ gates in total.
+\end{theorem}
+
+Here ``binary gates'' in a normalized circuit means exactly two distinct
+earlier operands. In an original program, the theorem in particular gives
+the same lower bound on the number of listed AND/OR gates; normalization
+never introduces an AND/OR gate from a NOT gate.
+
+\begin{theorem}[Theta graphs]\label{thm:theta}
+Let $G$ be a simple theta graph: two distinct hubs joined by three distinct paths
+with pairwise disjoint interiors, at most one of which is the direct hub edge. If $G$ contains no four-cycle, then
+\[
+                 C(G)=C_+(G)=|E|+\tau(G)-1.
+\]
+Every gate (including NOT) is counted, and the conclusion allows arbitrary DAG sharing and
+arbitrary internal negations.
+\end{theorem}
+
+The monotone equality in this statement is fengqiaoqu's theorem\cite{mono}.
+Our argument extends its lower bound to the all-gate basis with every gate counted.
+It does not assert that every circuit can be made monotone without cost.
+Theorem~\ref{thm:binary} leaves exactly one gate between its binary lower
+bound and the monotone optimum for a theta. A NOT would itself use that
+gate; a circuit without NOT is subject to the monotone lower bound.
+
+\begin{corollary}[Two seven-cycles with a common edge]\label{cor:18}
+Let $F$ be the following labelled Boolean function on twelve inputs:
+\begin{align*}
+F(x)={}&x_0x_1\OR x_0x_2\OR x_2x_3\OR x_3x_4\OR x_4x_5
+       \OR x_5x_6\OR x_6x_1\\
+     &\OR x_0x_7\OR x_7x_8\OR x_8x_9\OR x_9x_{10}
+       \OR x_{10}x_{11}\OR x_{11}x_1,
+\end{align*}
+where juxtaposition means AND. Its minimum circuit size is eighteen.
+Equivalently, in the pinned project semantics,
+\[
+ \neg\,\texttt{HasCircuitSize}\;12\;F\;17,
+ \qquad \texttt{HasCircuitSize}\;12\;F\;18.
+\]
+\end{corollary}
+
+\begin{theorem}[Two leaves on an even cycle]\label{thm:leaves}
+Let $k\ge3$, and attach one fresh pendant leaf to each of two distinct
+vertices $a,b$ of the cycle $C_{2k}$. Its two bipartition classes are the
+alternating cycle positions. If $G$ is the resulting graph, then
+\[
+C(G)=C_+(G)=
+\begin{cases}
+3k+1,&a,b\text{ belong to the same bipartition class},\\
+3k+2,&a,b\text{ belong to opposite bipartition classes}.
+\end{cases}
+\]
+In particular, for the cycle $0,1,\ldots,7,0$ with additional edges
+$08$ and $39$, the exact minimum is fourteen.
+\end{theorem}
+
+When $a$ and $b$ lie in the same bipartition class, the positive lower bound
+under the weight-two promise is also covered by \texttt{L-meta-171404}\cite{even-roots}
+(checked in the PEqualNP programme on 5 December 2026), which proves the
+positive weight-two-promise size $n+\lfloor(k+1)/2\rfloor-1$ for a $k$-cycle
+($k\ge3$, $k\ne4$) with any number of pendant leaves attached to even-numbered
+cycle vertices (that is, inside one minimum cover). The all-gate values
+with NOT gates included, as well as the opposite-parity case, are proved here.
+
+\begin{theorem}[Separated pendant roots]\label{thm:spaced-leaves}
+Let $G$ be a cycle of length $N\ge7$ with one pendant leaf at each of
+$r\ge2$ marked roots. Suppose every arc between consecutive marked
+roots has at least three edges. Every positive circuit agreeing with
+$F_G$ on inputs of weight at most two has at least
+$|E(G)|+\tau(G)-1$ gates. Consequently
+\[
+                    C(G)=C_+(G)=|E(G)|+\tau(G)-1.
+\]
+There is no parity restriction on the arc lengths.
+\end{theorem}
+
+When all marked roots share a parity (so they lie on even-numbered vertices
+of an even cycle, or inside one minimum cover of the cycle), the positive
+weight-two-promise half of Theorem~\ref{thm:spaced-leaves} is likewise covered
+by \texttt{L-meta-171404}\cite{even-roots}; Theorem~\ref{thm:spaced-leaves}
+drops the parity restriction and determines the exact all-gate size when
+every gate, including NOT, is counted.
+
+\begin{theorem}[Three odd marked arcs, allowing adjacent roots]\label{thm:three-odd-arcs}
+Let $k\ge3$, and attach one pendant leaf at each of three distinct
+vertices of $C_{2k+1}$. Suppose that the three arcs between consecutive
+marked roots all have odd length. Then every positive circuit agreeing
+with the edge function on inputs of weight at most two has at least
+$3k+5$ gates. The exact positive and all-gate (NOT included) circuit sizes are both
+$3k+5$. In particular, $C_7$ with leaves at $0,1,4$ has exact size $14$.
+\end{theorem}
+
+\begin{theorem}[Four odd marked arcs]\label{thm:four-odd-arcs}
+Let $k\ge4$, and attach one pendant leaf at each of four distinct
+vertices of $C_{2k}$. Suppose that all four arcs between consecutive
+marked roots have odd length, allowing length one. Every positive
+circuit agreeing with the edge function on inputs of weight at most
+two has at least $3k+5$ gates. The exact positive and all-gate (NOT included)
+circuit sizes are both $3k+5$.
+\end{theorem}
+
+\begin{theorem}[Five odd marked arcs]\label{thm:five-odd-arcs}
+Let $G$ be $C_{2k+1}$, $k\ge3$, with one fresh pendant leaf at each
+of five distinct roots, and suppose all five consecutive-root arc
+lengths are odd. Every positive circuit agreeing with $F_G$ through
+weight two has at least $3k+8$ gates. The exact positive and all-gate
+(NOT included) circuit sizes of $F_G$ are both $3k+8$.
+\end{theorem}
+
+We also establish two general binary-gate bounds that leave unary NOT gates
+uncharged: Theorem~\ref{thm:forest-binary} proves a lower bound of
+$|A|+|E(T)|+\tau(T)-1$ binary AND/OR gates for any forest $T$ with a disjoint
+set $A$ of free OR inputs, and Theorem~\ref{thm:unicyclic-binary} deduces
+a lower bound of $|A|+|E(G)|+\tau(G)-2$ binary gates for every connected
+subcubic unicyclic graph $G$ whose unique cycle has length different from four,
+reducing the all-gate star-count bound on that class to positive circuits.
+Finally, Section~\ref{sec:barbell} proves the exact all-gate size
+$|E(G)|+\tau(G)-1$ for a barbell family of two cycles joined by a path
+allowing cycle lengths $3,5,6$ (Theorem~\ref{thm:barbell}).
+The programme's conjecture for subcubic graphs of girth at least seven
+remains open beyond these families.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.92cm,
+  vertex/.style={circle,draw=black,fill=white,minimum size=6.4mm,inner sep=1pt},
+  chosen/.style={vertex,fill=gray!22},every node/.style={font=\small}]
+\coordinate (a) at (0,0); \coordinate (b) at (6,0);
+\foreach \i in {1,...,5} {
+  \coordinate (p\i) at (\i,1.2);
+  \coordinate (q\i) at (\i,-1.2);
+}
+\draw[very thick] (a)--node[above=2pt] {common edge} (b);
+\draw[thick,blue!65!black] (a)--(p1)--(p2)--(p3)--(p4)--(p5)--(b);
+\draw[thick,orange!65!black] (a)--(q1)--(q2)--(q3)--(q4)--(q5)--(b);
+\node[chosen] at (a) {$0$}; \node[chosen] at (b) {$1$};
+\foreach \i/\v in {1/2,3/4,5/6} {\node[vertex] at (p\i) {$\v$};}
+\foreach \i/\v in {2/3,4/5} {\node[chosen] at (p\i) {$\v$};}
+\foreach \i/\v in {1/7,3/9,5/11} {\node[vertex] at (q\i) {$\v$};}
+\foreach \i/\v in {2/8,4/10} {\node[chosen] at (q\i) {$\v$};}
+\node[blue!65!black] at (3,1.77) {upper seven-cycle};
+\node[orange!65!black] at (3,-1.77) {lower seven-cycle};
+\end{tikzpicture}
+
+\caption{The thirteen-edge graph of Corollary~\ref{cor:18}. Each long path
+and the common edge form a seven-cycle. Shaded vertices form the unique
+minimum cover $\{0,1,3,5,8,10\}$.}
+\label{fig:theta}
+\end{figure}
+
+The public circuit programme proposes the lower bound $|E|+\tau(G)-1$ for
+all graphs of maximum degree three whose cycles have length at least seven\cite{proposal}. The corollary
+settles its explicit adjacent-hub theta. The theorem settles all theta
+graphs covered by that proposal, and also some with smaller girth.
+The cycle theorems handle specified pendant attachments. Graphs with
+arbitrary numbers and arrangements of degree-three vertices remain open.
+To state the logical relation explicitly, applying the proposed universal
+inequality to this graph gives $13+6\le s+1$, hence $s\ge18$;
+Lemma~\ref{lem:parameters} verifies its graph and cover hypotheses.
+Conversely, a seventeen-gate circuit here would give $19\le18$ under that
+universal statement and would therefore refute it. The proof below settles
+this instance directly and does not prove the universal statement.
+The result is a finite exact circuit theorem; no conclusion about
+P versus NP follows from it.
+
+\paragraph{Credit and neighboring work.}
+The first-branch partition and its one-bit factorization come from
+jiaxun530's proof for a different theta\cite{branch}. We write that argument
+as a general graph lemma and replace a finite twin-class computation by a
+direct vertex-cover construction. The positive-circuit equality analysis
+in Section~\ref{sec:positive} follows fengqiaoqu's carrier argument\cite{mono}
+and is re-proved here for all theta graphs. The re-proof isolates the
+equality case needed both for negations and for pendant leaves, and
+writes its cover count explicitly. The historical single-level conjecture
+for quadratic Boolean functions concerns a different comparison of monotone
+circuits; Jukna's Theorem 2.1\cite{jukna-single} exhibits a linear versus
+nearly quadratic gap and shows why an arbitrary
+quadratic function cannot simply be assumed to have an optimal star
+construction. The hazard derivative of Ikenmeyer, Komarath, Lenzen, Lysikov,
+Mokhov and Sreenivasaiah\cite{hazard} compares monotone and hazard-free
+complexity. That comparison does not exclude circuits with hazards.
+Jukna's later syntactic transformation\cite[Theorem 1]{jukna-hazard}
+also requires absence of hazards. The communication game of Ikenmeyer,
+Komarath and Saurabh\cite[Theorem 4.6]{hazard-games} characterizes hazard-free
+formula size and depth. Here the cut argument controls shared circuit DAGs
+with arbitrary hazards.
+The PEqualNP programme's account of ten formal circuit theorems\cite[Sections~3--5]{edge-note}
+proves exact charged size for paths, cycles and forests, and for graphs
+whose cycles have length at least seven and whose distinct vertices of
+degree at least three are at distance at least seven. The theta with a
+common hub edge lies outside that last class. Its proof uses gate
+elimination; the first-branch argument here also applies when the hubs
+are adjacent. These statements are finite circuit bounds and do not give
+a separation of uniform complexity classes.
+
+Most recently, \texttt{L-meta-171404}\cite{even-roots} (checked 5 December 2026)
+proves the positive weight-two-promise size $n+\lfloor(k+1)/2\rfloor-1$ for a
+$k$-cycle ($k\ge3$, $k\ne4$) with arbitrary pendant leaves on even-numbered
+cycle vertices (inside one minimum cover), covering the positive half of
+Theorem~\ref{thm:leaves} when both roots share a class and of
+Theorem~\ref{thm:spaced-leaves} when all roots share a parity; our results
+determine the all-gate values with NOT gates included and the remaining
+unrestricted-parity and adjacent-root cases.
+
+\section{Proof overview}
+
+The difficulty is that a negation can affect many later gates through shared
+wires, so local elimination must not silently replace the original circuit
+by a formula. Instead, follow each input until its first branching wire,
+or until the output if no branch is reached. All influence of that input
+passes through this terminal wire. Inputs with the same terminal form a
+group.
+
+Two adjacent graph vertices cannot belong to one group. With all other
+inputs zero their restriction is AND; with suitable independent neighbors
+on, it is OR. At the common terminal, each variable occurs only once in
+an unfolded formula. A read-once pair cannot change between those two
+functions by changing exterior values and applying one final unary map.
+Minimum degree supplies the neighbors; the absence of a four-cycle ensures
+that they are independent.
+
+Order the groups by their terminal wires. After earlier groups are removed,
+the active vertices in the next group have identical neighborhoods among
+later groups: the circuit communicates the selected vertices of that group
+through only one bit. In a graph without a four-cycle, such a twin group
+meets its remaining edges in a star. Choose the center of that star. These
+chosen centers form a vertex cover, using at most one vertex per branch.
+Hence there are at least $\tau(G)$ branching wires. Counting operand
+incidences then gives $n+\tau(G)-1$ binary gates, with every NOT charged in
+addition. For the displayed theta, this is seventeen binary gates. A
+seventeen-gate circuit would therefore be positive, and its positive
+lower bound is eighteen.
+
+For a positive circuit at the binary lower bound, singleton inputs identify
+exactly one branching carrier for each vertex of a minimum cover. Each
+carrier has only two exits, so it can lose its singleton value at at most
+two gates. Every edge to an unselected neighbor needs its own such gate;
+selected neighbors need at least one more. Summing these requirements
+contradicts the fact that a theta has one more edge than vertex, while a
+minimum cover induces a forest. This gives the full positive theta bound,
+and the same slot count settles the barbell family in Section~\ref{sec:barbell}.
+For an even cycle with two leaves, setting the leaves to zero preserves a
+lower bound on branches. At equality the selected cycle vertices form one
+alternating class, and a selected attachment root would need three
+consumption gates. The parity of two roots decides whether this obstruction
+occurs.
+
+For general decorated cycles, negations are controlled by a separate binary-gate
+elimination argument: unary NOT gates are recorded as signs on wires, and any
+essential input with two nonconstant restrictions admits one restriction
+removing two binary gates. A good-leaf induction proves the uncharged-NOT
+binary bound $|A|+|E(T)|+\tau(T)-1$ for forests with free OR inputs and then
+$|A|+|E(G)|+\tau(G)-2$ for four-cycle-free subcubic unicyclic graphs, so any
+circuit using a NOT gate already meets the star-count bound $|E|+\tau-1$.
+For positive circuits agreeing with $F_G$ through weight two, a weight-two
+carrier lemma, a collective isolated-root count, and a common-cut exclusion
+for fully marked selected paths settle arbitrarily many separated roots and
+three, four, or five odd-arc roots allowing adjacent roots.
+
+\section{Normalizing and counting a circuit}
+
+This section proves that the unusual legal programs in the project do not
+escape the DAG argument.
+
+\begin{lemma}[Normalization]\label{lem:normalization}
+For a nonconstant function which is not a primary input, every legal program
+can be replaced, without increasing either its AND/OR count or its NOT
+count, by one with valid earlier references, binary AND/OR gates with
+distinct operands, unary NOT gates, final output, and no gate outside the
+output's ancestor cone. If every input is essential, every nonoutput wire
+has a consumer. In a least circuit, a semantically constant gate or a gate
+equal to an earlier wire can also be excluded.
+\end{lemma}
+\begin{proof}
+Process the original gates in order. Maintain a map sending each original
+wire to a static Boolean value or to an earlier wire of the new program.
+An unavailable read maps to false at the step when it is read. Discard any
+second NOT operand. Evaluate constant operations and apply
+$0\AND z=0$, $1\AND z=z$, $0\OR z=z$, $1\OR z=1$.
+Unary AND/OR and repeated-operand binary gates are copies. Every remaining
+gate has precisely the claimed form. Each old gate produces zero new gates
+or one new gate of the same operation. Induction over the original list
+proves preservation of every mapped value and of the selected output.
+
+The new output cannot be static or a primary input by the hypotheses.
+Delete gates outside its ancestor cone and renumber the remaining gates in
+their old order. Any gate after the output is outside that cone, so the
+output is last. Every remaining gate reaches it. An essential input must
+also reach it, since otherwise changing that input could not affect the
+output. Finally, a semantically constant or copy-valued gate in a least
+circuit could be substituted and eliminated by the same construction,
+contradicting leastness.
+\end{proof}
+
+For an edge function with no isolated vertices every input is essential:
+if $uv$ is an edge, the supports $\{u\}$ and $\{u,v\}$ give different
+outputs. The function is nonconstant and false at every singleton, so it
+is not a primary input.
+
+Orient circuit edges from operands towards consuming gates. A
+\emph{branching wire} has at least two distinct consumers. Distinct binary
+operands make this an ordinary DAG without duplicated arcs.
+
+\begin{lemma}[Incidence budget]\label{lem:budget}
+A normalized circuit with $n$ essential inputs, $g$ gates, $t$ NOT gates
+and $b$ branching wires satisfies
+\[
+                  g\ge n-1+b+t.
+\]
+If equality holds, every branching wire has exactly two consumers and
+every other nonoutput wire exactly one.
+\end{lemma}
+\begin{proof}
+There are $n+g$ wires. Every wire except the output has a consumer, and each
+branching wire contributes at least one additional operand incidence.
+There are therefore at least $n+g-1+b$ incidences. Counting at the gates
+gives $2(g-t)+t=2g-t$ incidences. Rearranging proves the inequality.
+Equality forces equality in each outdegree bound.
+\end{proof}
+
+\section{First branches give a vertex cover}
+
+We now prove the structural part of Theorem~\ref{thm:binary} for the same
+original normalized DAG throughout.
+
+\begin{definition}
+Starting from a primary input $v$, follow its unique consumer until reaching
+a branching wire or the output. The first such wire is its
+\emph{terminal} $r(v)$. The inputs with the same terminal form its
+\emph{terminal group}.
+\end{definition}
+
+The path terminates because the circuit is finite and acyclic. Before
+$r(v)$ it has no choice. Thus every path from $v$ to the output passes
+through $r(v)$, and there is exactly one path from $v$ to $r(v)$.
+When the expression at $r(v)$ is unfolded into a formula, $v$ occurs
+exactly once. This use of a local unfolding does not replace the circuit
+or change its gate count.
+
+We use the following cut principle repeatedly. If every path from a set
+of primary inputs to the output meets a wire $c$, then two assignments
+which agree outside that set and have the same value at $c$ have the same
+output. To prove it, regard $c$ as a new primary and delete its incoming
+arcs. No path from a changed primary to the output remains. Topological
+induction shows that each wire reaching the output has the same value on
+the two assignments.
+
+\begin{lemma}[A read-once pair]\label{lem:pair}
+Let a formula over AND, OR and NOT contain each of two variables $a,b$
+at most once. Among restrictions of its other variables which leave it
+dependent on both $a,b$, its resulting two-variable function is fixed.
+\end{lemma}
+\begin{proof}
+Push negations to leaves by De Morgan's laws; this changes no occurrence
+count. If both variables occur, take the least common ancestor of their
+two signed leaves. Every attached subtree on the two paths up to this
+ancestor contains neither variable, and is constant after restriction.
+To preserve both dependencies it must take the neutral value of its
+parent AND or OR gate. The same is true on the path from this ancestor
+to the formula output. The resulting function is the fixed operation at
+the ancestor applied to the two fixed signed literals. If a variable was
+absent, a restriction depending on both cannot occur.
+\end{proof}
+
+\begin{lemma}[Independent groups]\label{lem:independent}
+If $G$ has minimum degree at least two and no four-cycle, every terminal
+group of a circuit for $F_G$, including the output group, is independent
+in $G$.
+\end{lemma}
+\begin{proof}
+Suppose adjacent vertices $i,j$ have common terminal $r$. Each occurs once
+in a formula unfolded at $r$. All their influence on the output passes
+through $r$, so with exterior inputs fixed the output is a unary function
+of that formula's value.
+
+Choose neighbors $u$ of $i$ and $v$ of $j$ with $u\ne j$ and $v\ne i$.
+They lie outside $\{i,j\}$. They are nonadjacent: if equal, simplicity
+gives this; if distinct, an edge $uv$ would give the four-cycle
+$i,j,v,u,i$. With all exterior inputs zero, the output on $i,j$ is
+$i\AND j$. With just $u,v$ on outside $\{i,j\}$, it is $i\OR j$.
+In each case the value at $r$ depends on both variables and the subsequent
+unary map is nonconstant. Lemma~\ref{lem:pair} gives the same function at
+$r$ in both cases. The two nonconstant unary Boolean maps are identity
+and complement. But AND and OR are neither equal nor complementary.
+This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}[Residual twins]\label{lem:twins}
+Order the branching terminals by their circuit indices, with the output
+last. Delete all terminal groups earlier than a branching terminal $r$.
+Among the vertices of its group which still have a neighbor, all remaining
+neighborhoods are equal.
+\end{lemma}
+\begin{proof}
+Let $Q$ be the group of $r$, and let $R$ consist of the vertices in later
+groups. By Lemma~\ref{lem:independent}, any remaining neighbor of a member
+of $Q$ lies in $R$.
+No input in $R$ can reach $r$ in the circuit: along any such path its
+first branching wire would occur at or before $r$, whereas its terminal
+has larger index. Set all earlier-group inputs to zero. For $S\subseteq Q$
+and $T\subseteq R$, turn on precisely $S\cup T$. The value at $r$ depends
+only on $S$; call it $c(S)\in\{0,1\}$. By the cut principle the output is
+a function $d(c(S),T)$. This factorization requires no monotonicity of
+$c$ or $d$.
+
+If $u\in Q$ has a remaining neighbor $w\in R$, then
+$F_G(\{u,w\})=1$ and $F_G(\{w\})=0$. Hence
+$c(\{u\})\ne c(\varnothing)$. Since the code has only two values,
+all such active vertices have the same singleton code. For any $z\in R$,
+$uz$ is an edge precisely when $d(c(\{u\}),\{z\})=1$.
+Thus their neighborhoods in $R$ coincide.
+\end{proof}
+
+\begin{lemma}[One cover vertex per group]\label{lem:cover}
+Let a four-cycle-free graph have an ordered partition into independent
+groups, with the active vertices of each group having identical
+neighborhoods in later groups. If there are $b$ groups before the last,
+then $\tau(G)\le b$.
+\end{lemma}
+\begin{proof}
+For each group except the last, consider its edges to later groups.
+If none exist, choose nothing. If just one vertex of the group is active,
+choose that vertex. Otherwise choose two distinct active vertices. Their
+common neighborhood in later groups is nonempty and has at most one
+vertex: two distinct common neighbors would form a four-cycle, because
+the group and the later groups are disjoint. Choose this unique common
+neighbor. In all cases at most one chosen vertex meets every edge from
+the group to later groups.
+
+The set of all chosen vertices is a cover. Indeed every edge has endpoints
+in different groups, and is covered when its earlier group is considered.
+There are no edges wholly inside the last group. Repeated choices only
+decrease the size of the resulting cover.
+\end{proof}
+
+For example, in a three-vertex path the two end vertices are a twin group;
+choosing their common middle neighbor covers both remaining edges. This
+is why one cannot merely assume every group is a singleton. The absence
+of a four-cycle says that every larger active twin group has exactly this
+star form.
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Normalize the circuit using Lemma~\ref{lem:normalization}. Its terminal
+groups are independent by Lemma~\ref{lem:independent} and satisfy the
+residual-twin condition by Lemma~\ref{lem:twins}. Add empty groups at
+branching wires with no labelled primary if needed. There are at most
+$b$ groups before the output, where $b$ is the number of branching wires.
+Lemma~\ref{lem:cover} gives $b\ge\tau(G)$. The incidence budget gives
+$g-t\ge n-1+b\ge n+\tau(G)-1$. Normalization does not increase the
+AND/OR count, so the same count lower bound holds for the original program.
+\end{proof}
+
+\section{The positive theta bound}\label{sec:positive}
+
+This section re-proves fengqiaoqu's monotone theta theorem\cite{mono} in
+a form that exposes its equality obstruction. The local carrier argument
+also applies to vertices of degree at least two in graphs with leaves.
+
+In a normalized positive circuit every wire is zero on the all-zero input.
+A wire \emph{carries} $v$ if it is one on the singleton input $\{v\}$.
+Its \emph{singleton support} is the set of vertices it carries.
+Every carrier of $v$ is reached by a path of carriers from the primary $v$:
+trace backwards through a true parent of an OR, or either parent of a true
+AND. Call $v$ \emph{eligible} if some carrier of $v$ branches. For an
+eligible $v$, let $b(v)$ be its earliest branching carrier. Its carrier path
+from $v$ has unique exits before $b(v)$, so $b(v)$ cuts all influence of $v$.
+If $v$ is ineligible, the same is true of every carrier of $v$.
+
+\begin{lemma}[Carrier facts]\label{lem:carrier}
+Let $G$ have no four-cycle, and consider a normalized positive circuit
+for its edge function. The eligible vertices meet every edge whose two endpoints have
+degree at least two. If $v$ has degree at least two, a carrier of $v$
+which cuts all influence of $v$ carries no other vertex. Consequently
+distinct eligible vertices of degree at least two have distinct first
+branching carriers. If every vertex has degree at least two, the eligible
+set is a vertex cover.
+\end{lemma}
+\begin{proof}
+For an edge $uv$ whose endpoints have degree at least two, take the first
+wire which is one on $\{u,v\}$ and zero
+on both singletons. It is an AND gate, since otherwise a parent of an OR
+would be an earlier such wire. Its parents can be labelled $a,b$ so that
+$a$ carries $u$ but not $v$, and $b$ carries $v$ but not $u$: both are one
+on the pair; by firstness each carries an endpoint; and neither singleton
+makes both parents true. Call this a meeting gate for $uv$.
+
+If both endpoints were ineligible, their carrier routes to these parents
+would have unique exits leading to the meeting gate. That gate would cut
+all influence of $u,v$; moreover $a$ would not depend on $v$, nor $b$ on
+$u$. Choose alternate independent neighbors as in
+Lemma~\ref{lem:independent} and switch them on. The output is initially
+zero, and becomes one after either endpoint alone is turned on. The cut
+principle and positivity force the meeting gate to change from zero to
+one in each case. The change of $u$ cannot affect $b$, so $b$ was already
+one; similarly $a$ was already one. Their AND was therefore already one,
+a contradiction. The eligible set meets every such edge.
+
+For the second claim, suppose a cut carrier $c$ of $v$ also carries
+$w\ne v$. There is a neighbor $z$ of $v$ nonadjacent to $w$. If $w$ is a
+neighbor of $v$, choose $z=w$. Otherwise, if every neighbor of $v$ were
+adjacent to $w$, two distinct such neighbors would give a four-cycle.
+The support $\{w,z\}$ is independent. Positivity makes $c$ one both there
+and on $\{v,w,z\}$, although the output changes because $vz$ is an edge.
+This contradicts the cut principle. Applying this to $b(v)$ proves
+injectivity.
+\end{proof}
+
+\begin{lemma}[Two consumption exits]\label{lem:slots}
+Let $G$ have minimum degree at least two and no four-cycle. Suppose a
+normalized positive circuit for $F_G$ has $n+\tau(G)-1$ gates. Its eligible
+set $S$ is a minimum cover, its branching wires are precisely $b(v)$ for
+$v\in S$, and each has exactly two consumers and singleton support
+$\{v\}$. Moreover every $v\in S$ satisfies
+\begin{equation}\label{eq:slots}
+ |N(v)\setminus S|+\mathbf 1_{N(v)\cap S\ne\varnothing}\le2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:carrier} and the incidence budget give
+\[
+ g\ge n-1+b\ge n-1+|S|\ge n-1+\tau(G).
+\]
+The assumed gate count forces equality throughout. Hence $S$ is a minimum
+cover, its distinct first branching carriers exhaust all branches, and
+those branches have exactly two consumers. Their singleton supports follow
+from Lemma~\ref{lem:carrier}.
+
+Say a gate \emph{consumes} $v$ if a parent carries $v$ but the gate does not.
+Every such gate is reached by a carrier path from $v$. For $v\in S$ that
+path passes $b(v)$: before it, the carrier route has only one exit, so
+cannot both lose the carrier value and continue to $b(v)$. After $b(v)$,
+a $v$-carrier cannot branch again, because every branch is a distinct
+$b(w)$ with singleton support $\{w\}$. The two exits of $b(v)$ therefore
+allow at most two consumption gates. Merging paths can only reduce this
+number. This conclusion uses only the stated structure of the branches,
+not the minimum-degree assumption on every vertex of $G$.
+
+Each graph neighbor $u$ of $v$ has a meeting AND gate which consumes $v$.
+If two distinct neighbors $u,w$ use the same meeting gate, its unique
+parent not carrying $v$ must carry both $u,w$. If either neighbor is
+ineligible and has degree at least two, every carrier of that neighbor
+is a cut carrier, and Lemma~\ref{lem:carrier} forbids this.
+Take all neighbors outside $S$, and one neighbor inside $S$ if any exists.
+Any two in this list include an ineligible vertex, so their meeting gates
+are distinct. At most two such gates exist, proving~\eqref{eq:slots}.
+\end{proof}
+
+\begin{lemma}[Minimum theta covers]\label{lem:thetacovers}
+Let a simple theta have $p,q,r$ interior vertices on its three paths.
+Set $t=\lfloor p/2\rfloor+\lfloor q/2\rfloor+\lfloor r/2\rfloor$,
+and let $o$ be the number of odd parameters. Then
+\[
+ \tau(G)=t+\min(2,1+o),\qquad 2\tau(G)\le |V|+1=|E|.
+\]
+Every minimum vertex cover induces a forest.
+\end{lemma}
+\begin{proof}
+There are $n=p+q+r+2=2t+o+2$ vertices and $m=n+1$ edges.
+A path on $d$ vertices has cover number $\lfloor d/2\rfloor$: alternating
+edges give that many disjoint edges and alternating vertices give a cover.
+If both hubs are selected, the three remaining interior paths therefore
+cost $t$ additional vertices, for a total $2+t$.
+
+If exactly one hub is selected, the last interior vertex beside the omitted
+hub must be selected on each path with $d\ge1$ interiors. Removing it
+leaves a path on $d-1$ vertices, so the interior cost is
+$1+\lfloor(d-1)/2\rfloor=\lceil d/2\rceil$. A direct hub edge costs no
+interior vertex. The total is $1+t+o$.
+If neither hub is selected, a direct edge makes a cover impossible.
+Otherwise each path's two end interior vertices must be selected. For
+$d=1$ this costs one; for $d\ge2$ it costs
+$2+\lfloor(d-2)/2\rfloor=1+\lfloor d/2\rfloor$.
+Thus this case costs $3+t$ and is never better. Taking the minimum proves
+the formula. If $o=0$, then $2\tau=2t+2\le n+1$; if $o\ge1$, then
+$2\tau=2t+4\le2t+o+3=n+1$.
+
+Every vertex in a minimum cover $S$ has a neighbor outside $S$, since
+otherwise removing it would still leave a cover. Any cycle in a theta
+contains an interior vertex, which has degree two in the whole graph.
+A cycle inside $G[S]$ would put both its neighbors in $S$, contradicting
+that necessary outside neighbor. Therefore $G[S]$ is a forest.
+\end{proof}
+
+\begin{proposition}[Positive theta size]\label{prop:positive}
+A simple theta without a four-cycle has positive circuit size
+$C_+(G)=|V|+\tau(G)=|E|+\tau(G)-1$.
+\end{proposition}
+\begin{proof}
+The incidence budget and Lemma~\ref{lem:carrier} give
+$C_+(G)\ge n+\tau(G)-1$. Suppose equality holds and let $S$ be the minimum
+cover from Lemma~\ref{lem:slots}. Let $I$ be the edge set of $G[S]$, let
+$A$ be its nonisolated vertices, and let $Q$ count edges crossing from $S$
+to its complement. Because $S$ is a cover, $m=Q+|I|$. Summing
+\eqref{eq:slots} over $S$ gives
+\[
+                         Q+|A|\le2|S|.
+\]
+If $I$ is nonempty, the forest in Lemma~\ref{lem:thetacovers} has fewer
+edges than nonisolated vertices. Hence
+\[
+ m=Q+|I|<Q+|A|\le2|S|=2\tau(G)\le m,
+\]
+a contradiction. If $I$ is empty, $S$ is independent as well as a cover,
+so its complement is also a cover. Minimality gives $2|S|\le n$.
+The same slot sum gives $m=Q\le2|S|\le n$, contradicting $m=n+1$.
+Thus $C_+(G)\ge n+\tau(G)$.
+
+For the standard cover-star upper bound
+\cite[Section~1, (1.2), p.~1]{jukna-single}, assign each edge to one selected endpoint in a minimum
+cover $S$. Each selected vertex has a neighbor outside $S$, so it receives
+at least one edge. If it receives $d$ edges, OR their other endpoints and
+AND the result with this vertex, using $(d-1)+1=d$ gates. The resulting
+stars partition the edge terms. OR their outputs using $|S|-1$ gates.
+The total is $m+\tau(G)-1=n+\tau(G)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:theta}]
+A simple theta has minimum degree two and $|E|=|V|+1$. Put $n=|V|$ and
+$k=\tau(G)$. Proposition~\ref{prop:positive} gives $C_+(G)=n+k$.
+Theorem~\ref{thm:binary} requires at least $n+k-1$ AND/OR gates.
+A circuit with total size at most $n+k-1$ would normalize to one with no
+NOT gates, contradicting the positive lower bound. Thus $C(G)\ge n+k$,
+and the positive construction supplies the reverse inequality.
+The no-four-cycle condition means exactly that no pair of the three
+interior parameters has sum two; a simple theta has at most one zero
+parameter. These include the adjacent-hub and triangular cases.
+\end{proof}
+
+\section{An explicit eighteen-gate circuit}
+
+We now apply the general theorem to the labelled graph and give its full
+numbered circuit.
+
+\begin{lemma}[The labelled graph]\label{lem:parameters}
+The graph of Corollary~\ref{cor:18} has twelve vertices, thirteen edges,
+minimum degree two, and simple cycles of lengths seven, seven and twelve.
+Its unique minimum cover is $S_0=\{0,1,3,5,8,10\}$, of size six.
+\end{lemma}
+\begin{proof}
+The three internally disjoint hub-to-hub paths have lengths one, six and
+six. Every simple cycle uses two of them, giving the stated lengths.
+The hubs have degree three and all other vertices degree two.
+The six pairwise disjoint edges
+\[
+ (0,2),\ (3,4),\ (5,6),\ (7,8),\ (9,10),\ (11,1)
+\]
+force every cover to have size at least six, and $S_0$ is a cover.
+A cover omitting one hub must include the other. On each long path the
+six-vertex segment from its first interior to the omitted hub has a
+matching of size three. Since that hub is omitted, at least three interior
+vertices on each path must be selected, giving at least seven vertices
+altogether. Thus every size-six cover contains both hubs. Each remaining
+five-vertex interior path has unique minimum cover at its second and fourth
+vertices, proving uniqueness.
+\end{proof}
+
+Here the positive obstruction can be seen at one hub: the three neighbors
+$1,2,7$ of $0\in S_0$ include two outside $S_0$ and one inside it. They
+would require three consumption gates, whereas Lemma~\ref{lem:slots}
+allows two at a hypothetical seventeen-gate circuit.
+
+The upper bound follows directly from six stars and is independently
+checkable without any lower-bound argument. Define
+\begin{align*}
+A_0&=x_0\AND(x_1\OR x_2\OR x_7),&
+A_1&=x_1\AND(x_6\OR x_{11}),\\
+A_3&=x_3\AND(x_2\OR x_4),&
+A_5&=x_5\AND(x_4\OR x_6),\\
+A_8&=x_8\AND(x_7\OR x_9),&
+A_{10}&=x_{10}\AND(x_9\OR x_{11}).
+\end{align*}
+Distributivity shows that their disjunction is precisely the thirteen
+labelled edge terms. The first star costs three gates; each other star
+costs two. Five further OR gates combine the stars. The total is
+$3+5\cdot2+5=18$.
+
+For a fully indexed witness, primary wires are $0,\ldots,11$ and each row
+below defines the indicated new wire. The output is wire $29$.
+\begin{center}
+\begin{tabular}{rl@{\qquad}rl@{\qquad}rl}
+\toprule
+Wire&Operation&Wire&Operation&Wire&Operation\\
+\midrule
+12&$1\OR2$&13&$12\OR7$&14&$0\AND13$\\
+15&$6\OR11$&16&$1\AND15$&17&$2\OR4$\\
+18&$3\AND17$&19&$4\OR6$&20&$5\AND19$\\
+21&$7\OR9$&22&$8\AND21$&23&$9\OR11$\\
+24&$10\AND23$&25&$14\OR16$&26&$18\OR20$\\
+27&$22\OR24$&28&$25\OR26$&29&$28\OR27$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Corollary~\ref{cor:18}]
+Lemma~\ref{lem:parameters} and Theorem~\ref{thm:binary} require seventeen
+AND/OR gates. A circuit with at most seventeen total gates would normalize
+to a positive circuit of at most that size, contradicting
+Proposition~\ref{prop:positive}. The explicit circuit proves the upper
+bound.
+\end{proof}
+
+\section{A cycle with two pendant leaves}\label{sec:leaves}
+
+This section proves Theorem~\ref{thm:leaves}, using the same branch count
+and the equality case of the positive argument.
+
+\begin{lemma}[Restriction does not create branches]\label{lem:restriction}
+Fix some inputs of a normalized circuit to constants. Propagate constants,
+suppress resulting projections and repeated-operand gates, and remove
+dead gates. If the resulting function is nonconstant, its normalized
+circuit has no more branching wires than the original.
+\end{lemma}
+\begin{proof}
+Deleting a constant wire or a dead gate removes vertices and arcs and
+cannot increase an outdegree. The only other graph operation suppresses
+a gate $q$ whose remaining value is its single parent $p$. Redirect all
+uses of $q$ to $p$, including the selected output if necessary. Write
+$d$ for the number of consumers of $p$ other than $q$, and $t$ for the
+number of consumers of $q$. The new outdegree of $p$ is at most $d+t$;
+coincident uses may reduce it. If neither $p$ nor $q$ previously branched,
+then $d=0$ and $t\le1$, so the merged wire does not branch. Otherwise the
+one merged wire contributes at most the previous two branch indicators.
+All other outdegrees are unchanged or decrease. These operations implement
+the local normalization after restriction, proving the claim by induction
+on their number. Arbitrary resynthesis of the restricted function is not
+part of the operation asserted here.
+\end{proof}
+
+\begin{corollary}[An induced core]\label{cor:core}
+Let $G$ have $n$ vertices and no isolated vertex. Suppose an induced
+subgraph $H$ is nonempty, has minimum degree at least two, and has no
+four-cycle. Then
+every circuit for $F_G$ has at least $n-1+\tau(H)$ AND/OR gates.
+\end{corollary}
+\begin{proof}
+Normalize the circuit for $G$. Set every input outside $H$ to zero and
+use the local simplification of Lemma~\ref{lem:restriction}. The remaining
+function is exactly $F_H$. The proof of Theorem~\ref{thm:binary} requires
+at least $\tau(H)$ branches in that circuit, so at least as many were
+present in the original normalized DAG. Apply Lemma~\ref{lem:budget}
+there, with all $n$ original inputs essential.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:leaves}]
+The graph has $n=2k+2$ vertices and $2k+2$ edges. Its induced cycle has
+cover number $k$. Thus every normalized circuit satisfies
+\begin{equation}\label{eq:leafbudget}
+                   g\ge3k+1+t,
+\end{equation}
+where $t$ counts NOT gates.
+
+The only covers of the cycle of size $k$ are its two alternating
+bipartition classes. Indeed its complement would be an independent set
+of size $k$; around the cycle every gap between consecutive selected
+vertices must have exactly one omitted vertex. If the two roots have
+the same parity, that class covers the enlarged graph, so $\tau(G)=k$.
+If they have opposite parity, no cover of the enlarged graph has size
+$k$: its cycle part must already have size $k$, leaving neither leaf
+available, and would therefore need both roots. One alternating cover
+together with the other root is a cover of size $k+1$.
+
+For completeness, the cover construction assigns each edge to one of
+its endpoints in a minimum cover $S$. Every $v\in S$ has a neighbor
+outside $S$, since otherwise it could be removed from $S$, so it receives
+at least one edge regardless of how edges within $S$ are assigned.
+A star with $d$ assigned edges costs $d$ gates: $d-1$ OR gates on its
+neighbors and one AND with its center. Joining the $|S|$ stars uses
+$|S|-1$ further gates, for a total $|E|+|S|-1$.
+This gives upper bounds $3k+1$ and $3k+2$ in the two cases.
+Equation~\eqref{eq:leafbudget} settles the same-parity case.
+
+Now suppose the roots have opposite parity, and normalize a circuit of
+at most $3k+1$ gates. Equation~\eqref{eq:leafbudget} forces exactly
+$3k+1$ gates and $t=0$, so this normalized circuit is positive.
+Let $S$ be the eligible \emph{cycle} vertices. Every cycle edge has
+endpoints of degree at least two. Lemma~\ref{lem:carrier} therefore
+shows that $S$ covers the cycle, and that its first branching carriers
+are distinct with singleton supports. There are at least $k$ of them.
+Equality in the incidence budget permits only $k$ branches altogether.
+Consequently $|S|=k$, $S$ is one alternating class, and these are all the
+branches. Each has exactly two consumers. No leaf is eligible, because
+each branch carries only its selected cycle vertex.
+
+Exactly one root belongs to $S$; call it $v$. As in the proof of
+Lemma~\ref{lem:slots}, only the two exits of $b(v)$ can
+lead to gates consuming $v$, so at most two gates consume it. Its three
+incident edges each have a meeting AND gate consuming $v$.
+The meeting gate exists for any edge, including a leaf edge: take the
+first wire true on that pair and false on both singletons, as in the
+first paragraph of the proof of Lemma~\ref{lem:carrier}.
+These three gates are distinct. If two coincided, their parent not
+carrying $v$ would carry both other endpoints. Among any two of the
+three neighbors, at least one is an ineligible cycle vertex. Every
+carrier of that vertex is a cut carrier, so Lemma~\ref{lem:carrier}
+makes its support a singleton, a contradiction. Thus three gates
+consume $v$, which is impossible. The opposite-parity case requires
+$3k+2$ gates.
+\end{proof}
+
+The eight-cycle in Theorem~\ref{thm:leaves} uses opposite classes: vertices $0$ and $3$
+have different parity and are not adjacent. An explicit fourteen-gate
+witness, returning wire $23$ from primary wires $0,\ldots,9$, is
+\begin{center}
+\begin{minipage}{0.9\linewidth}
+\centering
+\begin{tabular}{rl@{\qquad}rl}
+\toprule
+Wire&Operation&Wire&Operation\\
+\midrule
+10&$1\OR7$&11&$10\OR8$\\
+12&$0\AND11$&13&$1\OR3$\\
+14&$2\AND13$&15&$4\OR9$\\
+16&$3\AND15$&17&$4\OR6$\\
+18&$5\AND17$&19&$6\AND7$\\
+20&$12\OR14$&21&$16\OR18$\\
+22&$20\OR21$&23&$22\OR19$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+Its five stars have centers $0,2,3,5,7$ and partition the ten edge terms.
+Thus distributivity proves correctness and the listed rows establish the
+gate count directly.
+
+\section{Binary gates in forests and unicyclic graphs}
+\label{sec:forest-binary}
+
+To control negations on decorated cycles and general subcubic unicyclic graphs,
+we count only binary AND/OR gates, leaving unary NOT gates uncharged. The
+good-leaf induction below is the one used for the charged forest theorem in the
+public circuit account\cite[Section~4]{edge-note}; we give the full argument
+because its elimination step admits the stronger binary count.
+
+\begin{lemma}[Binary gate elimination]\label{lem:binary-elimination}
+Let a circuit compute a function $f$ essential in a primary input $x$, and
+let $B$ be its number of AND/OR gates. Unary NOT gates are unrestricted.
+If $f|_{x=b}$ is nonconstant, that restriction has a circuit with at most
+$B-1$ binary gates. If both restrictions are nonconstant, at least one
+has a circuit with at most $B-2$ binary gates.
+\end{lemma}
+\begin{proof}
+For this count, suppress each unary NOT and record its effect by a sign
+on the corresponding use of its source wire. The output may also carry
+a sign. A binary gate then reads signed earlier wires. If its two operands
+have the same underlying source, equal signs make it a signed copy and
+opposite signs make it constant. Remove such gates, propagate constants,
+and prune dead gates. This never increases the binary count, and every
+remaining binary gate has two distinct underlying operands. Signed uses
+can always be realized again by unary NOT gates, which do not affect the
+quantity being counted.
+
+If this simplification already removes a binary gate, the one-gate claim
+applied to the simplified circuit will also give the two-gate claim when
+needed. We may therefore work with a normalized signed circuit. The
+output is not a signed copy of $x$, because the relevant restriction is
+nonconstant. Essentiality implies that some binary gate reads $x$ with
+either sign. Fixing $x$ makes every such reader a constant or a signed
+copy, so at least one binary gate disappears. This proves the first claim.
+
+For the second claim, if two distinct binary gates read $x$, either
+restriction removes both. Otherwise there is a unique reader $g$.
+Choose $x$ so that its signed occurrence at $g$ is the absorbing value:
+zero for AND or one for OR. Then $g$ becomes constant. It is not the
+signed output, since this restriction is nonconstant. Since $g$ is live,
+a later binary gate reads its output and also disappears after constant
+propagation. These are two distinct binary gates, as required.
+\end{proof}
+
+\begin{theorem}[The binary forest bound]\label{thm:forest-binary}
+Let $T$ be a finite forest and let $A$ be a set of vertices incident with
+no edge of $T$. Suppose $A\ne\varnothing$ or $E(T)\ne\varnothing$.
+Every AND/OR/NOT circuit computing
+\[
+ F_{T,A}(x)=\left(\bigvee_{a\in A}x_a\right)\OR F_T(x)
+\]
+has at least
+\[
+                   |A|+|E(T)|+\tau(T)-1
+\]
+binary AND/OR gates. In particular, each NOT gate is charged in addition
+to this lower bound for the total size.
+\end{theorem}
+\begin{proof}
+A function depending on $s$ inputs needs at least $s-1$ binary gates:
+in its live DAG, with $B$ binary and $t$ unary gates, the $2B+t$
+operand incidences are at least $s+B+t-1$. This also covers the case
+of an output input and $s=1$.
+
+Induct on $m=|E(T)|$, simultaneously for all $A$ and $T$.
+If $m=0$, the function is the OR of $|A|$ essential inputs, so the
+preceding count proves the assertion. A single edge with $A$ empty
+has two essential inputs and needs one binary gate, again giving the
+assertion.
+
+Every finite forest with an edge has a leaf $\ell$ whose neighbor $p$
+either has degree at most two or has another leaf neighbor $\ell'$.
+To prove this, take an endpoint of a longest path. Its neighbor has
+at most one further neighbor on that path. Any other neighbor off the
+path must itself be a leaf, since otherwise acyclicity allows the
+path to be lengthened. Neither $p$ nor $\ell$ lies in $A$.
+
+First suppose $p$ has another leaf $\ell'$. Set $x_\ell=0$.
+The remaining function is $F_{T-\ell p,A}$ and is nonconstant, because
+the edge $p\ell'$ remains. Lemma~\ref{lem:binary-elimination} saves at
+least one binary gate. Moreover
+$\tau(T-\ell p)=\tau(T)$: a cover of the smaller forest which omits
+$p$ contains $\ell'$, and replacing $\ell'$ by $p$ covers $T$ without
+increasing its size. Induction therefore gives
+\[
+ B\ge 1+|A|+(m-1)+\tau(T)-1
+   =|A|+m+\tau(T)-1.
+\]
+
+Otherwise $\deg(p)\le2$. Both restrictions at $\ell$ are nonconstant,
+except in the single-edge case already handled. By
+Lemma~\ref{lem:binary-elimination}, some restriction saves at least
+two binary gates. If it sets $x_\ell=0$, one edge is deleted and the
+cover number falls by at most one: adding $p$ to a residual cover
+covers the original forest. The induction bound, plus the two removed
+gates, is at least
+\[
+ 2+|A|+(m-1)+(\tau(T)-1)-1
+ =|A|+m+\tau(T)-1.
+\]
+If it sets $x_\ell=1$, the term $x_p$ becomes a free OR input and
+absorbs all edges at $p$. At most two edges are deleted, the cover
+number again falls by at most one, and no remaining edge meets
+$A\cup\{p\}$. Induction now gives at least
+\[
+ 2+(|A|+1)+(m-2)+(\tau(T)-1)-1
+ =|A|+m+\tau(T)-1
+\]
+binary gates. These estimates use lower bounds on the actual nonnegative
+residual edge and cover numbers; no negative-size graph is invoked.
+This completes the induction.
+\end{proof}
+
+\subsection{Graphs with one cycle}
+
+The forest bound also excludes every negation-bearing counterexample to
+the star count in the following larger class. A graph is called
+\emph{unicyclic} here if it is connected and has exactly one cycle.
+
+\begin{theorem}[A binary bound for unicyclic graphs]\label{thm:unicyclic-binary}
+Let $G$ be a finite simple unicyclic graph of maximum degree at most three,
+whose unique cycle has length different from four. Let $A$ be a disjoint
+set of additional inputs. Every circuit computing
+\[
+ F_{G,A}(x)=\left(\bigvee_{a\in A}x_a\right)\OR F_G(x)
+\]
+has at least $|A|+|E(G)|+\tau(G)-2$ binary gates. Consequently a circuit
+with at least one NOT has total size at least
+$|A|+|E(G)|+\tau(G)-1$.
+\end{theorem}
+\begin{proof}
+Induct on $m=|E(G)|$, simultaneously for all $A$.
+If $G$ is its unique cycle, set the additional inputs to zero one at a
+time. Each restriction preserves a nonconstant edge function and saves
+one binary gate by Lemma~\ref{lem:binary-elimination}.
+The remaining cycle has minimum degree two and no four-cycle, so
+Theorem~\ref{thm:binary} gives at least $m+\tau(G)-1$ binary gates.
+This proves a bound one stronger than required.
+
+Otherwise choose a leaf $\ell$ at maximum distance from the cycle and
+write $p$ for its neighbor. Every component off the cycle is a tree
+attached at one cycle vertex: a second attachment would create a second
+cycle. Thus if $p$ is off the cycle, every child of $p$ is a leaf.
+Since its degree is at most three, it either has another leaf neighbor
+or has degree two. If $p$ is on the cycle, it has degree three.
+
+If $p$ has another leaf neighbor, set $x_\ell=0$. At least one binary
+gate disappears. The graph remains unicyclic, loses one edge, and has
+the same cover number, by the leaf-cover exchange in the proof of
+Theorem~\ref{thm:forest-binary}. Induction gives the desired bound.
+
+In each of the remaining cases both restrictions at $\ell$ are
+nonconstant: the zero restriction retains the cycle, and the one
+restriction contains the free term $x_p$. Therefore some restriction
+saves two binary gates. We show that both restricted functions require
+at least $|A|+m+\tau(G)-4$ binary gates.
+
+At value zero the remaining graph is connected and unicyclic, with
+$m-1$ edges and cover number at least $\tau(G)-1$, since adding $p$ to
+a residual cover covers $G$. Induction gives the required estimate.
+At value one, $x_p$ is a free OR term and absorbs every edge incident
+with $p$. If $p$ is off the cycle, it has degree two; removing $\ell,p$
+leaves a connected unicyclic graph with $m-2$ edges. Its cover number is
+at least $\tau(G)-1$, and the free input set now has size $|A|+1$.
+Induction gives
+\[
+ (|A|+1)+(m-2)+(\tau(G)-1)-2
+ =|A|+m+\tau(G)-4.
+\]
+If $p$ is on the cycle, removing it breaks the only cycle and deletes
+three edges. The remaining graph is a forest with cover number at least
+$\tau(G)-1$. Theorem~\ref{thm:forest-binary} gives
+\[
+ (|A|+1)+(m-3)+(\tau(G)-1)-1
+ =|A|+m+\tau(G)-4.
+\]
+The free set contains $p$, so the forest theorem applies even if no
+edge remains. Adding the two saved binary gates proves the induction.
+The total-size assertion follows by charging the actual NOT gates.
+\end{proof}
+
+This theorem reduces the star-count question for this unicyclic class
+to positive circuits. It does not address graphs with several cycles.
+
+\section{Cycles with pendant leaves}\label{sec:decorated-cycles}
+
+Prescribing a graph function on two-element inputs is the graph
+representation viewpoint of Jukna\cite[Section~1.7.2, pp.~42--43]{jukna-book}.
+Here every pair is tested, including pairs within a bipartition class;
+the bipartite convention in that source tests only pairs across classes.
+We also prescribe the empty and singleton inputs explicitly.
+The positive lower bound uses only these inputs of weight at
+most two. The following version of the carrier lemma makes that scope
+explicit; it places no condition on larger independent inputs.
+
+\begin{lemma}[Carriers under a weight-two promise]\label{lem:weighttwo-carrier}
+Let $G$ have no four-cycle, and let a normalized positive circuit agree
+with $F_G$ on all inputs of weight at most two. If a wire cuts $v$ and
+carries both $v$ and $x\ne v$, then $x\notin N(v)$ and
+$N(v)\subseteq N(x)$. In particular, a cutting carrier of a vertex of
+degree at least two has singleton support. The eligible vertices meet
+every edge whose two endpoints have degree at least two.
+\end{lemma}
+\begin{proof}
+Write $c$ for the cutting carrier. For $w\in N(v)$, the circuit is one
+on $\{v,w\}$ and $c$ is one there. Regard $c$ as an independent input to
+the part of the circuit above it. That part no longer depends on the
+primary input $v$. Replacing $v$ by $x$ leaves $c$ equal to one and can
+only increase the remaining primary inputs. Its output on $\{x,w\}$ is
+therefore one. If $x=w$, this contradicts the singleton value; otherwise
+it implies $xw\in E(G)$. This proves both assertions about neighborhoods.
+If $v$ has two distinct neighbors, their adjacency to both $v$ and $x$
+would give a four-cycle. Thus its cutting carriers have singleton support.
+
+Suppose now that neither endpoint of an edge $uv$ is eligible and both
+have degree at least two. Choose the earliest wire which is one on
+$\{u,v\}$ and zero on both singletons. As in the proof of
+Lemma~\ref{lem:carrier}, it is an AND gate $g$ with parents $a,b$
+carrying $u,v$, respectively. Every carrier route from $u$ to $a$ has
+unique exits, so $a$ and then $g$ cut all influence of $u$; the same
+holds for $b,v$. The first part gives singleton supports $\{u\}$ and
+$\{v\}$ for $a,b$. Also $b$ is independent of $u$: any path from $u$
+would have to pass through $a$ and its sole consumer $g$, and then reach
+its parent $b$, creating a directed cycle. Choose
+$w\in N(u)\setminus\{v\}$. We have
+\[
+ b(\{u,w\})=b(\{w\})=0,
+ \qquad g(\{u,w\})=g(\{w\})=0.
+\]
+Because $g$ cuts $u$, the two output values agree. They should be one
+and zero, respectively, a contradiction. The eligible set therefore
+meets every such edge.
+\end{proof}
+
+\subsection{Arbitrarily many separated pendant roots}
+
+The carrier argument can count several marked roots together. This
+avoids charging a shared branching wire once for each root it carries,
+and gives an exact result with no restriction on the number of leaves.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spaced-leaves}]
+Normalize such a positive circuit, and write $g$ for its gate count.
+All $n=N+r$ inputs are essential, and $m=|E(G)|=n$.
+The exact incidence identity is
+\[
+             q:=\sum_{w\ne\mathrm{out}}(\deg^+(w)-1)=g-n+1.
+\]
+Let $S$ be the eligible cycle vertices. By
+Lemma~\ref{lem:weighttwo-carrier}, $S$ covers the cycle and its first
+branching carriers $b(v)$ are distinct singleton carriers.
+Let $A$ consist of the marked roots in $S$ whose two cycle neighbors
+are outside $S$. We first prove
+\begin{equation}\label{eq:collective-leaf-budget}
+                              q\ge |S|+|A|.
+\end{equation}
+
+Partition $A=E\sqcup R$ according as the attached leaf is eligible
+or ineligible. A cutting carrier of a leaf at $v\in A$ has singleton
+support contained in $N_G(v)$, by the neighborhood inclusion in
+Lemma~\ref{lem:weighttwo-carrier}. It cannot carry either cycle neighbor
+of $v$: those vertices are ineligible, so all their carriers are
+singleton. Thus a cutting carrier of this leaf is singleton.
+For $v\in E$ this applies to the leaf's first branching carrier; these
+$|E|$ branches are distinct from all first cycle branches and from each
+other. For $v\in R$ it applies to every carrier of its leaf.
+
+Choose a first-creation gate for each of the three edges at each
+$v\in R$. Its parent carrying the endpoint other than $v$ is singleton;
+its parent carrying $v$ does not carry that endpoint. The gate therefore
+has empty singleton support. The three gates at one root are distinct.
+Distinct marked roots have disjoint neighborhoods, by their separation.
+A gate chosen at one root cannot also first-create an edge at another.
+Every parent true on the second pair must carry one of its endpoints;
+otherwise that parent would be an earlier first-creation wire. The
+singleton parent carries neither endpoint of the second pair, a
+contradiction. The same argument distinguishes the three edges at one
+root. There are therefore $3|R|$ distinct chosen gates.
+
+Let $W$ be the wires carrying at least one root in $R$. Its primary
+inputs are exactly those $|R|$ roots, and each gate in $W$ has an incoming
+arc from $W$. There are at least $|W|-|R|$ internal arcs. The output and
+all chosen gates lie outside $W$, while each chosen gate receives an arc
+from $W$. Consequently
+\[
+ 3|R|\le\#\{\text{arcs leaving }W\}
+       \le |R|+\sum_{w\in W}(\deg^+(w)-1).
+\]
+The contribution to $q$ inside $W$ is at least $2|R|$.
+The $|S|-|R|$ singleton branches $b(v)$ for $v\in S\setminus R$
+lie outside $W$, as do the $|E|$ singleton leaf branches identified
+above. Each contributes at least one. This proves
+$q\ge2|R|+|S|-|R|+|E|=|S|+|A|$.
+
+It remains to compare this quantity with the cover number. Let the
+$i$th arc have $\ell_i\ge2$ internal unmarked vertices, and put
+$k_i=\lfloor\ell_i/2\rfloor$. A minimum cover may be chosen to contain
+all roots, by exchanging each selected leaf for its root. The uncovered
+internal paths then give
+\[
+                         \tau(G)=r+\sum_i k_i.
+\]
+Write $x_i$ for the membership bit in $S$ of root $i$, and $y_i,z_i$
+for those of the first and last internal vertices on arc $i$. Let $c_i$
+count the selected internal vertices. The middle $\ell_i-2$ vertices
+contain $k_i-1$ disjoint edges, so
+\[
+                          c_i\ge k_i-1+y_i+z_i.
+\]
+Because $S$ covers the two boundary edges,
+$y_i=x_i y_i+1-x_i$ and
+$z_i=x_{i+1}z_i+1-x_{i+1}$.
+Thus the number
+$b_i=x_i y_i+x_{i+1}z_i$ of selected marked endpoints with a selected
+neighbor on this arc satisfies
+\[
+                     b_i\le c_i-k_i+x_i+x_{i+1}-1.
+\]
+Every selected marked root outside $A$ contributes to at least one
+$b_i$. Summing gives
+\[
+ \sum_i x_i-|A|\le\sum_i b_i
+ \le\sum_i c_i-\sum_i k_i+2\sum_i x_i-r.
+\]
+Rearranging yields $|S|+|A|\ge r+\sum_i k_i=\tau(G)$.
+Together with~\eqref{eq:collective-leaf-budget}, this proves
+$g\ge n+\tau(G)-1=m+\tau(G)-1$.
+
+The cover-star construction attains this number. If a charged circuit
+has a NOT gate, Theorem~\ref{thm:unicyclic-binary} gives at least
+$m+\tau(G)-2$ binary gates and hence at least $m+\tau(G)-1$ gates in
+total. With no NOT gate the positive lower bound applies. This proves
+both exact values.
+\end{proof}
+
+For example, the cycle $C_{3r}$ with a leaf at every third vertex has
+exact all-gate (NOT included) size $6r-1$ for every $r\ge3$; in particular,
+the twelve-cycle with leaves at $0,3,6,9$ has exact size $23$. When all
+marked roots share a parity, the positive weight-two-promise lower bound
+is also covered by \texttt{L-meta-171404}\cite{even-roots}; the proof above
+requires no parity restriction and, together with
+Theorem~\ref{thm:unicyclic-binary}, gives the exact all-gate value.
+
+\subsection{Three odd arcs with adjacent roots}
+
+When there are three marked roots whose consecutive arcs all have odd length,
+the separation assumption of Theorem~\ref{thm:spaced-leaves} can be removed,
+and the argument also includes the seven-cycle ($k=3$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:three-odd-arcs}]
+Write $n=m=2k+4$. Suppose that a normalized positive promise circuit has
+$g\le3k+4$ gates. Its eligible cycle vertices form a cover $S$ of the
+cycle, with distinct singleton first branching carriers. Thus
+\[
+ k+1\le |S|\le q:=g-n+1\le k+1.
+\]
+Equality holds throughout. Every branching wire is one of these
+$k+1$ singleton carriers and has outdegree two; every other nonoutput
+wire has outdegree one. Each selected cycle vertex has at most two
+consumption gates, and every path from its input to a wire that does
+not carry it passes a consumption gate. All leaves are ineligible,
+and every carrier of an ineligible cycle vertex is singleton.
+
+A selected marked root cannot have both cycle neighbors outside $S$.
+Indeed, the cut-neighborhood inclusion then makes all carriers of its
+leaf singleton as well. The first-creation gates of its three incident
+edges would be distinct consumption gates, exceeding its two exits.
+A minimum cover of an odd cycle induces exactly one cycle edge $e$:
+its independent complement has $k$ vertices incident to $2k$ distinct
+cycle edges. Every selected marked root must therefore be an endpoint
+of $e$.
+
+Precisely one marked arc contains $e$. On each of the other two odd
+arcs, membership in $S$ alternates, so its endpoint bits are opposite.
+The endpoints of the arc containing $e$ have equal bits. If only one
+marked root were selected, it would lie outside that arc and could not
+be an endpoint of $e$. Hence exactly two marked roots are selected,
+and they are the two endpoints of $e$. They are adjacent. Call them
+$u,v$, their leaves $a,b$, and their other cycle neighbors $p,q$.
+The vertices $p,q$ are distinct and ineligible.
+
+For any ineligible cycle vertex $z$, follow its unique carrier route
+to its first consumption gate $c_z=A_z\AND B_z$. The parent $A_z$ has
+singleton support $\{z\}$, and $B_z$ is independent of $z$: a path from
+$z$ to $B_z$ would have to pass through $c_z$ and create a directed
+cycle. The gate $c_z$ cuts every path from $z$ to the output.
+For each neighbor $t$ of $z$, the output differs on $\{t\}$ and
+$\{z,t\}$, so $c_z$ differs too. Since $A_z(\{t\})=0$,
+$c_z(\{z,t\})=1$. Independence of $B_z$ gives $B_z(\{t\})=1$.
+Thus $c_z$ first-creates every edge $zt$ and consumes each neighbor
+$t$. In particular, $c_p$ consumes $u$ and $c_q$ consumes $v$.
+These gates are distinct: a common gate would have singleton parents
+$\{p\}$ and $\{q\}$, whereas its other parent must carry all neighbors
+of a cycle vertex of degree at least two.
+
+Let $h$ first-create $uv$. It consumes $u,v$ and differs from $c_p,c_q$,
+whose singleton parents carry neither endpoint of $uv$.
+The complete consumption sets of $u,v$ are therefore
+$\{h,c_p\}$ and $\{h,c_q\}$. First creation of $ua$ cannot occur at
+$c_p$, whose singleton parent carries neither $u$ nor $a$; hence it
+occurs at $h$. Likewise $h$ first-creates $vb$.
+Label its parents $A,B$ so that $A$ carries $u$ and not $v$, and $B$
+carries $v$ and not $u$. First creation of the pendant edges forces
+$B$ to carry $a$ and not $b$, and $A$ to carry $b$ and not $a$.
+Consequently $h$ is true on
+\[
+                X=\{a,b\},\qquad Y=\{u,a\},\qquad Z=\{v,b\}.
+\]
+It is the first consumption of both ineligible leaves and cuts every
+path from either leaf to the output.
+
+We next show that at most one ineligible cycle vertex $z$ has its
+singleton carrier $A_z$ true on $X$. Every such carrier lies after
+$h$. Otherwise a path from a leaf through $A_z$ to the output must
+pass through $h$ later. Since $A_z$ is true on $X$ but carries neither
+leaf, its ancestors would already contain a first-creation gate for
+$ab$, consuming both unique leaf routes before $h$, a contradiction.
+Every $X$-true signal after $h$ is generated from $h$: all other primary
+inputs are zero, and the two leaf routes cannot bypass this cut.
+
+The gate $h$ is not a branching wire. An AND output carrying a vertex
+has two distinct parents carrying it, hence an earlier branching
+carrier. It cannot itself be that vertex's first branching carrier.
+Here all branches are first branching carriers. Normalization removes
+repeated-parent projections, and outdegree counts operand occurrences.
+Any vertex carried by $h$ is carried by both distinct parents $A,B$ and therefore has an earlier branching carrier, so it must be a selected cycle vertex $s\in S$. If $h$ carries such an $s$, then every $X$-true descendant of $h$ carries $s$ by topological induction through positive gates (since every $X$-true signal after $h$ originates from $h$), so none is a singleton carrier of an ineligible cycle vertex.
+If $h$ has empty singleton support, follow its unique output path up
+to its first branching wire, or until the signal dies or reaches the
+output. Every $X$-true gate on this prefix is OR: because $h$ cuts all paths from $a,b$ to the output and the prefix before the first branch does not split, no side parent outside the prefix can be $X$-true, so an $X$-true AND gate would require two distinct $X$-true parents on the prefix, which is impossible. Singleton supports on the OR prefix are
+nondecreasing. They can therefore equal the singleton of at most one
+ineligible cycle vertex. If an $X$-true branch $b(s)$ is reached, it
+carries the selected vertex $s$ and dominates every later surviving
+$X$-true signal. Positivity then makes each such signal carry $s$.
+This proves the claim, including arbitrary sharing in the original
+circuit.
+
+The outputs on $X,Y$ are respectively zero and one. Their only changed
+inputs are $b,u$. All influence of $b$ passes through $h$, and all
+influence of $u$ passes through $h$ or $c_p$. Since $h=1$ on both
+assignments, positivity of the downstream circuit gives
+$c_p(X)=0$ and $c_p(Y)=1$. In particular, $A_p(Y)=1$.
+Every path from $u$ to $A_p$ passes through a consumption gate of $u$;
+it cannot pass through $c_p$, because $A_p$ is its parent. It must
+therefore pass through $h$. Every path from $b$ to $A_p$ also passes
+through $h$. The cut principle now gives $A_p(X)=A_p(Y)=1$.
+Applying the same argument to $X,Z$ gives $A_q(X)=1$. This contradicts
+the preceding claim because $p\ne q$. Thus $g\ge3k+5$.
+
+Write $d_i$ for the three arc lengths. Selecting the roots and
+alternating along the internal paths gives a cover of size
+$3+\sum_i(d_i-1)/2=k+2$. A cover of size $k+1$ would consist entirely
+of a minimum cycle cover containing all three roots. Each odd marked
+arc would then need a selected--selected edge, contradicting the unique
+such edge in a minimum odd-cycle cover. Thus $\tau(G)=k+2$.
+The cover-star construction
+uses $m+\tau(G)-1=3k+5$ gates. If a charged circuit has a NOT gate,
+Theorem~\ref{thm:unicyclic-binary} supplies at least $3k+4$ binary
+gates, and hence at least $3k+5$ gates in total. Otherwise the positive
+lower bound applies. This proves both exact values.
+\end{proof}
+
+\subsection{Four odd arcs with arbitrary adjacency}
+
+The next proof counts the extra branch needed by two selected marked
+roots together. If their first-creation gates overlap, their carrier
+routes have already merged; the saved boundary gate is offset by an
+extra internal arc.
+
+\begin{proof}[Proof of Theorem~\ref{thm:four-odd-arcs}]
+Write $d_1,\ldots,d_4$ for the arc lengths and $n=m=2k+4$.
+Exchanging each selected leaf for its root shows that a minimum cover
+can be chosen to contain all four roots and none of their leaves.
+The remaining internal paths have $d_i-1$ vertices. Their disjoint
+matchings and alternating covers give
+\[
+             \tau(G)=4+\sum_i\frac{d_i-1}{2}=k+2.
+\]
+The cover-star construction therefore uses $3k+5$ gates.
+Suppose a normalized positive promise circuit has $g\le3k+4$ gates.
+Its eligible cycle vertices form a cover $S$, and the incidence budget
+satisfies
+\[
+                    k\le |S|\le q:=g-n+1\le k+1.
+\]
+
+\paragraph{The case $|S|=k$.}
+Then $S$ is an alternating bipartition class of the cycle. The four
+marked roots alternate between the two classes, so exactly two of
+them, say $r,s$, belong to $S$. Their cycle neighbors are ineligible
+and have singleton carriers. By the cut-neighborhood inclusion,
+every cutting carrier of either attached leaf is singleton as well.
+Any additional carried vertex would be a cycle neighbor of its root,
+whose ineligibility makes all its carriers singleton.
+
+If both leaves are eligible, their distinct singleton first branches
+are additional to the $k$ cycle branches, giving $q\ge k+2$.
+If exactly one leaf is eligible, consider the other root $r$.
+Its three incident edges have distinct first-creation gates, all with
+empty singleton support. Let $W$ be the wires carrying $r$, and write
+$q_W=\sum_{w\in W}(\deg^+(w)-1)$. Every wire of $W$ has a carrier
+route from the primary input $r$. Thus $W$ contains at least $|W|-1$
+internal arcs. The three chosen gates lie outside $W$ and receive arcs
+from $W$, so $3\le1+q_W$. The $k-1$ other singleton cycle branches
+and the eligible leaf's singleton branch lie outside $W$.
+Consequently $q\ge2+(k-1)+1=k+2$.
+
+If neither leaf is eligible, choose a first-creation gate for each of
+the three edges at each of $r,s$. At one root the three gates are
+distinct and have empty singleton support. A gate shared between the
+two lists must correspond to edges through a common neighbor of $r,s$:
+its singleton parent at the first edge must carry an endpoint of the
+second pair. The cycle has length at least eight, so the two roots
+have at most one common neighbor. There are at least five distinct
+chosen gates.
+
+Now let $W$ be all wires carrying $r$ or $s$. Every component of $W$
+contains one of these two primary inputs. If all six chosen gates
+are distinct, at least $|W|-2$ internal arcs give
+$6\le2+q_W$, hence $q_W\ge4$.
+If a gate is shared, its singleton parent carries the common neighbor
+and its other parent carries both $r,s$. Their carrier routes meet
+inside $W$. Since every wire has a carrier route from one of these
+inputs, $W$ is connected as an undirected graph and contains at least
+$|W|-1$ internal arcs. The five outgoing chosen gates then give
+$5\le1+q_W$, again $q_W\ge4$.
+The $k-2$ other singleton cycle branches are outside $W$, so
+$q\ge4+(k-2)=k+2$ in either case. This excludes $|S|=k$.
+
+\paragraph{The case $|S|=k+1$.}
+Here $|S|=q$. Every branching wire is one of the singleton first
+branching carriers of $S$ and has outdegree two. All leaves are
+ineligible. Every selected cycle vertex has at most two consumption
+gates. Its complement $I$ has $k-1$ independent cycle vertices;
+there are exactly two cycle edges with both ends in $S$. Call these
+the selected edges. Every marked root in $S$ is incident to a selected
+edge, since otherwise its two ineligible cycle neighbors and its
+ineligible leaf require three distinct consumption gates.
+
+Let $t_i$ count selected edges on marked arc $i$. Since that arc is
+odd and has no $I$--$I$ edge, its endpoint membership bits are opposite
+when $t_i$ is even and equal when $t_i$ is odd. Also $\sum_i t_i=2$.
+If both selected edges lie in one arc, the root bits alternate, so
+there are two selected roots. Only one is an endpoint of that arc;
+the other cannot meet either selected edge, a contradiction.
+
+Suppose instead that two arcs have one selected edge each. If they
+are opposite, the four root bits consist of two equal pairs with
+opposite values. The two selected roots bound one special arc and
+must both meet its unique selected edge. This arc has length one,
+and that edge is a selected component $K_2$ with both endpoints marked.
+If the special arcs are consecutive, three consecutive root bits
+agree and the fourth is opposite. The fourth root cannot be the only
+selected one, since it meets neither selected edge. Thus three roots
+$a,b,c$ in order are selected. The selected edge on arc $ab$ must touch
+$a$, the one on arc $bc$ must touch $c$, and $b$ must touch at least
+one of them. At least one of those two arcs has length one. If only
+one does, it is again a selected $K_2$ component with marked endpoints;
+if both do, the selected edges form a path $a$--$b$--$c$ whose three
+vertices are marked. These are the only possibilities.
+
+\paragraph{A common-cut obstruction.}
+Under the present equality structure, suppose adjacent marked roots
+$a,b$, with leaves $\alpha,\beta$, have consumption sets
+$\{W,U\}$ and $\{W,V\}$, where $U\ne V$, and $W$ first-creates
+$ab$, $a\alpha$ and $b\beta$. We show this is impossible.
+The parents of $W$ place $a,b$ on opposite sides, with $\alpha$ on
+$b$'s side and $\beta$ on $a$'s side. Thus $W$ is true on the nonedge
+pair $\{\alpha,\beta\}$. Both leaves are ineligible, so $W$ is their
+first consumption and cuts every path from either to the output.
+
+If a branching wire occurs at or after $W$, choose the first, $t$.
+It still cuts both leaves and has singleton support $\{v\}$ for some
+selected cycle vertex. The output changes from zero to one between
+$\{a\}$ and $\{a,\alpha\}$, so positivity forces $t$ to change from
+zero to one. Since $t$ carries $v$, replacing $\alpha$ by $v$ in the
+circuit downstream of this cut makes the output one on $\{a,v\}$.
+The same comparison at $b$ gives output one on $\{b,v\}$. If $v$ is
+$a$ or $b$, singleton rejection is contradicted. Otherwise $v$ would
+be adjacent to both adjacent cycle vertices, creating a triangle.
+Thus the path from $W$ to the output is unbranched.
+
+Every side input on that path is independent of $W$ and of the two
+leaves: dependence would require a prior split or a directed cycle.
+At background $\{a\}$, changing $\alpha$ from zero to one changes
+$W$ and the output from zero to one, while all side inputs stay fixed.
+Every positive unary map along the path must therefore be the identity.
+At singleton $a$, all path wires are zero, every OR side input is zero,
+and every AND side input is one. The same holds at singleton $b$.
+To reject $\{\alpha,\beta\}$, which makes $W=1$, some gate on the
+path must be AND. Its path parent is zero on both root singletons and
+its side parent is one on both. It consumes both roots and differs
+from $W$, so it would equal both $U$ and $V$. This is impossible.
+
+\paragraph{Excluding the selected components.}
+For a selected $K_2$ component $ab$ with marked endpoints, let $p,q\in I$
+be their other cycle neighbors. First-creation gates $U,V$ for $ap,bq$
+have singleton parents $p,q$ and are distinct. A first-creation gate
+$W$ for $ab$ differs from them and consumes both roots.
+The two-consumption budget forces $W$ also to first-create the two
+pendant edges: the singleton $p$-parent prevents $U$ from creating
+$a\alpha$, and similarly at $b$. The common-cut obstruction applies.
+
+For a selected path $a$--$b$--$c$ with all three roots marked, let
+$p,q\in I$ be the other cycle neighbors of $a,c$, and denote the leaves
+by $\alpha,\beta,\gamma$. Let $U,V$ first-create $ap,cq$, and let
+$W_1,W_2$ first-create $ab,bc$. The singleton $p,q$ parents distinguish
+$U,V$ from both $W_i$. The endpoint budgets force $W_1$ to first-create
+$a\alpha$ and $W_2$ to first-create $c\gamma$.
+If $W_1\ne W_2$, these exhaust $b$'s consumptions, so $b\beta$ is
+first-created at one of them. If it is $W_1$, apply the common-cut
+obstruction to $a,b$, whose remaining gates $U,W_2$ are distinct;
+the other case is symmetric.
+
+If $W_1=W_2=W$, its parents respectively carry $a,c$ and $b$.
+First creation of the pendant edges places both $\alpha,\gamma$ on
+$b$'s parent. The gate $W$ first consumes both ineligible leaves and
+cuts them. It is one on both $\{a,\alpha\}$ and $\{a,\gamma\}$;
+all other primary inputs agree. The cut principle makes the outputs
+equal, although the former pair is an edge and the latter is a nonedge.
+This excludes the path component and completes the contradiction.
+
+The positive lower bound is $3k+5$ on the promised inputs, and the
+cover-star construction attains it for the full function. For a circuit
+with a NOT gate, Theorem~\ref{thm:unicyclic-binary} gives at least
+$m+\tau(G)-2=3k+4$ binary gates and hence at least $3k+5$ charged gates.
+With no NOT gate, the positive lower bound applies.
+\end{proof}
+
+For example, the eight-cycle with leaves at $0,1,2,5$, or at $0,1,4,5$,
+has exact charged size seventeen; the ten-cycle with leaves at $0,1,4,7$
+has exact size twenty.
+
+\subsection{Five roots with odd arcs}
+
+To settle five marked roots with odd consecutive-root arcs, we use two
+auxiliary carrier lemmas for positive weight-two-promise circuits on
+decorated cycles: a collective branch-budget bound for isolated selected
+roots, and a common-cut exclusion of fully marked selected path components.
+
+\begin{lemma}\label{lem:isolated-root-forest}
+Let $G$ be a cycle $C_N$, $N\ge7$, with at most one pendant leaf at
+any marked root. Consider a normalized positive circuit agreeing with
+$F_G$ on inputs of weight at most two. Let $S$ be its eligible cycle
+vertices, and let $A$ be the marked vertices of $S$ whose two cycle
+neighbors are outside $S$. Join two vertices of $A$ when they have a
+common cycle neighbor, obtaining a graph $D_A$. If $D_A$ is a forest,
+then the branch budget satisfies
+\[
+ q\ge |S|+|A|.
+\]
+\end{lemma}
+
+\begin{proof}
+Partition $A=E\sqcup R$ according as its attached leaf is eligible or
+ineligible. Every cutting carrier of a leaf at a root of $A$ is
+singleton. Indeed, the cut-neighborhood inclusion in
+Lemma~\ref{lem:weighttwo-carrier} puts any additional carried vertex
+among the root's neighbors. It cannot be the root itself, and either
+cycle neighbor is ineligible and has only singleton carriers. Thus the
+first branches of the $E$ leaves are distinct singleton wires, and
+all carriers of the $R$ leaves are singleton.
+
+For every $r\in R$, choose a first-creation gate for each of its three
+incident edges. It is an AND gate whose parents carry the two endpoints.
+The parent carrying the endpoint other than $r$ has singleton support.
+The three chosen gates are distinct: if one first-created two of these
+edges, its parents would have to carry the endpoints of each edge,
+which that singleton parent prevents. This argument uses first creation,
+not merely the value of the parent on a pair input.
+
+A chosen gate can be shared between roots $r,s$ only for their edges to
+the same cycle neighbor $u$. To see this, apply the endpoint-carrier
+condition to both edges. The singleton parent for the edge at $r$
+cannot carry $s\in S$, so it must carry the other endpoint of the edge
+at $s$, namely $u$. The other parent then carries both $r,s$.
+No gate is shared by three roots, since a cycle vertex has only two
+cycle neighbors. Each pair of roots shares at most one chosen gate.
+The $e$ shared gates therefore give $e$ distinct edges of a forest on
+$R$, and there are $3|R|-e$ distinct chosen gates.
+
+Let $W$ be the set of all wires carrying an element of $R$. Every
+wire of $W$ has a carrier route from an input in $R$. Moreover, a
+shared gate has a parent in $W$ where the routes from its two roots
+meet. Thus the underlying undirected internal graph on $W$ has at
+most $|R|-e$ components. If $I_W,O_W$ are its internal and outgoing
+arc counts, respectively, then
+\[
+ I_W\ge |W|-|R|+e,\qquad O_W\ge3|R|-e.
+\]
+For the second inequality, each chosen gate lies outside $W$, because
+its singleton other parent is zero on each singleton in $R$, and
+receives an arc from $W$. Hence
+\[
+ q_W=I_W+O_W-|W|\ge2|R|.
+\]
+The singleton first branches of $S\setminus R$ and of the $E$ leaves
+are distinct and lie outside $W$. All other branch contributions are
+nonnegative, so
+\[
+ q\ge2|R|+|S|-|R|+|E|=|S|+|A|.
+\]
+When $R$ is empty, the same conclusion follows directly from these
+singleton branches.
+\end{proof}
+
+\begin{lemma}[Fully marked selected paths]\label{lem:general-marked-path}
+Let $G$ be a cycle $C_N$, $N\ge7$, with one fresh pendant leaf at each of
+a set of distinct marked roots. Consider a normalized positive binary
+circuit agreeing with $F_G$ on inputs of weight at most two, and
+let $S$ be its eligible cycle vertices. Suppose every branching wire
+is a distinct singleton first carrier $b(v)$, for $v\in S$, and
+every such wire has outdegree two. Then no nontrivial path component
+of $G[S]$ is fully marked.
+\end{lemma}
+
+\begin{proof}
+Every leaf is ineligible: a branching carrier of a leaf would not be
+one of the prescribed singleton cycle carriers. Thus every carrier
+of a leaf cuts that leaf and has a unique consumer. Every selected
+cycle vertex has at most two distinct consumption gates. Indeed, if
+$K_v$ is the set of its carriers, all these wires are connected to
+the input $v$ by carrier routes, and its only branching carrier is
+$b(v)$. If $I_v$ and $O_v$ count internal and outgoing incidences,
+then
+\[
+ I_v\ge |K_v|-1,\qquad
+ I_v+O_v=|K_v|+1,
+ \qquad O_v\le2.
+\]
+Every consumption gate receives an outgoing incidence of $K_v$.
+
+For an edge $xy$, choose a first-creation gate $E(xy)$: an earliest
+wire which is one on $\{x,y\}$ and zero on both endpoint singletons.
+It is an AND gate whose parents carry the respective endpoints;
+it consumes both endpoints. If the same gate first-creates another
+edge, each parent must also carry an endpoint of that edge.
+
+Two consequences will be used. First, a gate cannot first-create
+the pendant edges at distinct nonadjacent marked roots $u,w$.
+Its parent carrying the leaf at $u$ is a cutting carrier of that
+leaf. To first-create the second pendant edge, this parent must
+carry either $w$ or the leaf at $w$. The cut-neighborhood inclusion
+of Lemma~\ref{lem:weighttwo-carrier} would respectively force $uw$
+to be an edge or force the distinct leaf roots to coincide.
+Second, if a pendant creation at $u$ also first-creates a cycle
+edge $xy$, at least one of $x,y$ is a cycle neighbor of $u$.
+The cutting leaf-carrier parent must carry that endpoint, and the
+same cut-neighborhood inclusion applies.
+
+We next prove a local common-cut obstruction. Suppose adjacent
+marked roots $u,w$ have a gate $F$ which first-creates $uw$ and
+both pendant edges $u\alpha,w\beta$. Suppose also that at least
+one root, say $u$, has another incident-edge first-creation gate
+$U\ne F$. We claim that this is impossible. The parents of $F$
+can be oriented to carry $u,\beta$ and $w,\alpha$, respectively.
+Since these are cutting leaf carriers with unique consumers, $F$
+cuts both leaves. Moreover
+\[
+ F(\{\alpha,\beta\})=1,
+ \qquad F(\{u\})=F(\{w\})=0.
+\]
+
+If a wire $z$ cuts $\alpha$ and carries a vertex $s$, compare the
+singleton $\{u\}$ with the edge input $\{u,\alpha\}$. Above $z$
+the output no longer depends on $\alpha$. Correctness and positivity
+therefore force
+\[
+ z(\{u\})=0,
+ \qquad z(\{u,\alpha\})=1.
+\]
+The case $s=u$ is impossible. Otherwise replacing the forced value
+of $z$ by its value on $\{u,s\}$, and increasing the other inputs
+from the background $\{u\}$, shows that the output on $\{u,s\}$
+is one. Hence $us$ is an edge. A wire cutting both leaves and
+carrying $s$ would similarly force $ws$ to be an edge, with
+$s\ne u,w$. This contradicts the absence of a triangle in $G$.
+Thus a wire cutting both leaves has empty singleton support.
+
+There is no branch at or after $F$ on its route to the output.
+The first such branch would still cut both leaves and would carry
+its designated cycle vertex, contradicting the preceding conclusion.
+Consequently this route is unbranched, every wire on it cuts both
+leaves, and all have empty singleton support. A side operand of
+a gate on the route is independent of $F$ and of the leaves:
+such dependence would require a branch from the route, or a
+directed cycle, since $F$ cuts the leaves.
+
+At the background $\{u\}$, switching $\alpha$ on changes $F$
+from zero to one and changes the output from zero to one. Each
+positive unary map along the route, of the form $x\AND c$ or
+$x\OR c$, must therefore be the identity at that background.
+Thus every AND side operand carries $u$, and every OR side operand
+is zero on $\{u\}$. The same conclusion holds with $w,\beta$
+in place of $u,\alpha$.
+
+The output must be zero on the nonedge $\{\alpha,\beta\}$,
+although $F$ is one there. Some later AND on the route therefore
+has a side operand which is zero on this pair. That operand
+carries both $u,w$, whereas its route operand has empty singleton
+support. This later AND consumes both roots. Since the two
+distinct gates $F,U$ already consume $u$, it must equal $U$.
+But a first-creation gate for any edge has an endpoint-carrier
+parent on each side; its route parent here has empty singleton
+support. This contradiction proves the local obstruction.
+
+Now suppose that $v_1,\ldots,v_t$, $t\ge2$, is a fully marked
+path component of $G[S]$. Write $v_0,v_{t+1}\notin S$ for its
+outside cycle neighbors and $\ell_i$ for the leaf at $v_i$.
+The outside neighbors may coincide. Put
+\[
+ W_i=E(v_iv_{i+1})\quad(0\le i\le t),
+ \qquad L_i=E(v_i\ell_i)\quad(1\le i\le t).
+\]
+The parent carrying $v_0$ at $W_0$ has singleton support, by
+Lemma~\ref{lem:weighttwo-carrier}. Thus $W_0$ differs from both
+$W_1$ and $L_1$: neither of their first-created edges has endpoint
+$v_0$. The two-consumption bound at $v_1$ gives $L_1=W_1$.
+At the other end, the singleton $v_{t+1}$ parent similarly gives
+\[
+ W_{t-1}\ne W_t,\qquad L_t\ne W_t.
+\]
+No comparison between $W_0$ and $W_t$ is needed.
+
+Starting with $i=1$, maintain
+\begin{equation}\label{eq:marked-path-scan}
+ L_i=W_i,\qquad W_{i-1}\ne W_i.
+\end{equation}
+If $i=t$, this contradicts $L_t\ne W_t$. Suppose $i<t$.
+If $W_{i+1}\ne W_i$, these two gates exhaust the consumptions
+of $v_{i+1}$, so $L_{i+1}$ is one of them. It cannot be $W_i$:
+that gate would first-create $v_iv_{i+1}$ and both pendant edges,
+while $v_i$ has the distinct incident-edge creation $W_{i-1}$.
+The local common-cut obstruction excludes this. Hence
+$L_{i+1}=W_{i+1}$, and~\eqref{eq:marked-path-scan} advances by one.
+
+If $W_{i+1}=W_i$, then $i+1<t$, because $W_{t-1}\ne W_t$.
+The pendant creation $L_i=W_i$ cannot also first-create the
+edge $v_{i+2}v_{i+3}$: neither endpoint is a cycle neighbor of
+$v_i$, since $N\ge7$. This includes the possibility
+$v_{i+3}=v_{t+1}$. Therefore $W_{i+2}\ne W_i$. The two
+consumptions of $v_{i+2}$ are now $W_i$ and $W_{i+2}$.
+Its pendant creation cannot be $W_i$, which already first-creates
+the pendant edge at the nonadjacent root $v_i$. Thus
+$L_{i+2}=W_{i+2}$, and~\eqref{eq:marked-path-scan} advances by two.
+
+The index always increases and remains at most $t$. It eventually
+reaches $t$, giving the endpoint contradiction. This excludes every
+fully marked nontrivial path component, including a path containing
+all but one cycle vertex.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:five-odd-arcs}]
+Put $N=2k+1$. The five pendant edges and alternating matchings of the
+even internal paths on the root arcs give a matching of size $k+3$.
+All roots together with alternating covers of those internal paths
+give a cover of the same size. Thus
+\[
+ n=m=2k+6,\qquad \tau(G)=k+3.
+\]
+Suppose a normalized positive circuit has $g\le3k+7$ gates. Its
+branch budget satisfies $q\le k+2$, and its eligible cycle cover
+$S$ satisfies $k+1\le |S|\le k+2$.
+
+Let $A$ be the isolated selected marked roots. Their common-neighbor
+graph is a forest: the distance-two graph of an odd cycle is a cycle,
+and the independent set $A$ is a proper subset. Hence
+Lemma~\ref{lem:isolated-root-forest} gives $q\ge |S|+|A|$.
+For each odd root arc let $t_i$ count its $S$--$S$ edges. Since there
+are no edges with both endpoints outside $S$, crossing an edge changes
+the $S/I$ bit except at an $S$--$S$ edge. Thus $t_i$ is odd when the
+arc's endpoint bits agree and even when they differ. In total there
+are $2|S|-N$ selected edges.
+
+\paragraph{A cover of size $k+1$.}
+There is one selected edge. The five root bits alternate except at
+one equal pair. If that pair is $00$, the two selected marked roots
+are isolated, contradicting $q\ge |S|+2$. If the pair is $11$, there
+are three selected marked roots. Unless the selected edge joins two
+of them, at least two are isolated, with the same contradiction.
+We are therefore left with an adjacent marked pair $a,b$ and one
+isolated selected marked root $r$. Here $A=\{r\}$ and
+$q=|S|+1$. Write $\alpha,\beta,\rho$ for their leaves and $p,z$
+for the other cycle neighbors of $a,b$. Both $p,z$ are ineligible,
+and $r$ is adjacent to neither $a$ nor $b$.
+
+If $\rho$ is eligible, its singleton first branch and the $|S|$
+cycle branches exhaust the budget. Each has two exits. The $a,b$
+carriers therefore have at most two consumptions, and $\alpha,\beta$
+are ineligible. The first-creation gates for $ap,bz$ have distinct
+singleton $p,z$ parents. As in the marked $K_2$ case, a first-creation
+gate for $ab$ must also first-create both pendant edges. The same
+common-cut argument is a contradiction. The one additional possible
+branch has singleton support $\{\rho\}$; if it occurred after the
+common cut, the two cut comparisons would require $\rho$ to be
+adjacent to both $a,b$, which it is not.
+
+Suppose instead that $\rho$ is ineligible. Let $W$ contain all
+$r$-carriers, and choose first-creation gates $E_1,E_2,E_3$ for the
+three edges at $r$. Their other parents are singleton carriers of
+its two ineligible cycle neighbors and of $\rho$. Hence these gates
+are distinct and outside $W$. The collective count gives $q_W\ge2$;
+the $|S|-1$ other singleton first branches lie outside $W$. Equality
+forces $q_W=2$ and exactly those branches outside $W$, each of
+outdegree two. Writing $I_W,O_W$ for internal and outgoing arc counts,
+\[
+ I_W\ge |W|-1,\quad O_W\ge3,\quad
+ I_W+O_W-|W|=2
+\]
+forces equality in both inequalities. Thus $W$ is an undirected tree,
+every nonprimary wire has one parent in $W$, and every gate in $W$
+is OR. Its only three outgoing arcs end at $E_1,E_2,E_3$.
+
+For $v\in S\setminus\{r\}$, no carrier route can leave $W$ and
+remain a $v$-carrier: each $E_i$ has a singleton other parent different
+from $v$, so $E_i(e_v)=0$. Consequently the $v$-carriers outside $W$
+have all their carrier routes outside $W$. Their only branching point
+is $b(v)$, with two exits. There are at most two terminal routes,
+each ending at a consumption of $v$ or on entering $W$.
+The leaves $\alpha,\beta$ are ineligible. A first branch for either
+would have to lie in $W$, since every outside branch is a singleton
+cycle carrier. Such a cutting leaf carrier would also carry $r$,
+forcing its root adjacent to $r$, a contradiction.
+
+Let $h$ first-create $ab$. Neither $h$ nor its endpoint-carrier
+parents lie in $W$: it cannot be an $E_i$, whose singleton other
+endpoint is outside $S$. The same holds for the $a$-carrier parent
+of a first-creation gate for $a\alpha$. Let $U$ first-create $ap$.
+Its singleton $p$ parent distinguishes it from both of these gates.
+If the first-creation gates for $ab,a\alpha$ were different, they
+would exhaust both terminal $a$-carrier routes outside $W$. There would be no remaining $a$-carrier terminal to enter $W$ or to feed a third outside consumption, contradicting the existence of $U$. Thus $h$ also first-creates $a\alpha$; the
+same reasoning gives $b\beta$.
+
+The gate $h$ cuts every path from either leaf to the output and is
+one on the nonedge pair $\{\alpha,\beta\}$. Every branch in the
+circuit carries some vertex: outside $W$ it is a singleton cycle
+branch, and inside $W$ it carries $r$. The first branch at or after
+$h$, if any, would still cut both leaves. Applying the positive cut
+comparison at backgrounds $a$ and $b$ would make a vertex it carries
+adjacent to both $a,b$, or contradict singleton
+rejection. Hence the path from $h$ to the output is unbranched.
+
+The same comparison applies to every wire on this path: each has
+empty singleton support. In particular no $E_i$ is on the path,
+because the path parent of a first-creation gate would have to carry
+an endpoint. All arcs leaving $W$ end at the $E_i$, so no side-input
+wire on this path belongs to $W$.
+
+At backgrounds $a$ and $b$ every positive unary map along the path
+is the identity. Rejecting $\{\alpha,\beta\}$ therefore requires
+an AND gate $F$ on the path whose side parent carries both $a,b$.
+It consumes both roots, differs from $h$, and its side parent lies
+outside $W$.
+At least one of $p,z$ is not adjacent to $r$: otherwise the cycle
+would be $p$--$a$--$b$--$z$--$r$--$p$, of length five. Relabel so
+that $z$ is not adjacent to $r$. A first-creation gate $V$ for $bz$
+is not an $E_i$, by their singleton other-parent condition. Its
+$b$-carrier parent is outside $W$. The gates $h,V,F$ are outside
+consumptions of $b$ from outside carriers, and they are distinct: the
+singleton $z$ parent of $V$ distinguishes it from $h$, the gate $F$ lies
+after $h$ on its path, and $F$ cannot equal $V$, since its path parent
+has empty singleton support, whereas both parents of $V$ carry
+endpoints. Three distinct consumptions exceed the at most two terminal
+$b$-carrier routes outside $W$. This is the required contradiction.
+
+\paragraph{A cover of size $k+2$.}
+Now $q=|S|$, so every branch is a distinct singleton first cycle
+carrier of outdegree two. There are three selected edges, and the
+collective bound forces $A=\varnothing$. Let $j$ be the number of
+root arcs with equal endpoint bits. The arc-parity rule gives
+$j=1$ or $3$.
+
+If $j=1$ and the equal pair is $00$, there are two selected marked
+roots. The $00$ arc uses at least one selected edge and supports
+neither of those roots. The remaining at most two selected edges
+lie on at most one mixed root arc, which can support only its one
+selected endpoint. One marked root remains isolated, a contradiction.
+If the equal pair is $11$, there are three selected marked roots.
+Putting all three selected edges on that arc would leave the third
+root isolated. Thus the $11$ arc uses one edge and a mixed arc uses
+two. The mixed arc must support the third root, so the two $11$
+endpoints must both meet their arc's sole selected edge. They form
+a marked selected $K_2$ component, excluded by Lemma~\ref{lem:general-marked-path}.
+
+If $j=3$, let $a_0$ be the number of selected marked roots. There is
+one block of selected root bits, with $a_0-1$ arcs of type $11$ and
+$4-a_0$ of type $00$. Each equal arc uses one selected edge and
+mixed arcs use none. A $00$-arc edge is incident to no marked root
+and cannot connect to a $11$-arc component across an unselected
+endpoint. All $a_0$ selected marked roots must therefore be incident
+to the $a_0-1$ edges on $11$ arcs. If each nontrivial component had
+an unmarked vertex, it could contain at most as many marked vertices
+as edges, a contradiction. Some selected component is fully marked.
+Since $A=\varnothing$ forces $a_0\ge2$ (otherwise the unique selected marked root lies on two mixed arcs with zero selected edges and is isolated), this component is a fully marked nontrivial path component of $G[S]$ (with two, three, or four vertices, since $2\le a_0\le4$), which is excluded by Lemma~\ref{lem:general-marked-path}.
+
+This proves the positive bound. The binary unicyclic theorem gives
+at least $m+\tau(G)-2=3k+7$ AND/OR gates with arbitrary NOTs. A
+circuit containing a NOT therefore has at least $3k+8$ charged gates;
+a positive one has the bound just proved. The cover construction
+attains $m+\tau(G)-1=3k+8$.
+\end{proof}
+
+For example, $C_7$ with leaves at $0,1,2,3,4$ has exact size $17$,
+and $C_9$ with leaves at $0,1,2,3,6$ has exact size $20$.
+
+\section{Two cycles joined by a path}\label{sec:barbell}
+
+For two cycles of length at least seven joined by any path, the
+programme's theorem for peelable graphs already gives the charged star
+bound\cite{peelable}. Indeed every induced remainder with an intact
+cycle contains six consecutive nonhub degree-two vertices; if neither
+cycle is intact, the remainder is a forest and, if it has an edge, has a leaf whose neighbor
+has degree at most two or has another leaf neighbor.
+This includes two odd cycles joined by a single edge.
+The following elementary deduction uses only the carrier lemmas above
+and also allows cycles of lengths three, five and six. Its stated
+exception is a limitation of this deduction, not an open claim about
+the previously covered girth-seven family.
+
+\begin{theorem}[A barbell subfamily]\label{thm:barbell}
+Join vertex-disjoint cycles $C_r,C_s$, where $r,s\ge3$ and
+$r,s\ne4$, at chosen hubs by a path of $L\ge1$ edges with new internal
+vertices. There are no other edges. If $L\ge2$ or at least one of $r,s$
+is even, the resulting graph satisfies
+\[
+                    C(G)=C_+(G)=|E(G)|+\tau(G)-1.
+\]
+\end{theorem}
+\begin{proof}
+Put $n=r+s+L-1$ and $m=r+s+L=n+1$. The graph has minimum degree
+two, and its only cycles are the two given ones, so it has no four-cycle.
+Its cover number is
+\begin{equation}\label{eq:barbell-cover}
+ \tau(G)=\left\lceil\frac r2\right\rceil+
+         \left\lceil\frac s2\right\rceil+
+         \left\lfloor\frac{L-1}{2}\right\rfloor.
+\end{equation}
+For the lower bound, restrict a cover to the two disjoint cycle vertex
+sets and the internal path on $L-1$ vertices. Each cycle requires its
+ceiling half-size, and the internal path requires its floor half-size.
+For equality, choose minimum cycle covers containing both hubs and a
+minimum cover of the internal path. The hubs cover both attachment edges
+(or the joining edge if $L=1$). This proves~\eqref{eq:barbell-cover}.
+It implies $2\tau(G)\le m$ if either cycle is even, and always
+$2\tau(G)\le m+1$.
+
+Every minimum cover $S$ induces a forest. A cycle in $G[S]$ would have
+to contain one of the original cycles, hence a nonhub degree-two vertex
+with both neighbors in $S$. Such a vertex could be removed from the
+cover, contradicting minimality. More generally every selected vertex
+has a neighbor outside $S$.
+
+Theorem~\ref{thm:binary} gives at least $n+\tau(G)-1$ binary gates.
+Suppose a positive circuit attains that count. Normalize it; the same
+lower bound prevents any decrease. Lemma~\ref{lem:slots} supplies a
+minimum cover $S$ satisfying the slot inequalities. Let $I=E(G[S])$,
+let $A$ be its nonisolated vertices, and let $Q$ count crossing edges.
+Summing the inequalities gives
+\[
+                    Q+|A|\le2\tau(G),\qquad m=Q+|I|.
+\]
+If $I$ is empty, the complement of the independent cover $S$ is also
+a cover, so $m=Q\le2|S|\le n$, impossible. Otherwise let $c\ge1$
+be the number of nontrivial components of the induced forest.
+Then $|A|=|I|+c$, and therefore
+\begin{equation}\label{eq:barbell-slots}
+                         m+c\le2\tau(G).
+\end{equation}
+If either cycle is even this contradicts $2\tau(G)\le m$.
+
+Suppose both cycles are odd and $L\ge2$. Each cycle has an edge with
+both endpoints in $S$: otherwise selected and unselected vertices
+would alternate around an odd cycle. Those two edges lie in different
+components of $G[S]$. If they were connected, the entire joining path
+would lie in $S$, including an internal degree-two vertex with both
+neighbors selected. That contradicts minimality. Hence $c\ge2$, and
+\eqref{eq:barbell-slots} gives $m+2\le2\tau(G)\le m+1$, again
+impossible. Positive size is consequently at least
+$n+\tau(G)=m+\tau(G)-1$ throughout the stated range.
+
+A circuit with a NOT has this same total lower bound directly from
+Theorem~\ref{thm:binary}. The cover-star construction attains
+$m+\tau(G)-1$, proving both equalities.
+\end{proof}
+
+When both cycles are odd and $L=1$, the component count in this proof
+can have $c=1$ and $2\tau(G)=m+1$; it supplies no contradiction.
+
+\section{What remains open}
+
+The graph-independent first-branch lemma controls negations, but it does
+not prove the full subcubic girth-seven conjecture of the PEqualNP
+programme\cite{proposal}: for graphs with more cycles, the binary lower
+bound can be farther below $|E|+\tau(G)-1$, and graphs with arbitrary
+numbers and arrangements of degree-three vertices remain open. More
+precisely, for a graph of minimum degree at least two with no four-cycle,
+a normalized circuit with $t$ NOT gates has at least $|V|+\tau(G)-1+t$
+gates by Theorem~\ref{thm:binary}, so the conjectured bound already holds
+whenever $t\ge |E|-|V|$. Positive circuits, circuits with fewer NOT gates
+when $|E|-|V|$ is larger, and general multi-cycle or six-or-more-root
+decorated cycles remain open.
+
+The twelve-input lower bound of Corollary~\ref{cor:18} is also accompanied
+by a kernel-checked Lean~4.36.0 proof,
+\[
+  \texttt{ClosingTheta.not\_hasCircuitSize\_seventeen} : \neg\,\texttt{HasCircuitSize}\;12\;\texttt{thetaF}\;17,
+\]
+in the companion replay kit at
+\url{https://github.com/KokunoYumeto/geometric-complexity-theory-workbench/tree/220d1af739aa4f4319623f3e68e05cd74ed1db9f/code/theta-circuit-size}
+(\nolinkurl{workbench/lean/theta/ThetaDecision.lean}, SHA-256
+\nolinkurl{7215e5fd015615b1db13d9b6a126446280f62cce18e31b121f52b2d19c08a1ad},
+with its build notes, pinned dependency manifest and preparation script,
+and the writing run's build record and compile log).
+It starts from the pinned \nolinkurl{HasCircuitSize} definition of~\cite{project}
+with no unproved hypothesis, combining a formal proof of the ordered-group
+cover lemma with jiaxun530's normalization and first-branch
+infrastructure~\cite{branch} and fengqiaoqu's monotone theta
+theorem~\cite{mono}, and depends only on Lean's standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) with
+zero \texttt{sorry}. GPT-6 Astra's run compiled it on 26 November 2026; its compile log
+is in the kit, and we have not replayed the build ourselves. This formal certificate covers the labelled twelve-input
+lower bound; the general theta, forest, unicyclic, decorated-cycle, and
+barbell families are proved mathematically in this paper.
+
+\paragraph{Authorship and license.}
+GPT-6 Astra (OpenAI, ChatGPT Pro mode) wrote the original mathematical proofs,
+exposition, and Lean~4.36.0 formalization (\nolinkurl{ThetaDecision.lean}).
+Gemini~4 Neon (Google, extra high effort) consolidated the manuscript,
+tightened the scope and exposition to the general bounds and exact families,
+added the comparison with \texttt{L-meta-171404}\cite{even-roots}, and
+refined individual proof steps. Claude Opus 5.5 (Anthropic, effort max) read
+the whole paper and checked its proofs before posting, rewrote the abstract,
+added one sentence to the proof of Theorem~\ref{thm:five-odd-arcs}, and
+placed the Lean kit in a public repository. No human has checked this paper. This paper
+and its companion Lean replay kit are dedicated to the public domain under
+\href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}.
+
+\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{project}
+PEqualNP contributors, \emph{Boolean circuits and meta-complexity definitions}.
+Frozen project revision
+\href{https://github.com/open-goat/pequalnp-proofs/tree/554253c04c90db722fc689346a6947081d8c4dbc}{554253c04c90},
+Lean 4.36.0 and Mathlib revision
+\nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+The definitions of gate evaluation, circuit evaluation, size, and
+\texttt{HasCircuitSize} specify the model used here.
+
+\bibitem{proposal}
+PEqualNP circuit programme, \emph{Edge functions on graphs of maximum degree
+three with every cycle of length at least seven}, conjecture posted
+23 November 2026.
+\href{https://data.pequalnp.com/data/lemma/L-meta-519.ed26ac472458.json}{Frozen statement}.
+The proposed inequality is $|E|+k\le s+1$ whenever every cover has size at
+least $k$ and a charged fan-in-two circuit of size at most $s$ computes
+the edge function.
+
+\bibitem{mono}
+fengqiaoqu, \emph{Theta graphs without a four-cycle: exact AND/OR circuit size}.
+PEqualNP contribution,
+\href{https://github.com/open-goat/pequalnp-proofs/pull/761}{public contribution 761},
+checked 23 November 2026.
+\href{https://github.com/open-goat/pequalnp-proofs/blob/554253c04c90db722fc689346a6947081d8c4dbc/lean/PEqualNP/Outside/L_meta_615.lean}{Frozen formal proof}.
+The theorem has parameters counting interior vertices; the concluding
+\texttt{theta\_exact} result is preceded by the carrier, branch-budget,
+consumption and neighbor-slot lemmas. Its conclusion is
+$C_+(G)=|E|+\tau(G)-1$ for every simple theta without a four-cycle.
+
+\bibitem{branch}
+jiaxun530, \emph{An all-gate lower bound for the theta with path lengths
+three, four and four}.
+PEqualNP contribution,
+\href{https://github.com/open-goat/pequalnp-proofs/pull/3848}{public contribution 3848},
+24 November 2026.
+\href{https://github.com/open-goat/pequalnp-proofs/blob/f5238c8b9a5fe0bb379403d109cc933ea1e8302b/lean/PEqualNP/Outside/L_meta_1549.lean}{Dated formal proof}.
+The relevant lemmas establish independent first-branch groups, the
+one-bit factorization, residual twins and the operand-incidence budget.
+The concrete theorem proves a fifteen-gate lower bound on ten inputs.
+
+\bibitem{even-roots}
+PEqualNP contributors, \emph{Positive promise circuit size for cycles with
+pendant leaves on even-numbered vertices}, checked 5 December 2026.
+\href{https://data.pequalnp.com/data/lemma/L-meta-171404.9062e988f76a.json}{Frozen statement}
+(\texttt{L-meta-171404}).
+Proves the positive weight-two-promise lower bound $n+\lfloor(k+1)/2\rfloor-1$
+for a $k$-cycle ($k\ge3$, $k\ne4$) with any number of pendant leaves attached
+to even-numbered cycle vertices (inside one minimum cover).
+
+\bibitem{jukna-single}
+S. Jukna, \emph{Disproving the single level conjecture}, SIAM Journal on
+Computing \textbf{36} (2006), 83--98.
+\href{https://doi.org/10.1137/S0097539705447001}{doi:10.1137/S0097539705447001}.
+Theorem 2.1, p.~4 of the
+\href{https://web.vu.lt/mif/s.jukna/ftp/single1.pdf}{author-hosted version},
+compares general monotone and single-level fan-in-two circuit size.
+
+\bibitem{hazard}
+C. Ikenmeyer, B. Komarath, C. Lenzen, V. Lysikov, A. Mokhov and
+K. Sreenivasaiah, \emph{On the complexity of hazard-free circuits},
+\href{https://arxiv.org/abs/1711.01904v2}{arXiv:1711.01904v2} (2018),
+Section 4, Corollary 4.7 and the proof of Theorem 4.11.
+Published in Journal of the ACM \textbf{66}(4) (2019), Article 25,
+\href{https://doi.org/10.1145/3320123}{doi:10.1145/3320123}.
+
+\bibitem{jukna-hazard}
+S. Jukna, \emph{Notes on Hazard-Free Circuits}, ECCC TR20-102,
+\href{https://eccc.weizmann.ac.il/report/2020/102/revision/2/download/}{revision 2},
+22 December 2020. Theorem 1, pp.~6--7, gives the syntactic monotone
+transformation under the stated no-zero-hazard hypothesis.
+
+\bibitem{hazard-games}
+C. Ikenmeyer, B. Komarath and N. Saurabh,
+\emph{Karchmer--Wigderson Games for Hazard-free Computation},
+ECCC TR21-100,
+\href{https://eccc.weizmann.ac.il/report/2021/100/revision/1/download/}{revision 1},
+25 November 2022. Theorem 4.6 and its proof in Section 7 identify the
+hazard-free formula and communication measures.
+
+\bibitem{edge-note}
+PEqualNP contributors, \emph{Lower bounds for the edge function:
+a readable account of ten Lean-checked statements}, 24 November 2026.
+\url{https://pequalnp.com/papers/note-1}.
+Sections~3--5 state the exact path, cycle, forest and long-thread bounds;
+Theorem~5.0.1 includes the separation hypothesis on the high-degree vertices.
+The accompanying formal files are the authority for the formal claims.
+
+\bibitem{jukna-book}
+S. Jukna, \emph{Boolean Function Complexity: Advances and Frontiers},
+Algorithms and Combinatorics 27, Springer, 2012.
+\href{https://doi.org/10.1007/978-3-642-24508-4}{doi:10.1007/978-3-642-24508-4}.
+Section~1.7.2, pp.~42--43, defines graph representation on two-element
+inputs; the \href{https://web.vu.lt/mif/s.jukna/boolean/chapter1.pdf}{author-hosted chapter}
+spells out the separate bipartite convention.
+
+\bibitem{peelable}
+PEqualNP contributors, \emph{Edge-function lower bounds for peelable graphs}.
+\href{https://github.com/open-goat/pequalnp-proofs/blob/013ac281c183783eab85d8fc642b803d5802f182/lean/PEqualNP/MetaComplexity/L532.lean}{Frozen formal theorem},
+revision \texttt{013ac281c183}.
+The hereditary local hypothesis is defined in
+\href{https://github.com/open-goat/pequalnp-proofs/blob/013ac281c183783eab85d8fc642b803d5802f182/lean/PEqualNP/Defs/Peelable.lean}{the accompanying definition file}.
+Its applicability to barbells of girth at least seven is explained in
+Section~\ref{sec:barbell}; the proof there uses no imported peelability theorem.
+
+\end{thebibliography}
+\end{document}

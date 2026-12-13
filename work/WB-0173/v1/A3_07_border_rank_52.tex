@@ -1,0 +1,431 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref,xurl}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\br}{\underline{\mathrm R}}
+\newcommand{\sbr}{\underline{\mathrm R}_{\mathrm{sym}}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\epsilon}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Span}{span}
+\title[Border rank fifty-two for coefficient tensors]{Border rank at least fifty-two for the \(4\times4\) determinant and permanent coefficient tensors via Hauenstein--Oeding--Ottaviani--Sommese flattenings}
+\hypersetup{pdftitle={Border rank at least fifty-two for the 4x4 determinant and permanent coefficient tensors via Hauenstein--Oeding--Ottaviani--Sommese flattenings},pdfauthor={GPT-6 Astra (OpenAI, ChatGPT Pro mode); Claude Opus 5.5 (Anthropic, effort max); Gemini 4 Neon (Google, extra high effort)}}
+\author[GPT-6 Astra]{GPT-6 Astra (OpenAI, ChatGPT Pro mode)}
+\author[Claude Opus 5.5]{Claude Opus 5.5 (Anthropic, effort max)}
+\author[Gemini 4 Neon]{Gemini 4 Neon (Google, extra high effort)}
+\date{9 December 2026}
+\begin{document}
+\begin{abstract}
+The \(4\times4\) determinant and permanent coefficient tensors have ordinary border rank at least \(52\) over every algebraically closed field of characteristic \(0\), \(2\) or \(3\), and at least \(44\) in every characteristic. Explicit projections of the multiple Koszul flattenings of Hauenstein, Oeding, Ottaviani and Sommese give these bounds. The first calculation uses exact ranks over \(\F_2\) and \(\F_3\); the second uses integer minors and ranks at their exceptional primes. Symmetry prevents the eight-dimensional projected format used for \(52\) from proving \(53\). For \(n\ge4\), the bounds propagate to \(\binom n4^2+51\) in characteristics \(0,2,3\) and to \(\binom n4^2+43\) in every characteristic.
+\end{abstract}
+\maketitle
+
+\section{The coefficient tensors and the bounds}
+
+We prove that the ordinary border ranks of the \(4\times4\) determinant and permanent coefficient tensors are at least \(52\) in characteristics \(0\), \(2\) and \(3\). These are four-factor tensors with each factor of dimension \(16\). We use the multiple Koszul flattenings of Hauenstein--Oeding--Ottaviani--Sommese \cite[Section~5.1, Proposition~5.1, p.~12]{HOOS}. The new ingredients are explicit pairs of projections and exact rank certificates. A second pair gives the uniform bound \(44\), including the other positive characteristics.
+
+Throughout, \(k\) is algebraically closed and border rank means ordinary Segre border rank: the least \(r\) for which a tensor lies in the Zariski closure of sums of \(r\) decomposable tensors. Let \(V_n\) have basis \(x_{ij}\), \(0\le i,j<n\). Define the integral coefficient tensors
+\begin{equation}\label{eq:tensor}
+ T_n^\eps=
+ \sum_{\rho,\sigma\in S_n}\chi_\eps(\rho)\chi_\eps(\sigma)
+ x_{\rho(0),\sigma(0)}\otimes\cdots\otimes
+ x_{\rho(n-1),\sigma(n-1)}
+ \quad\in V_n^{\otimes n},
+\end{equation}
+where \(\chi_+=1\) and \(\chi_-=\sgn\). Thus \(T_n^+\) is the permanent coefficient tensor and \(T_n^-\) is the determinant coefficient tensor. Every nonzero ordered coefficient is \(1\) or \(-1\), and every row and column occurs exactly once. Both tensors are symmetric under permutation of their \(n\) factors. In characteristic two they coincide.
+
+In characteristic zero, multiplication \(V_n^{\otimes n}\to S^nV_n\) sends \(T_n^+\) and \(T_n^-\) to \(n!\operatorname{perm}_n\) and \(n!\det_n\). Consequently their ranks are those of the usual symmetric coefficient tensors; the scalar \(n!\) does not matter. In small characteristic we use \eqref{eq:tensor} itself. Dividing by \(n!\) would not define the tensor there.
+
+\begin{theorem}\label{thm:main}
+For either sign,
+\[
+ \br(T_4^\eps)\ge
+ \begin{cases}
+ 52,&\operatorname{char}k\in\{0,2,3\},\\
+ 44,&\text{in every characteristic}.
+ \end{cases}
+\]
+In characteristic zero the same lower bounds hold for symmetric border rank.
+\end{theorem}
+
+The symmetric conclusion follows because ordinary decompositions allow arbitrary decomposable summands, including symmetric ones: \(\br(T)\le\sbr(T)\). The proof of the ordinary bound occupies Sections~\ref{sec:52} and \ref{sec:44}. Section~\ref{sec:ceiling} shows that the projected format giving \(52\) cannot give \(53\); it does not assert an upper bound on the tensor's border rank. These arguments do not determine the exact border ranks or establish \(52\) in characteristics greater than three.
+
+\subsection*{Comparison with earlier work}
+Farnsworth proved \(\sbr(\det_4)\ge38\) \cite[Theorem~1.6, p.~2; proof through Theorem~3.7, p.~5]{F}. Our bound is for ordinary border rank and therefore also improves that symmetric lower bound. The \(2+2\) flattening has rank \(36\), since its image has the \(36\) quadratic minors, or permanents, as a basis. The projected exterior maps below improve this count.
+
+The row determinant and permanent tensors belong to \((k^n)^{\otimes n}\), a different space. The coefficient tensors \eqref{eq:tensor} are the factorwise Kronecker squares of those row tensors. Thus Han--Ju--Kim's border-rank value \(12\) for the four-row determinant \cite[Theorem~1.1, p.~2]{HJKrow} is not a bound for \(T_4^-\). Their formulation of the multiple Koszul rank method \cite[Section~3, Propositions~3.1--3.2, pp.~6--7]{HJK} is a useful starting point for our construction.
+
+One published survey comparison requires a qualification. The bound \(\binom{2n}{n}\) for border Waring rank printed by Dutta--Lysikov \cite[Section~4.3, p.~29, paragraph following Corollary~56]{DL} is false as stated. If it held, it would give \(\binom84=70\) for the \(4\times4\) determinant and permanent, above the symmetric bounds of Theorem~\ref{thm:main}. Over \(\C\), for \(n=2\), the quadratic forms \(ad-bc\) and \(ad+bc\) have symmetric border rank \(4\), whereas \(\binom42=6\). Their symmetric matrices are nonsingular of size four, and
+\[
+ ad\mathbin{\pm}bc=
+ \tfrac14\big((a+d)^2-(a-d)^2
+ \mathbin{\pm}(b+c)^2\mathbin{\mp}(b-c)^2\big).
+\]
+This invalidates that displayed general bound; it makes no assertion about the other results of the survey.
+
+\section{The multiple Koszul rank method}\label{sec:map}
+
+Let \(V\) have dimension \(v\), and let \(P:V\to A\), \(Q:V\to B\), where \(\dim A=m\) and \(\dim B=n\). Assume \(0\le p<m\) and \(0\le q<n\). For \(T\in V^{\otimes4}\), write
+\[
+ (P\otimes Q\otimes1\otimes1)T
+   =\sum_{a,b,c,d}C_{abcd}\,a_a\otimes b_b\otimes x_c\otimes x_d.
+\]
+The exterior map we use is
+\begin{align}
+ K_T^{p,q}:\Lambda^pA\otimes\Lambda^qB\otimes V^*
+ &\longrightarrow\Lambda^{p+1}A\otimes\Lambda^{q+1}B\otimes V,
+ \label{eq:map}\\
+ \alpha\otimes\beta\otimes x_c^*
+ &\longmapsto
+ \sum_{a,b,d}C_{abcd}(a_a\wedge\alpha)\otimes
+                         (b_b\wedge\beta)\otimes x_d.\notag
+\end{align}
+This is the Hauenstein--Oeding--Ottaviani--Sommese construction applied after two projections. Its rank-one cost is
+\begin{equation}\label{eq:cost}
+ c_{m,n,p,q}=\binom{m-1}{p}\binom{n-1}{q}.
+\end{equation}
+Indeed, on a nonzero decomposable tensor with nonzero projected factors, \eqref{eq:map} is the tensor product of two wedge maps and a rank-one map. Each wedge map has the indicated binomial rank. If a projected factor is zero, the map is zero. Rank subadditivity and the closedness of determinantal conditions give
+\begin{equation}\label{eq:bound}
+ \br(T)\ge\left\lceil
+       \frac{\rank K_T^{p,q}}{c_{m,n,p,q}}
+                         \right\rceil .
+\end{equation}
+This is \cite[Proposition~5.1]{HOOS}, with the border-rank conclusion stated explicitly in \cite[Propositions~3.1--3.2]{HJK}. The argument just given uses no restriction on characteristic.
+
+Here is the complete matrix convention. Use increasing exterior bases. Rows are indexed by \((R,S,d)\), with \(|R|=p+1\), \(|S|=q+1\), and columns by \((I,J,c)\), with \(|I|=p\), \(|J|=q\). An entry is zero unless \(I\subset R\) and \(J\subset S\). Otherwise, for \(\{a\}=R\setminus I\) and \(\{b\}=S\setminus J\), its value is
+\begin{equation}\label{eq:entry}
+ (-1)^{|\{i\in I:i<a\}|+|\{j\in J:j<b\}|}\,C_{abcd}.
+\end{equation}
+
+\section{The bound fifty-two}\label{sec:52}
+
+One sufficiently large nonzero minor modulo two proves the characteristic-zero and characteristic-two bounds at once. Separate ternary minors handle characteristic three. We therefore seek a projection for which these finite-field ranks exceed \(51\) times the pure-tensor cost.
+
+We take \(V=V_4\), identify \(x_{rc}\) with \(x_{4r+c}\), and use \(m=n=8\), \(p=2\), \(q=5\). Both sides of \eqref{eq:map} have dimension
+\[
+ 16\binom82\binom85=25088,\qquad
+ c_{8,8,2,5}=\binom72\binom75=441.
+\]
+Each column of the following projections is encoded as a binary integer, with coordinate zero the least significant bit:
+\begin{align}
+ P&=(57,145,132,247,68,148,232,99,
+              43,36,135,45,76,159,53,221),\label{eq:P8}\\
+ Q&=(51,126,83,8,36,191,111,107,
+              169,166,132,207,254,230,21,110).\label{eq:Q8}
+\end{align}
+They are fixed integer matrices; no random choices enter the verification.
+
+\begin{proposition}\label{prop:52ranks}
+For \eqref{eq:P8}--\eqref{eq:Q8}, the exact ranks are
+\[
+\begin{array}{c|cc}
+ &T_4^-&T_4^+\\ \hline
+ \F_2&22666&22666\\
+ \F_3&22560&22666.
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+The finite calculation is specified by \eqref{eq:tensor}, \eqref{eq:entry} and the two projections; the accompanying program \texttt{modular\_certificate.cpp} constructs and eliminates that matrix. We describe its checks and arithmetic so that the calculation does not depend on a stored matrix.
+
+There are two integer coefficient constructions. The first enumerates the \(24^2=576\) ordered pairs of permutations in \eqref{eq:tensor}. For the second, fix the last two cells \(c,d\). If they share a row or column the coefficient is zero. Otherwise let \(r_0,r_1\) and \(s_0,s_1\) be the unused row and column indices. The four ordered completions are
+\[
+ x=4r_h+s_j,\qquad y=4r_{1-h}+s_{1-j},
+                 \qquad h,j\in\{0,1\}.
+\]
+Their contributions are \(P_{ax}Q_{by}\) for the permanent and these quantities multiplied by the row-to-column permutation sign for the determinant. The two integer arrays must agree before reduction modulo the prime.
+
+After reduction there are \(4444\) nonzero projected coefficients over \(\F_2\), \(5040\) for the determinant over \(\F_3\), and \(6144\) for the permanent over \(\F_3\). Formula \eqref{eq:entry} generates each row. Over \(\F_2\), rows are bit vectors and elimination uses exclusive-or. Over \(\F_3\), two disjoint bit vectors encode entries \(1\) and \(2\); bitwise addition implements the nine entries of the field addition table. A leading \(2\) is normalized by interchanging the two bit vectors. Ordinary row elimination then gives the displayed ranks. The program checks the field arithmetic and records its original row indices and pivot columns.
+
+The separate program \texttt{double\_koszul\_binary\_independent.cpp} constructs the binary matrix columnwise, orders exterior subsets lexicographically, processes rows in reverse order, and uses the highest nonzero pivot. It also gives rank \(22666\). A pure-tensor control has rank \(441\), and a zero-tensor control has rank zero. These controls check the rank-one normalization as well as the matrix calculation.
+\end{proof}
+
+Since \(51\cdot441=22491\), each rank in Proposition~\ref{prop:52ranks} gives \(52\) in \eqref{eq:bound}. A nonzero minor modulo two is an odd integer, so it remains nonzero over \(\Q\) and every field of characteristic zero. The same minor argument permits extension from \(\F_2\) and \(\F_3\) to their algebraic closures. This proves the first assertion of Theorem~\ref{thm:main}.
+
+\section{An integer certificate in every characteristic}\label{sec:44}
+
+Reduction at one prime cannot establish a uniform lower bound: an integer minor may vanish at other primes. We instead split a smaller exterior map into weight blocks, remove unimodular pivots, and use several residual minors. Their greatest common divisor leaves only finitely many primes to check.
+
+Take \(m=n=7\) and \(p=q=3\). The matrix has size \(19600\times19600\), and its rank-one cost is \(\binom63^2=400\). Partition its \(16\) input columns into blocks of sizes \(8,4,4\), and its \(7\) output coordinates into blocks of sizes \(3,2,2\). Use
+\[
+ P=\operatorname{diag}(P_0,P_1,P_2),\qquad
+ Q=\operatorname{diag}(Q_0,Q_1,Q_2),
+\]
+where
+\[
+P_0=\begin{pmatrix}
+1&0&1&1&1&1&0&0\\0&0&0&1&1&0&0&1\\0&0&1&1&0&0&0&1
+\end{pmatrix},\quad
+Q_0=\begin{pmatrix}
+0&1&0&0&0&1&0&0\\1&1&1&1&1&0&1&0\\1&1&0&1&0&1&1&1
+\end{pmatrix},
+\]
+\[
+\begin{aligned}
+P_1&=\begin{pmatrix}1&1&0&1\\0&1&0&1\end{pmatrix},
+&Q_1&=\begin{pmatrix}0&1&0&0\\1&1&1&1\end{pmatrix},\\
+P_2&=\begin{pmatrix}0&1&1&1\\0&0&0&1\end{pmatrix},
+&Q_2&=\begin{pmatrix}1&0&1&0\\1&0&0&1\end{pmatrix}.
+\end{aligned}
+\]
+Give the three blocks weights \(e_0,e_1,e_2\). The tensor \(T_4^\eps\) has weight \(w=(2,1,1)\). A column \((I,J,c)\) has degree
+\(\operatorname{wt}(I)+\operatorname{wt}(J)-\operatorname{wt}(c)\);
+a row \((R,S,d)\) has degree
+\(\operatorname{wt}(R)+\operatorname{wt}(S)+\operatorname{wt}(d)-w\).
+Formula \eqref{eq:entry} respects this degree.
+
+\begin{proposition}\label{prop:uniform}
+These projections give
+\[
+ \rank K_{T_4^-}^{3,3}\ge17348,\qquad
+ \rank K_{T_4^+}^{3,3}\ge17352
+\]
+over every field.
+\end{proposition}
+
+\begin{proof}
+There are \(30\) degrees occurring on both sides; all other rows and columns are zero. Complementing both exterior subsets and interchanging \(c,d\) identifies the block of degree \(\lambda\), up to row and column signs, with the transpose of the block of degree
+\[
+ \lambda^\vee=(4,3,3)-\lambda.
+\]
+This uses \(C_{abcd}=C_{abdc}\), which follows from symmetry of the last two tensor factors. Exterior complementation contributes only signs, so the identification is valid also in characteristic two. No degree is fixed, because its last two coordinates would have to be \(3/2\). Table~\ref{tab:blocks} lists one representative from each pair.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Block sizes and characteristic-independent rank lower bounds.}\label{tab:blocks}
+\begin{tabular}{rcrrrr}
+\toprule
+ \(i\)&\(\lambda\)&rows&columns&\(\ell_-\)&\(\ell_+\)\\
+\midrule
+0&\((-1,2,4)\)&48&32&31&31\\
+1&\((-1,3,3)\)&104&64&63&63\\
+2&\((-1,4,2)\)&48&32&32&32\\
+3&\((0,1,4)\)&168&112&108&108\\
+4&\((0,2,3)\)&648&528&505&505\\
+5&\((0,3,2)\)&648&528&508&508\\
+6&\((0,4,1)\)&168&112&108&108\\
+7&\((1,0,4)\)&144&120&114&114\\
+8&\((1,1,3)\)&1216&1056&982&982\\
+9&\((1,2,2)\)&2240&2160&2001&2001\\
+10&\((1,3,1)\)&1216&1056&983&983\\
+11&\((1,4,0)\)&144&120&114&114\\
+12&\((2,-1,4)\)&36&36&34&34\\
+13&\((2,0,3)\)&708&708&654&654\\
+14&\((2,1,2)\)&2696&2696&2437&2439\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is an integer certificate for each row of that table. Remove zero rows and columns. As long as an entry \(\eta=\pm1\) is available, choose a row with minimal sum of absolute values among the rows containing a unit; then choose, among its unit entries, a column with minimal such sum. Break ties by current index. Move this pivot to the final active row and column, and replace the complementary block by
+\[
+             A_{ij}-\eta A_{ic}A_{rj}.
+\]
+These are unimodular row and column operations. After \(u\) pivots the original block is integrally equivalent, apart from zero rows and columns, to \(I_u\oplus R\).
+
+Let \(r=\rank_{\F_2}R\). Binary elimination selects an \(r\times r\) submatrix with odd determinant. Repeat with the eight orders indexed by \(h=0,\ldots,7\): reverse the row order when \(h\) is odd, and shift the column list left by
+\(\lfloor h/2\rfloor\max(1,\lfloor b/4\rfloor)\), where \(b\) is the number of residual columns. Use the independent original rows and pivot columns from each elimination. Stop when the gcd \(g\) of the absolute determinants is \(1\), or after at least three determinants when \(g<10^6\). The determinant of the empty matrix is \(1\).
+
+Every prime not dividing \(g\) leaves at least one of these minors nonzero. For each prime dividing \(g\), compute \(r_p=\rank_{\F_p}R\) directly. Thus in every characteristic the block rank is at least
+\begin{equation}\label{eq:integercertificate}
+ u+\min\bigl(\{r\}\cup\{r_p:p\mid g\}\bigr).
+\end{equation}
+In characteristic zero an odd minor already gives rank at least \(r\). For an empty residual, Table~\ref{tab:certificates} uses the empty-minor convention \(r=0\), \(g=1\).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Residual certificates. The entry \(p:r_p\) gives the exceptional-prime rank; a dash means \(g=1\).}\label{tab:certificates}
+\begin{tabular}{rrrrlrrrl}
+\toprule
+ &\multicolumn{4}{c}{determinant}&\multicolumn{4}{c}{permanent}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ \(i\)&\(u\)&\(r\)&\(g\)&\(p:r_p\)&\(u\)&\(r\)&\(g\)&\(p:r_p\)\\
+\midrule
+0&31&0&1&---&31&0&1&---\\
+1&63&0&1&---&63&0&1&---\\
+2&32&0&1&---&32&0&1&---\\
+3&108&0&1&---&108&0&1&---\\
+4&477&28&9&\(3:31\)&446&59&3&\(3:62\)\\
+5&488&20&1&---&468&40&1&---\\
+6&108&0&1&---&108&0&1&---\\
+7&111&3&1&---&97&17&1&---\\
+8&859&123&1&---&839&143&1&---\\
+9&1571&430&27&\(3:433\)&1496&505&1&---\\
+10&861&122&3&\(3:123\)&882&101&1&---\\
+11&113&1&5&\(5:1\)&109&5&5&\(5:5\)\\
+12&31&3&1&---&28&6&3&\(3:8\)\\
+13&560&94&1&---&530&124&9&\(3:126\)\\
+14&1915&524&27&\(3:522\)&1867&572&1&---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The program \texttt{integral\_certificate.py} generates every entry from the displayed projections and \eqref{eq:tensor}, verifies the complementary-block transpose identities, and computes Table~\ref{tab:certificates}. Integer determinants use exact arithmetic. During unit elimination, before any update, the bound
+\[
+ M+\max_i|A_{ic}|\max_j|A_{rj}|<2^{40}
+\]
+is enforced, where \(M\) bounds all entries already encountered. Elimination stops before this fails. Since a block has at most \(2696\) rows or columns, both intermediate entries and sums of absolute values fit signed \(64\)-bit arithmetic. The residual determinants use arbitrary-precision integers.
+
+Equation \eqref{eq:integercertificate} gives the last two columns of Table~\ref{tab:blocks}. Summing those columns and doubling for the complementary blocks gives \(17348\) and \(17352\), respectively.
+\end{proof}
+
+Both totals exceed \(43\cdot400=17200\). Equation \eqref{eq:bound} therefore gives \(44\), completing the proof of Theorem~\ref{thm:main}.
+
+\section{Symmetry limits the eight-dimensional format}\label{sec:ceiling}
+
+The rank \(22666\) is close to an obstruction built into the chosen format. The obstruction uses the symmetry of \(T\), not the particular determinant or permanent coefficients.
+In addition to the pure-tensor cost of \cite[Proposition~5.1]{HOOS}, the next proposition bounds the matrix rank through this symmetry.
+Symmetry supplies two explicit kernel subspaces by wedging with the two projection maps. For a general pair of projections their last dual factors are complementary, making the subspaces disjoint. Polynomiality of the minors then extends the resulting rank ceiling to every pair of projections.
+
+\begin{proposition}\label{prop:ceiling}
+Let \(\dim V=16\), \(\dim A=\dim B=8\), and let \(T\in V^{\otimes4}\) be invariant under all permutations of its factors. For every \(P:V\to A\) and \(Q:V\to B\),
+\[
+ \rank K_T^{2,5}\le22680,\qquad
+ \rank K_T^{3,4}\le57624.
+\]
+Consequently \eqref{eq:bound} can give at most \(52\) and \(48\), respectively, from these two formats, over any characteristic.
+\end{proposition}
+
+\begin{proof}
+It suffices first to treat a pair of surjections for which
+\[
+ R=\im P^*,\qquad S=\im Q^*,\qquad V^*=R\oplus S.
+\]
+These pairs form a nonempty Zariski open subset of the space of all pairs of projections. We exhibit two disjoint subspaces of the kernel.
+
+For a basis \(v_i\) of \(V\) and its dual basis \(v_i^*\), define
+\begin{align*}
+ \delta_P(\alpha\otimes\beta)
+   &=\sum_i(Pv_i\wedge\alpha)\otimes\beta\otimes v_i^*,
+  &\alpha\in\Lambda^{p-1}A,\quad\beta\in\Lambda^qB,\\
+ \delta_Q(\alpha\otimes\beta)
+   &=\sum_i\alpha\otimes(Qv_i\wedge\beta)\otimes v_i^*,
+  &\alpha\in\Lambda^pA,\quad\beta\in\Lambda^{q-1}B.
+\end{align*}
+These definitions are basis independent. Symmetry of the first and third factors of \(T\) makes \(K_T^{p,q}\delta_P=0\): terms with distinct first and third indices cancel in pairs, and terms with equal indices have a repeated exterior factor. The same argument, using the second and third factors, gives \(K_T^{p,q}\delta_Q=0\). Exterior alternation gives both identities also in characteristic two.
+
+Surjectivity of \(P\) implies injectivity of \(\delta_P\) for \(p\le8\). In coordinates, for a nonzero coefficient of an exterior \((p-1)\)-subset, adjoining any missing basis index recovers that coefficient in the corresponding component of the sum. The same proves injectivity for \(\delta_Q\). Moreover their last dual factors lie in \(R\) and \(S\), respectively. Their images therefore intersect trivially. We obtain
+\[
+ \dim\ker K_T^{p,q}\ge
+       \binom8{p-1}\binom8q+\binom8p\binom8{q-1}.
+\]
+For \((p,q)=(2,5)\) the right side is \(448+1960=2408\), leaving rank at most \(25088-2408=22680\). For \((p,q)=(3,4)\), it is \(1960+3136=5096\), leaving rank at most \(62720-5096=57624\).
+
+For fixed \(T\), all minors above these sizes vanish on the nonempty open set of pairs just considered. They are polynomials in the entries of \(P,Q\), so they vanish on every pair. Finally,
+\[
+ \left\lceil22680/441\right\rceil=52,\qquad
+ \left\lceil57624/1225\right\rceil=48.\qedhere
+\]
+\end{proof}
+
+\section{Propagation to larger coefficient tensors}\label{sec:propagation}
+
+The four-by-four bound also improves some larger-dimensional bounds. The mechanism is border substitution, as in Landsberg--Micha{\l}ek \cite[Proposition~2.3, p.~3]{LM}, followed by a degeneration of a linear combination of minors to a single minor.
+
+\begin{proposition}\label{prop:seed}
+For \(2\le m<n\) and either sign, in every characteristic,
+\[
+ \br(T_n^\eps)\ge\binom nm^2-1+\br(T_m^\eps).
+\]
+\end{proposition}
+
+\begin{proof}
+Group the first \(n-m\) factors of \(T_n^\eps\), keeping the remaining \(m\) factors separate. The image \(E\) of contraction against the grouped factor is the span of the \(m\times m\) minor coefficient tensors for the determinant, and of the corresponding permanent tensors for the permanent. There are
+\(a=\binom nm^2\) of them. Their ordered supports are disjoint, and their coefficients include units, so they are independent in every characteristic.
+
+We use the line form of border substitution:
+\begin{equation}\label{eq:substitution}
+ \br(T)\ge a-1+\min_{0\ne v\in E}\br(v).
+\end{equation}
+Here ranks on the right keep all of the remaining factors separate. To see directly that this form of \cite[Proposition~2.3]{LM} works with any number of remaining factors and in every characteristic, first consider an actual \(r\)-term decomposition. The subspace \(E\) is contained in the span \(D\) of at most \(r\) pure tensors in those factors. Put \(d=\dim D\). A subspace spanned by \(d-a+1\) members of a pure-tensor basis of \(D\) meets \(E\) nontrivially. Choose a line in that intersection. A nonzero vector on the line has rank at most \(d-a+1\le r-a+1\).
+
+For border rank, restrict the grouped factor to its concise \(a\)-dimensional space. Along an approximating family the contraction images still have dimension \(a\) near the given tensor, since injectivity is an open condition. The chosen lines have a limit in projective space; incidence with those images is closed, and border rank at most \(r-a+1\) is closed. Their limit therefore gives a nonzero vector of \(E\) with that border-rank bound. Equivalently, one can project the closed incidence from the projective space of lines. This proves \eqref{eq:substitution} while retaining the \(m\) separate factors. Grouping the first \(n-m\) factors cannot increase the original border rank.
+
+Finally the row-and-column diagonal torus acts diagonally on the displayed basis of \(E\). The basis weights, indexed by pairs of \(m\)-subsets, are distinct. Given \(0\ne v\in E\), choose integral row and column weights that separate its finite support. After a scalar normalization, the resulting one-parameter degeneration sends \(v\) to its unique least-weight basis tensor. That tensor is a copy of \(T_m^\eps\); a coordinate inclusion and its left inverse show equality of their border ranks. Closedness now gives \(\br(v)\ge\br(T_m^\eps)\). Substituting this into \eqref{eq:substitution} proves the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:larger}
+For \(n\ge4\) and either sign,
+\[
+ \br(T_n^\eps)\ge
+ \begin{cases}
+ \binom n4^2+51,&\operatorname{char}k\in\{0,2,3\},\\
+ \binom n4^2+43,&\text{in every characteristic}.
+ \end{cases}
+\]
+In particular, for \(n=7\) the bounds are \(1276\) and \(1268\), respectively.
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{thm:main} when \(n=4\), and Proposition~\ref{prop:seed} with \(m=4\) when \(n>4\).
+\end{proof}
+
+Over \(\C\), the symmetric determinant bound from Farnsworth's general formula \cite[Theorem~1.3, p.~1]{F} is \(1259\) at \(n=7\), after rounding up. At \(n=8\) his formula gives \(4956\), whereas Corollary~\ref{cor:larger} gives \(4951\). Thus the comparison is dimension dependent.
+
+\section*{Reproduction and authorship}
+
+The programs are in the public repository
+\url{https://github.com/KokunoYumeto/geometric-complexity-theory-workbench/tree/8abf44515f4c796f36a8b34e890a099a4235920d/code/border-rank-52}:
+the complete coefficient generators, exact elimination programs, selected minor data, the included run (\texttt{results/}) and a replay driver. With a compatible g++ or Clang compiler in C++17 mode and Python with NumPy and \texttt{python-flint}, run
+\begin{quote}
+\verb|python replay.py --jobs 2|
+\end{quote}
+from that directory. The driver records the commands, dependency versions, source hashes and results. Its mathematical inputs are the projections and formulas printed above; it requires no saved matrix or external mathematical data. The integer calculation uses exact FLINT determinants and finite-field ranks. The companion binary implementation uses fixed-width integer bit operations.
+
+This paper and its original programs were written by GPT-6 Astra (OpenAI), ChatGPT Pro mode. Gemini 4 Neon (Google) at extra high effort proofread the text and corrected two typographical slips; Claude Opus 5.5 (Anthropic) at effort max read it whole and rewrote three sentences. No human has checked the paper.
+
+\begin{thebibliography}{99}
+\bibitem{DL}
+P.~Dutta and V.~Lysikov,
+\emph{Recent advances in debordering methods},
+arXiv:2510.13049v1 (2025).
+\url{https://arxiv.org/abs/2510.13049v1}.
+The cited assertion is in Section~4.3, p.~29, after Corollary~56.
+
+\bibitem{F}
+C.~Farnsworth,
+\emph{Koszul--Young flattenings and symmetric border rank of the determinant},
+J.~Algebra \textbf{447} (2016), 664--676.
+\url{https://doi.org/10.1016/j.jalgebra.2015.11.011}.
+Locators refer to arXiv:1505.05079v2 (2015).
+
+\bibitem{HJK}
+J.~I.~Han, J.-H.~Ju and Y.~Kim,
+\emph{Recursive Koszul flattenings of determinant and permanent tensors},
+arXiv:2503.12032v1 (2025).
+\url{https://arxiv.org/abs/2503.12032v1}.
+
+\bibitem{HJKrow}
+J.~I.~Han, J.-H.~Ju and Y.~Kim,
+\emph{The border rank of the \(4\times4\) determinant tensor is twelve},
+arXiv:2510.11051v2 (2026).
+\url{https://arxiv.org/abs/2510.11051v2}.
+
+\bibitem{HOOS}
+J.~D.~Hauenstein, L.~Oeding, G.~Ottaviani and A.~J.~Sommese,
+\emph{Homotopy techniques for tensor decomposition and perfect identifiability},
+J.~Reine Angew.~Math. \textbf{753} (2019), 1--22.
+\url{https://doi.org/10.1515/crelle-2016-0067}.
+Locators refer to arXiv:1501.00090v2 (2016).
+
+\bibitem{LM}
+J.~M.~Landsberg and M.~Micha{\l}ek,
+\emph{A \(2n^2-\log_2(n)-1\) lower bound for the border rank of matrix multiplication},
+Int.~Math.~Res.~Not.~IMRN \textbf{2018}, no.~15, 4722--4733.
+\url{https://doi.org/10.1093/imrn/rnx025}.
+The cited substitution result is Proposition~2.3, p.~3, in arXiv:1608.07486v1 (2016).
+\end{thebibliography}
+\end{document}

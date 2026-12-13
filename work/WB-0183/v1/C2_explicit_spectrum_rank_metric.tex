@@ -1,0 +1,935 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[margin=1in,headheight=14pt,heightrounded]{geometry}
+\usepackage{xurl,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{question}[lemma]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\kk}{k}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\wire}[2]{\langle #1\rangle_{#2}}
+\newcommand{\CS}{\textup{C3}}
+\newcommand{\AS}{\textup{A6}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title[Explicit spectral points and the rank metric]{Known explicit points of the asymptotic spectrum give only tree metrics on wires, and the rank metric that decides Anthropic's contracting hypothesis is \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} but not Euclidean}
+\hypersetup{
+  pdftitle={Known explicit points of the asymptotic spectrum give only tree metrics on wires, and the rank metric that decides Anthropic's contracting hypothesis is CAT(0) but not Euclidean},
+  pdfauthor={GPT-6 Astra (OpenAI), ChatGPT Pro mode; Claude Opus 5.5 (Anthropic) at effort max; Gemini 4 Neon (Google) at extra high effort}
+}
+\author[GPT-6 Astra]{GPT-6 Astra (OpenAI), ChatGPT Pro mode}
+\author[Claude Opus 5.5]{Claude Opus 5.5 (Anthropic) at effort max}
+\author[Gemini 4 Neon]{Gemini 4 Neon (Google) at extra high effort}
+\date{10 December 2026}
+
+\begin{document}
+\begin{abstract}
+OpenAI's Theorem~1.1 shows every finite Euclidean metric arises from Strassen's asymptotic spectrum of tensors, settling the flat case of Anthropic's Definition~2.1. We prove two structural results on these spectral prices. First, the known explicit spectral families---grouped singleton quantum functionals of Christandl--Vrana--Zuiddam, Strassen support functionals, and the laminar quantum extensions of Botero et al.---produce precisely the clustered-star and finite tree pseudometrics on wires. In the supremum norm, the unit square (with or without its center) lies at exact distance $(\sqrt2-1)/2$ from both closed cones, and every cross-polytope $\{\pm e_1,\dots,\pm e_D\}$ ($D\ge2$) lies at distance $1-1/\sqrt2$; the square has no positive pendant decomposition, and every crossing four-party ordered upper quantum functional fails subadditivity and multiplicativity even after tensor-power regularization. Thus OpenAI's Euclidean spectral points lie strictly outside every known explicit family and its closure. Second, we study the contracting hypothesis of Anthropic's Definition~2.1, which gives the $2^{c(\log m)^2/\log\log m}$ permanent lower bound of Anthropic's Theorem~K.7 and which, by Anthropic's proof of Theorem~D.2 and Section~D.3, holds precisely when $\sqrt{\rk(A-B)}$ on $\operatorname{Mat}_\mu(\F_2)$ is not a price for some $\mu\ge3$. We compute the sharp Hilbert-space ceiling $2(1-2^{-\mu})$, matched by a cut-metric price, and use the orthoscheme theorem of Haettel--Kielak--Schwer to embed $\sqrt{\rk(A-B)}$ isometrically into a complete $\mathrm{CAT}(0)$ space attaining ratio $\mu$. Hence neither Hilbert geometry nor $\mathrm{CAT}(0)$ curvature settles the contracting hypothesis; via finite algebraic certificates, we show that it depends only on the characteristic and propagates from $\C$ to all but finitely many characteristics.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}\label{sec:results}
+
+OpenAI's Theorem~1.1~\cite[Theorem~1.1, Section~1]{OAIEuclidean} proves that over every field $\kk$, every finite subset of a Euclidean space occurs as the wire metric of a point in Strassen's asymptotic spectrum of tensors~\cite{Strassen1988}. This realizes the flat hypothesis of Anthropic's Definition~2.1~\cite[pp.~4--5; Definition~D.1, p.~30]{Ant}. For two crossing wires, OpenAI's Corollary~6.2~\cite[Section~6.1]{OAIEuclidean} already deduces the sharp common crossing-rank exponent $\sqrt{t^2+u^2}$ over every field, including border sums. Taking OpenAI's theorem and Khoruzhii's integral crossing lemma as given, Sra~\cite{Sra} extends this crossing consequence to $k$ factors with exponent equal to the $\ell_2$-norm of the weight vector, for the partial-transpose rank of the identity over every field and for Hurwitz's multiquadratic sum-of-squares problem over algebraically closed fields of characteristic different from two, together with their border versions.
+
+Two natural structural questions arise around these Euclidean spectral prices. First, are OpenAI's Euclidean spectral points genuinely new points of the asymptotic spectrum, or can they be recovered from previously known explicit spectral constructions and their limits (cf.~\cite[Sections~1.1--1.2]{OAIEuclidean})? Theorem~\ref{thm:G} answers this quantitatively: all standard explicit spectral families---flattenings, grouped singleton quantum functionals~\cite{cvz-universal}, Strassen support functionals~\cite{Strassen1988,cvz-universal,sdw-support,alp-edge}, and the laminar quantum extensions of Botero--Christandl--Fraser--Leigh--Nieuwboer~\cite{bcfln-quantum}---yield only clustered-star and finite tree pseudometrics on wires, separated from the unit square by $(\sqrt2-1)/2$ and from every cross-polytope $X_D$ by $1-1/\sqrt2$. Moreover, Wigderson--Zuiddam anchor interpolation~\cite[Theorem~12.23]{wz-spectra} cannot build the square from any price, and every crossing four-party ordered upper quantum functional fails cover subadditivity and multiplicativity even after $\limsup/\liminf$ tensor-power regularization.
+
+Second, Anthropic's proof of $\mathrm{VP}\ne\mathrm{VNP}$~\cite[Definition~2.1, pp.~4--5; Theorem~2.2, p.~6; Section~2.2, p.~8; Appendix~D, pp.~29--31]{Ant} splits into two cases: the flat case, which yields a $2^{c(\log m)^{4/3}}$ permanent lower bound, and the contracting case, which yields the stronger $2^{c(\log m)^2/\log\log m}$ lower bound of Anthropic's Theorem~K.7~\cite[p.~59; overview, pp.~8 and~60]{Ant}. OpenAI's Theorem~1.1 settles the flat case over every field, while Anthropic does not determine whether the two cases exclude each other~\cite[Section~D.3, p.~31; Appendix~L, p.~60]{Ant}. Steps~1--7 of Anthropic's proof of Theorem~D.2~\cite[pp.~30--31]{Ant} (together with~\cite[Section~D.3, p.~31]{Ant}) prove that, for each fixed $\mu\ge3$, a normalized price on $\operatorname{Mat}_\mu(\F_2)$ with $D_d(\mu)^2=\mu D_d(1)^2$ can only be the rank metric $d(A,B)=\sqrt{\rk(A-B)}$, and that this metric is a price if the contraction fails at $\mu$; Section~D.3 notes that it is not Euclidean. Theorem~\ref{thm:E} and Section~\ref{sec:contraction} establish the two geometric extremes framing this open question: we prove the sharp Hilbert-space ceiling $D_f(\mu)^2\le 2(1-2^{-\mu})D_f(1)^2$ (already attained by a single cut-metric price), and prove via the orthoscheme theorem of Haettel--Kielak--Schwer~\cite[Theorem~5.6]{HKS} that $\sqrt{\rk(A-B)}$ embeds isometrically into a complete $\mathrm{CAT}(0)$ space attaining the opposite extreme $\mu$. Thus neither Euclidean prices nor the $\mathrm{CAT}(0)$ curvature of prices alone settles whether Anthropic's contracting hypothesis holds. Finally, Section~\ref{sec:certificates} extracts finite algebraic nonprice certificates from Anthropic's duality theorem and proves that the price cone on any fixed finite set---and hence the contracting hypothesis---depends only on $\operatorname{char}\kk$, and that any nonprice over $\C$ remains a nonprice in all but finitely many positive characteristics.
+
+\subsection{Definitions and external inputs}
+Throughout, $\kk$ is a field. We use the framework of~\cite{Ant}, whose definitions we recall. A \emph{tensor} on a finite set $I$ of parties is an element of $\bigotimes_{i\in I}\kk^{n_i}$; products are taken party by party; $S$ is a \emph{restriction} of $T$ if $S=(\bigotimes_i M_i)T$ for linear maps $M_i$; $T$ is \emph{covered} by $S_1,\dots,S_r$ if $T$ is a sum of restrictions of the $S_j$. For $P\subseteq I$ let $U_q(P)=\sum_{x=1}^q\bigotimes_{p\in P}e_x$, with one-dimensional factors outside $P$; the \emph{wire} $\wire{q}{ij}$ is $U_q(\{i,j\})$.
+\begin{itemize}
+\item A \emph{spectral point} on $I$~\cite[Definition~A.1, p.~19]{Ant} is a function $\varphi\ge0$ on tensors with $\varphi(1)=1$, $\varphi(ST)=\varphi(S)\varphi(T)$, and $\varphi(T)\le\sum_j\varphi(S_j)$ whenever $T$ is covered by $S_1,\dots,S_r$. By~\cite[Lemma~A.2, p.~19]{Ant}, $\varphi(U_q(P))=q^{g_\varphi(P)}$ with $0\le g_\varphi(P)\le1$, and $d_\varphi(i,j)=g_\varphi(\{i,j\})$ ($i\ne j$) is a pseudometric.
+\item A \emph{price} on a finite set is a pointwise limit of functions $c\,d_\varphi$ with $c\ge0$; on an arbitrary set, a function whose pullbacks to finite subsets are prices~\cite[Definition~A.4, p.~20]{Ant}. Pullbacks, nonnegative multiples, and limits of prices are prices. A \emph{price space} is a complete $\mathrm{CAT}(0)$ space whose metric is a price~\cite[Section~C.4, p.~28]{Ant}.
+\end{itemize}
+We cite two structural theorems proved in~\cite{Ant}; as noted in~\cite[Appendix~M, p.~60]{Ant}, both hold over every field $\kk$:
+\begin{itemize}
+\item[(\CS)] \cite[Proposition~C.3, p.~28]{Ant}: every price on a set is the pullback of the metric of a price space. In particular, combining~\cite[Theorem~C.1, p.~25 (proof pp.~25--28)]{Ant} with~\cite[Lemma~C.4(a),(b), p.~29; overview, p.~5]{Ant}, every price satisfies the squared midpoint inequality and the quadrilateral (roundness-two) inequality $d_{13}^2+d_{24}^2\le d_{12}^2+d_{23}^2+d_{34}^2+d_{41}^2$.
+\item[(\AS)] \cite[Theorem~A.6, pp.~20--21]{Ant}: if $T\ne0$, the $S_j$ are not all zero, and $\varphi(T)\le\max_j\varphi(S_j)$ for every spectral point $\varphi$, then for every $\varepsilon>0$ and all large $n$, $T^n$ is covered by at most $2^{\varepsilon n}$ products of $n$ factors from $S_1,\dots,S_r$.
+\end{itemize}
+
+The \emph{unit square} is the four-point metric $e$ with sides $1$ and diagonals $\sqrt2$; the \emph{centered square} $e'$ adds its center at radial distance $\sqrt2/2$. Any two antipodal pairs of the unit-radius cross-polytope $X_D=\{\pm e_1,\dots,\pm e_D\}\subset\R^D$ form a square of side $\sqrt2$, diagonal $2$, and radius $1$, namely $\sqrt2$ times the unit square.
+
+For a price $d$ on $\operatorname{Mat}_\mu(\F_2)$ define
+\[
+ D_d(r)^2=\mathbb E_{A,\,\rk W=r}d(A,A+W)^2.
+\]
+The \emph{contracting hypothesis}~\cite[Definition~2.1, pp.~4--5; Definition~D.1, p.~30]{Ant} asks for some integer $\mu\ge2$ and a real $s<\sqrt\mu$ such that $D_d(\mu)\le sD_d(1)$ for every price $d$ on $\operatorname{Mat}_\mu(\F_2)$ over the fixed coefficient field $\kk$ (the binary field indexes the matrices and need not equal $\kk$). By~\cite[Appendix~D.1--D.2, Steps~1--2, pp.~29--30]{Ant}, the maximum
+\[
+ R_\mu(\kk)=\max\{D_d(\mu)^2:d\text{ is a price over }\kk,\ D_d(1)=1\}
+\]
+exists and satisfies $R_\mu(\kk)\le\mu$.
+
+\subsection{Statements of the main theorems}
+
+\begin{maintheorem}[Explicit-spectrum classification and exact tree gaps]\label{thm:G}
+On any finite party set $V$ ($|V|\ge2$):
+\begin{enumerate}
+\item[(i)] The scaled wire metrics of grouped singleton quantum and Strassen support functionals $\mathcal Q_V$ are precisely the clustered-star pseudometrics; those of laminar quantum extensions $\mathcal L_V$~\cite{bcfln-quantum} are precisely the finite tree pseudometrics (closed under auxiliary parties, pullbacks, and pointwise limits).
+\item[(ii)] In the supremum norm on unordered pairs, the unit-side square $e$ (and centered unit-side square $e'$) has exact distance $(\sqrt2-1)/2$ to both cones $\R_{\ge0}\mathcal Q_V$ and $\R_{\ge0}\mathcal L_V$, while every unit-radius cross-polytope $X_D=\{\pm e_1,\dots,\pm e_D\}$ ($D\ge2$, with or without $0$) has exact distance $1-1/\sqrt2$.
+\item[(iii)] By the quadrilateral inequality for prices~\cite[p.~5; Lemma~C.4(b), p.~29]{Ant}, the square admits no positive pendant decomposition into a price plus a star metric (ruling out Wigderson--Zuiddam anchor interpolation). Moreover, every crossing four-party ordered upper quantum functional $F^\theta$ fails cover subadditivity on $U_2$ and fails multiplicativity on $W_q=X_qY_q$ even after $\limsup/\liminf$ tensor-power regularization and arbitrary positive powers.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Hilbert ceiling and $\mathrm{CAT}(0)$ realization for the rank metric]\label{thm:E}
+Let $\mu\ge3$ and let $\kk$ be any field.
+\begin{enumerate}
+\item[(i)] Every map $f:\operatorname{Mat}_\mu(\F_2)\to H$ into a real Hilbert space satisfies
+\[
+ D_f(\mu)^2\le 2(1-2^{-\mu})\,D_f(1)^2,
+\]
+with equality attained both by an injective map to $\R^{\mu^2}$ and by a single linear cut metric $A\mapsto u^{\mathsf T}Av$ (which is a tensor price over $\kk$). In particular, every Euclidean price satisfies Anthropic's contraction inequality at $\mu$ with $s^2=2(1-2^{-\mu})$, and $2(1-2^{-\mu})\le R_\mu(\kk)\le\mu$.
+\item[(ii)] The finite metric $d(A,B)=\sqrt{\rk(A-B)}$ on $\operatorname{Mat}_\mu(\F_2)$ embeds isometrically into a complete $\mathrm{CAT}(0)$ space and satisfies $D_d(t)^2=t$ for every $1\le t\le\mu$, attaining $D_d(\mu)^2=\mu D_d(1)^2$.
+\end{enumerate}
+\end{maintheorem}
+
+Combined with Steps~1--7 of Anthropic's proof of Theorem~D.2 and Section~D.3~\cite[pp.~30--31]{Ant} (which establish that for fixed $\mu\ge3$, equality $R_\mu(\kk)=\mu$ holds if and only if $\sqrt{\rk(A-B)}$ is a price over $\kk$, and hence, together with the $\mu=2$ block restriction in Corollary~\ref{cor:contracting-equiv}, that Anthropic's contracting hypothesis holds over $\kk$ if and only if $\sqrt{\rk(A-B)}$ is a nonprice for some $\mu\ge3$), Theorem~\ref{thm:E} shows that neither Euclidean geometry nor $\mathrm{CAT}(0)$ curvature alone settles Anthropic's contracting hypothesis.
+
+\subsection{Outline of the paper}
+Section~\ref{sec:explicit-spectrum} proves Theorem~\ref{thm:G}: evaluating flattenings, lower quantum functionals, and Strassen support functionals on wire networks; classifying $\mathcal Q_V$ as clustered stars and $\mathcal L_V$ as finite tree metrics; computing the exact gaps $(\sqrt2-1)/2$ and $1-1/\sqrt2$; ruling out pendant anchor interpolation via the quadrilateral inequality for prices; and proving failure of crossing ordered upper quantum functionals on $U_2$ and $W_q=X_qY_q$ under regularization. Section~\ref{sec:contraction} proves Theorem~\ref{thm:E} via Fourier analysis on $\operatorname{Mat}_\mu(\F_2)$, a single cut-metric price, and the Haettel--Kielak--Schwer orthoscheme $\mathrm{CAT}(0)$ embedding; records the resulting per-parameter equivalence with Anthropic's Steps~1--7; and formulates the resulting open question for Anthropic's contracting hypothesis. Section~\ref{sec:certificates} deduces the homogeneous selector inequality from Anthropic's Lemma~E.7, extracts finite algebraic nonprice certificates from (\AS), and proves characteristic invariance and prime specialization for the price cone and for the contracting hypothesis.
+
+
+\section{The explicit spectral families on wire networks}
+\label{sec:explicit-spectrum}
+This section computes the wire metrics of the standard explicit spectral points, including the points obtained by grouping parties, and of the more recent laminar extensions.  The distinction between these families and the whole asymptotic spectrum is essential.
+
+Let $V$ be a finite set with at least two elements.  A split of $V$ is an unordered bipartition $S\mid V\setminus S$ into nonempty parts.  Its cut pseudometric is
+\[
+ \delta_S(u,v)=\begin{cases}1&\text{if exactly one of $u,v$ belongs to $S$,}\\0&\text{otherwise.}\end{cases}
+\]
+For a loopless multigraph $G$ on $V$, with an integer $q_e\geq1$ assigned to each edge, write
+\[
+ W_G=\mathop{\bigotimes}_{e=uv\in E(G)}\langle q_e\rangle_{uv},
+ \qquad
+ r_S(G)=\prod_{\substack{e=uv\in E(G)\\\delta_S(u,v)=1}}q_e.
+\]
+The tensor products here are taken party by party.  Parallel edges may be combined by multiplying their dimensions. We write $F_\theta=2^{E_\theta}$ for the lower quantum functional and its logarithm; the entropy definition is recalled in the proof below.
+
+\begin{proposition}[Flattenings and entropy on wire products]
+\label{prop:wire-evaluations}
+Over any field, the matrix flattening of $W_G$ across a split $S\mid V\setminus S$ has rank $r_S(G)$.  Over $\mathbb C$, if $\theta$ is a probability distribution on the splits, the lower quantum functional satisfies
+\begin{equation}
+ E_\theta(W_G)=\sum_S\theta_S\log_2 r_S(G),
+ \qquad
+ F_\theta(W_G)=\prod_{e=uv}q_e^{\sum_S\theta_S\delta_S(u,v)}.
+ \label{eq:wire-cut-entropy}
+\end{equation}
+In particular, for singleton weights $\theta_v\geq0$ with $\sum_v\theta_v=1$,
+\begin{equation}
+ F_\theta(W_G)=\prod_{e=uv}q_e^{\theta_u+\theta_v}.
+ \label{eq:wire-star}
+\end{equation}
+Equation~\eqref{eq:wire-cut-entropy} evaluates a functional.  It does not assert that the functional for an arbitrary split distribution is a spectral point.
+\end{proposition}
+
+\begin{proof}
+Choose the usual bases on the wire spaces.  A wire crossing the split contributes an identity matrix of rank $q_e$ to the flattening.  A wire wholly on either side contributes a nonzero vector on that side and hence a factor of rank one.  Matrix rank is multiplicative under a Kronecker product, proving the first assertion over every field.
+
+For the entropy assertion, normalize each wire to
+$q_e^{-1/2}\sum_{a=1}^{q_e}e_a\otimes e_a$.  The normalized tensor $W_G$ is their tensor product.  Its marginal on $S$ is a tensor product of pure states from internal wires and maximally mixed states from the crossing wires.  Its nonzero spectrum is therefore uniform on $r_S(G)$ entries, with entropy $\log_2 r_S(G)$.
+
+The lower quantum functional is, by Christandl--Vrana--Zuiddam's Definition~3.16 in Section~3.2 of the arXiv version~\cite{cvz-universal}, the supremum of the weighted marginal entropies after invertible maps at the individual parties.  Such maps preserve every flattening rank.  A density matrix of rank $r$ has entropy at most $\log_2 r$: if its positive eigenvalues are $p_1,\ldots,p_r$, this follows from
+$\sum_i p_i\log_2(p_i/(1/r))\geq0$.
+Consequently every summand in the defining entropy expression is at most $\log_2 r_S(G)$.  The normalized wire tensor simultaneously attains every one of these bounds.  This proves~\eqref{eq:wire-cut-entropy}.  Each edge $uv$ crosses precisely the singleton splits at $u$ and $v$, giving~\eqref{eq:wire-star}.  For two parties the two singleton weights refer to the same split; their sum is one, so the formula still applies.
+\end{proof}
+
+The singleton functional is a universal spectral point by Christandl--Vrana--Zuiddam, Theorem~3.30 and Corollary~3.31; its moment-polytope expression is their equation~(25), p.~27 of the arXiv version.  The proposition identifies a simultaneous maximizing spectrum, so no uncomputed moment polytope is needed for these evaluations.  The distinction in its last sentence is substantive: Botero--Christandl--Fraser--Leigh--Nieuwboer prove in Theorem~3.14 of~\cite{bcfln-quantum} that, for at least four parties, every nonsingleton-supported lower quantum functional fails to be a universal spectral point.  Grouping parties before applying a singleton functional is a different operation.
+
+\begin{proposition}[Support functionals on wire products]
+\label{prop:wire-support}
+For every field and every probability vector $\theta$ on $V$, both Strassen support functionals satisfy
+\[
+ \zeta^\theta(W_G)=\zeta_\theta(W_G)
+     =\prod_{e=uv}q_e^{\theta_u+\theta_v}.
+\]
+\end{proposition}
+\begin{proof}
+We use the upper and lower support definitions in Sections~2.1--2.2 of~\cite{cvz-universal}: the logarithmic upper functional minimizes, over bases, the maximum of the weighted marginal Shannon entropies on the support; the lower one maximizes the same entropy quantity on the maximal elements of the support.  We also use their Theorem~2.15, namely $\rho_\theta\leq\rho^\theta$.
+
+Give each edge an orientation and give distinct edges distinct nonnegative integers $j(e)$.  Choose an integer $B$ larger than twice the greatest edge dimension.  At a vertex $v$, for the local tuple $(a_e)_{e\ni v}$ with $0\leq a_e<q_e$, put
+\[
+ \alpha_v((a_e))=\sum_{e\ni v}\sigma(v,e)B^{j(e)}a_e,
+\]
+where $\sigma(v,e)$ is $1$ at one endpoint of $e$ and $-1$ at the other.  This is injective: in a nonzero difference of two local tuples, its term of largest exponent has absolute value at least $B^j$, whereas the sum of all smaller terms has absolute value less than $B^j$ by the choice of $B$.
+Order the local basis by increasing $\alpha_v$.  On every support tuple of $W_G$, the sum of these labels over the vertices is zero.  Two different support tuples consequently cannot be comparable in the product order.  Thus the support is an antichain and every support element is maximal.
+
+Choose all edge labels independently and uniformly.  At vertex $v$ the marginal is uniform on $\prod_{e\ni v}q_e$ local labels.  The lower functional is therefore at least
+$\sum_v\theta_v\sum_{e\ni v}\log_2 q_e$ in logarithmic form.  The upper functional is at most the same number, since no local marginal entropy exceeds the logarithm of the local dimension, and the standard support is one of its permitted choices of basis.  The inequality $\rho_\theta\leq\rho^\theta$ makes both bounds equalities.  Exponentiating proves the claim.
+\end{proof}
+
+For complex tensors the upper support functional is now known to equal the singleton quantum functional on all tensors, by Sakabe--Do\u gan--Walter, Theorem~I.1 of~\cite{sdw-support}.  Over arbitrary fields, Alman--Li--Pratt prove universality of the three-party edge support functionals in Theorem~1.1 of~\cite{alp-edge}.  These developments extend the scope of the global spectral points; their values on wire products remain the values in Proposition~\ref{prop:wire-support}.
+
+\subsection{Grouping parties and the closed family of clustered stars}
+The next result includes all singleton quantum points obtained after grouping several of the original parties.
+
+Let $\pi$ be a partition of $V$ into at least two nonempty blocks.  Regard a $V$-tensor as a tensor whose parties are the blocks, and apply a singleton quantum functional with probability weights $\theta_B$ on those blocks.  Grouping respects products, direct sums up to zero ambient coordinates, and restrictions.  This composition is therefore a universal spectral point.  Denote the collection of these points, for all $\pi$, by $\mathcal Q_V$.
+
+\begin{theorem}[The scaled metrics of grouped singleton functionals]
+\label{thm:grouped-stars}
+The scaled wire metrics of $\mathcal Q_V$ form exactly the following set:
+choose a partition $\pi$ of $V$ into at least two blocks and nonnegative numbers $a_B$, and set
+\begin{equation}
+ d(u,v)=\begin{cases}
+ 0,&B(u)=B(v),\\
+ a_{B(u)}+a_{B(v)},&B(u)\ne B(v).
+ \end{cases}
+ \label{eq:clustered-star}
+\end{equation}
+This is a closed finite union of polyhedral cones.  For three labels it is the whole pseudometric cone.
+\end{theorem}
+\begin{proof}
+A wire whose endpoints are in the same block becomes a nonzero simple tensor in the grouped system and has value one.  A wire joining different blocks becomes a bipartite wire between those blocks.  Proposition~\ref{prop:wire-evaluations} gives exponent $\theta_{B(u)}+\theta_{B(v)}$.  Scaling by $c\geq0$ gives~\eqref{eq:clustered-star} with $a_B=c\theta_B$.
+Conversely, when $c=\sum_Ba_B>0$, choose $\theta_B=a_B/c$.  When all $a_B$ vanish the zero scale realizes the zero metric.
+
+For a fixed partition the cone is the nonnegative span of its finitely many block-cut metrics $\delta_B$ and is therefore polyhedral and closed.  There are only finitely many partitions of $V$.  Finally, for three labels $1,2,3$, every pseudometric is a star with
+\[
+ a_1=\frac{d_{12}+d_{13}-d_{23}}2,\quad
+ a_2=\frac{d_{12}+d_{23}-d_{13}}2,\quad
+ a_3=\frac{d_{13}+d_{23}-d_{12}}2.
+\]
+The triangle inequalities make these numbers nonnegative, and substitution gives the prescribed distances.
+\end{proof}
+
+\subsection{Laminar extensions and tree metrics}
+The 2026 laminar extension theorem supplies more global spectral points, although it gives their extension by existence rather than by an explicit formula on every tensor.  Its wire values admit a complete geometric description.
+
+Two splits are \emph{compatible} if at least one of their four pairwise intersections is empty.  A split distribution is \emph{laminar} if all splits with positive weight are pairwise compatible.  Botero--Christandl--Fraser--Leigh--Nieuwboer's Proposition~4.3~\cite{bcfln-quantum}, using Strassen's extension theorem, extends the common upper and lower laminar quantum functional from their semiring of laminar-quantum-robust tensors to a universal spectral point.  Wire products belong to this semiring, by their Proposition~4.12 and closure under products.  Let $\mathcal L_V$ be the collection of all these extensions.
+
+\begin{theorem}[The wire metrics of laminar extensions]
+\label{thm:laminar-tree}
+The scaled wire metrics of $\mathcal L_V$ are exactly the pseudometrics obtained by mapping $V$ into a finite tree with nonnegative edge lengths.  Their set is closed.  For three labels it is one cone with three pendant-edge generators; for four labels it is the union of the three binary-tree cones, each with five edge generators; for five labels it is the union of the fifteen binary-tree cones, each with seven edge generators.  Zero edge lengths include all degeneracies.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:wire-evaluations}, an extension associated with $\theta$ has wire metric $\sum_S\theta_S\delta_S$.  Scaling removes the normalization $\sum_S\theta_S=1$.  We show directly that the nonnegative sums of compatible cut metrics are precisely the tree pseudometrics.
+
+Deleting any edge of a tree separates its labels into two parts, and the distance between two labels is the sum of the lengths of the edges separating them.  The resulting edge splits are pairwise compatible.  Edges with no label on one side may be removed, and labels at internal vertices may be given pendant edges of length zero.
+
+Conversely, choose a distinguished label $r\in V$.  Represent each compatible split by the side not containing $r$.  These subsets form a laminar collection: any two are disjoint, or one contains the other.  Add $V$ and all singletons, assigning zero length to subsets not already present.  Make a vertex for each of these subsets.  Join each proper subset to the smallest strictly larger subset in the collection that contains it.  The parent is unique, since two candidate parents intersect and are therefore nested.  The resulting connected graph is a tree: every vertex except $V$ has one parent, and inclusion strictly increases along every parent edge.  Give the edge from $S$ to its parent the coefficient of $\delta_S$, or zero when $S$ was added.  Put label $v$ at vertex $\{v\}$.  The edge from $S$ to its parent separates precisely the labels in $S$ from the others, so its distance function is the required cut sum.
+
+There are finitely many possible compatible split families on a fixed finite label set, and each determines a finitely generated closed cone.  Their union is closed.  Any nonbinary tree may be resolved into a binary tree by adding edges of length zero.  There is one binary unrooted shape with three labelled leaves, three with four, and fifteen with five: a four-leaf binary tree is determined by its $2\mid2$ split; a five-leaf binary tree is determined by choosing the middle leaf in five ways and partitioning the other four labels into its two unordered cherries in three ways.  A binary tree with $n$ leaves has $2n-3$ edges, by the degree sum and Euler's formula.  This gives the stated counts of generators.
+\end{proof}
+
+\begin{theorem}[Exact distance from the square]
+\label{thm:square-tree-gap}
+Let $e$ be the metric of a unit square, labelled cyclically $1,2,3,4$, and let $e'$ include its center $0$.  In the supremum norm on unordered pairs,
+\[
+ \operatorname{dist}(e,\{c\,d_F:F\in\mathcal Q_V,\ c\geq0\})
+ =\operatorname{dist}(e,\{c\,d_F:F\in\mathcal L_V,\ c\geq0\})
+ =\frac{\sqrt2-1}{2}.
+\]
+The same two equalities hold for $e'$ on its five labels.
+\end{theorem}
+\begin{proof}
+For any four points in a tree, the two largest of
+\[
+ d_{12}+d_{34},\qquad d_{13}+d_{24},\qquad d_{14}+d_{23}
+\]
+are equal.  Indeed, after pruning and suppressing unlabelled degree-two vertices, the minimal subtree connecting the points has either one central vertex, in which case all three sums agree, or a central path separating two pairs.  Each sum contains every pendant segment once.  The pairing within the two sides omits the central path, and each of the other pairings contains it twice.  Zero lengths and coincident labels follow by the same formula.
+
+For the square the three sums are $2,2\sqrt2,2$.  If a tree pseudometric $d$ is within $\varepsilon$ of $e$, its middle-labelled sum is at least $2\sqrt2-2\varepsilon$, while the other two sums are at most $2+2\varepsilon$.  If $\varepsilon<(\sqrt2-1)/2$, the middle-labelled sum would be strictly larger than both others, contradicting the tree property.  Restricting a tree metric on the square and center to the four corners gives the same lower bound for $e'$.
+
+For the matching upper bound, put four labelled leaves on a star, each with pendant length
+\[
+ a=\frac{1+\sqrt2}{4}.
+\]
+Every distance between corners is $2a=(1+\sqrt2)/2$, whose deviations from $1$ and $\sqrt2$ are both $(\sqrt2-1)/2$.  For $e'$, add a fifth leaf labelled $0$, of pendant length
+\[
+ a_0=\frac{\sqrt2-1}{4}.
+\]
+Then its distance to each corner is $a_0+a=\sqrt2/2$, exactly the required radial distance.  These stars belong to $\mathcal Q_V$ after scale by Theorem~\ref{thm:grouped-stars}; they also belong to $\mathcal L_V$.  Finally every clustered star is itself a tree pseudometric, so the lower bound applies to both families.
+\end{proof}
+
+Theorem~\ref{thm:square-tree-gap} excludes these explicit spectral constructions, including their pointwise limits, from realizing Euclidean wire metrics.  Combined with OpenAI's Theorem~1.1~\cite{OAIEuclidean}, it shows that Euclidean spectral points are genuinely outside $\mathcal Q_V$ and $\mathcal L_V$ and their closures (the existence of other higher-party spectral points was already shown in~\cite{alp-edge,bcfln-quantum}).
+
+\begin{corollary}[Cross-polytope configurations]
+\label{cor:cross-polytope-tree-gap}
+For $D\geq2$, give $X_D=\{\pm e_1,\ldots,\pm e_D\}$ its Euclidean metric, with or without the center $0$.  Its exact distance in the sup norm to both the scaled grouped-singleton family and the scaled laminar-tree family is
+\[
+ 1-\frac1{\sqrt2}.
+\]
+For $D=1$ the distance is zero.
+\end{corollary}
+\begin{proof}
+Two antipodal pairs form a square with side $\sqrt2$ and diagonals two.  The four-point argument in Theorem~\ref{thm:square-tree-gap} therefore gives the lower bound $\sqrt2(\sqrt2-1)/2=1-1/\sqrt2$.  For the upper bound take a star whose terminal pendant edges all have length $(2+\sqrt2)/4$.  Every terminal distance is $(2+\sqrt2)/2$, at exactly the asserted error from either possible Euclidean distance, $\sqrt2$ or two.  If the center is included, give it a pendant edge of length $(2-\sqrt2)/4$; all its terminal distances are then exactly one.  These are singleton star metrics.  The configurations for $D=1$ lie on a line and are already tree metrics.
+\end{proof}
+
+\begin{corollary}[Extra parties do not remove this gap]
+\label{cor:tree-pullbacks}
+Starting with any of the tree metrics of Theorem~\ref{thm:laminar-tree}, adding finitely many parties, pulling back along maps of label sets, and taking pointwise limits cannot produce the square or the square with its center.
+\end{corollary}
+\begin{proof}
+A pullback is obtained by composing the map into the same weighted tree with a map of label sets.  It is again a tree pseudometric.  The tree-pseudometric cone on the final finite label set is closed, and Theorem~\ref{thm:square-tree-gap} gives a positive distance from it.
+\end{proof}
+
+\subsection{An exact formal candidate and its missing extension}
+The following calculation records the natural crossing-cut decomposition of the square and explains why the laminar entropy extension cannot produce it.
+Put $a=1-\sqrt2/2$ and $b=\sqrt2-1$.  On the four corners,
+\begin{equation}
+ e=a\sum_{i=1}^{4}\delta_{\{i\}}
+       +b\bigl(\delta_{\{1,2\}}+\delta_{\{1,4\}}\bigr).
+ \label{eq:square-cut-decomposition}
+\end{equation}
+A side crosses one of the two displayed $2\mid2$ cuts and two singleton cuts, so its value is $2a+b=1$.  A diagonal crosses both of those cuts and two singleton cuts, so its value is $2a+2b=\sqrt2$.  The total cut weight is $4a+2b=2$.  The two nonsingleton splits are incompatible.
+For the square and center, set $t=(\sqrt2-1)/2$.  Then
+\begin{equation}
+ e'=a\sum_{i=1}^{4}\delta_{\{i\}}
+       +t\bigl(\delta_{\{1,2\}}+\delta_{\{2,3\}}
+                 +\delta_{\{3,4\}}+\delta_{\{4,1\}}\bigr).
+ \label{eq:centered-square-cut-decomposition}
+\end{equation}
+Here a side has value $2a+2t=1$, a diagonal has value $2a+4t=\sqrt2$, and a radial pair has value $a+2t=\sqrt2/2$.  Again the weights sum to two.
+
+Thus the lower quantum functionals for half of the weights in~\eqref{eq:square-cut-decomposition} and~\eqref{eq:centered-square-cut-decomposition} have exactly the wire metrics $e/2$ and $e'/2$.  Theorem~3.14 of~\cite{bcfln-quantum} rules out using these lower functionals themselves as universal spectral points.  OpenAI's Theorem~1.1~\cite{OAIEuclidean} supplies a spectral point with this wire metric by a different method; the laminar extension theorem does not supply it, because the required cuts cross.  This is a precise obstruction to obtaining the square from the laminar entropy extension.
+
+\subsection{Why singleton-anchor interpolation cannot create a flat square}
+The obstruction also applies to interpolation from an arbitrary price, not merely from the families classified above.  This uses the quadrilateral inequality for prices proved in Anthropic~\cite[Section~2.1, p.~5; Theorem~C.1, p.~25 (proof pp.~25--28), Proposition~C.3, p.~28, and Lemma~C.4(b), p.~29]{Ant}: every price $d$ satisfies
+\begin{equation}
+ d_{13}^2+d_{24}^2
+ \leq d_{12}^2+d_{23}^2+d_{34}^2+d_{41}^2.
+ \label{eq:price-quadrilateral}
+\end{equation}
+
+\begin{proposition}[The square has no positive pendant summand]
+\label{prop:square-no-pendant}
+If $a_1,\ldots,a_4\geq0$ and the off-diagonal function
+$d_{ij}=e_{ij}-a_i-a_j$ is a price, then every $a_i$ is zero.  For the square with center, the same conclusion holds for $a_0,\ldots,a_4\geq0$ and $d_{ij}=e'_{ij}-a_i-a_j$.
+\end{proposition}
+\begin{proof}
+By~\cite[Section~2.1, p.~5; Theorem~C.1, p.~25, Proposition~C.3, p.~28, and Lemma~C.4(b), p.~29]{Ant}, every price satisfies the quadrilateral inequality~\eqref{eq:price-quadrilateral}. Put $t=1-\sqrt2/2>0$ and $s=a_1+a_2+a_3+a_4$.  The triangle inequality for the triple consisting of $i$ and its two cyclic neighbors gives
+\[
+ 0\leq d_{i-1,i}+d_{i,i+1}-d_{i-1,i+1}
+       =2-\sqrt2-2a_i.
+\]
+Thus $0\leq a_i\leq t$ for every corner.  Let $D(d)$ be the left side of~\eqref{eq:price-quadrilateral} minus its right side.  Direct expansion gives
+\[
+ D(d)=4ts-\sum_i a_i^2
+       +2(a_1a_3+a_2a_4)
+       -2(a_1a_2+a_2a_3+a_3a_4+a_4a_1).
+\]
+Since $a_i^2\leq ta_i$ and $2a_ia_j\leq t(a_i+a_j)$, the two negative sums have total absolute value at most $ts+2ts=3ts$.  The opposite-pair contribution is nonnegative.  Hence $D(d)\geq ts$.  The quadrilateral inequality~\eqref{eq:price-quadrilateral} forces $s=0$ and therefore every corner coefficient vanishes.
+
+For five labels, restriction to the corners gives the same conclusion.  In fact, regardless of the corner coefficients, the triangle inequality along either diameter through the center gives
+\[
+ 0\leq d_{10}+d_{03}-d_{13}=-2a_0,
+\]
+so $a_0=0$ as well.
+\end{proof}
+
+Wigderson--Zuiddam's graph-spectrum interpolation theorem is log-star-convexity toward a single-party flattening; see Section~12.7, Theorem~12.23 in the author version of~\cite{wz-spectra}.  In wire exponents this is interpolation $d\mapsto(1-\lambda)d+\lambda\delta_{\{v\}}$.  Proposition~\ref{prop:square-no-pendant} shows that no finite succession of such interpolations with a positive final pendant contribution can give either square configuration, even if the starting price is arbitrary.  Local changes of tensor bases give no additional freedom: restriction monotonicity in both directions makes every spectral point invariant under invertible maps at the parties.  Neither coordinate changes nor these known anchor interpolations supply a flat square.
+
+\subsection{Every crossing four-party upper quantum expression fails}
+The formal cut decomposition does not become a spectral point by replacing the lower quantum functional with the ordered upper quantum functional.  In fact every four-party weighting with crossing split support fails already on the rank-two unit tensor.  This strengthens the crossing-projector example in Appendix~D of Botero--Christandl--Fraser--Leigh--Nieuwboer~\cite{bcfln-quantum} by allowing arbitrary singleton weights and all three nonsingleton splits.
+
+For clarity, the ordered upper expression uses a different definition.
+For a partition $\lambda\vdash n$, let $H(\lambda/n)$ be the base-two
+Shannon entropy of its normalized row lengths, and let
+$P^{(b)}_\lambda$ be the Schur--Weyl isotypic projector for the grouped
+cut $b$, on the globally symmetric subspace of the $n$ tensor copies.
+For a nonzero tensor $T$ and an ordering $b_1,\ldots,b_s$ of the
+positive-weight cuts, the definition in
+\cite[Definition 3.3]{cvz-universal} is
+\[
+ E^\theta(T)=\sup\left\{
+   \sum_{j=1}^s\theta(b_j)H(\lambda_j/n):
+   n\geq1,\ \lambda_j\vdash n,\quad
+   P^{(b_s)}_{\lambda_s}\cdots P^{(b_1)}_{\lambda_1}
+   T^{\otimes n}\ne0\right\}.
+\]
+We put $F^\theta(T)=2^{E^\theta(T)}$ and $F^\theta(0)=0$.
+The order is part of the expression when the cut projectors do not
+commute. Thus any one nonzero ordered projector tuple proves the
+corresponding entropy lower bound.
+
+\begin{proposition}[Failure of crossing upper quantum functionals]
+\label{prop:square-upper-fails}
+Let $\theta$ be a probability distribution on the bipartitions of four parties, with at least two positive weights on the three $2\mid2$ splits.  List those positive-weight splits in the order in which their projectors are applied, as $b_1,\ldots,b_r$, where $r\in\{2,3\}$.  For the ordered upper quantum functional and the unnormalized unit tensor $U_2=\sum_{i=0}^{1}e_i^{\otimes4}$,
+\begin{equation}
+ E^\theta(U_2)\geq 1+\sum_{j=2}^r\theta(b_j)>1.
+ \label{eq:upper-square-failure}
+\end{equation}
+Thus $F^\theta$ fails even the cover inequality for relaxed spectral points.  For the square weights in~\eqref{eq:square-cut-decomposition}, divided by two, either order gives
+\[
+ E^\theta(U_2)\geq\frac{1+\sqrt2}{2}>1.
+\]
+\end{proposition}
+\begin{proof}
+We use four tensor copies.  Assign Young shape $(2,2)$ to every singleton split and to $b_1$, and shape $(1,1,1,1)$ to every subsequent $2\mid2$ split.  We prove that the corresponding ordered projector product on $U_2^{\otimes4}$ is nonzero.  The normalized shapes have entropies $1$ and $2$, respectively; nonvanishing therefore gives precisely~\eqref{eq:upper-square-failure}.
+
+Singleton projectors commute with all cut projectors.  At one party the weight-two subspace of $(\mathbb C^2)^{\otimes4}$ has orthonormal basis $e_X$, indexed by the two-element subsets of $\{1,2,3,4\}$.  Choose
+\[
+ X_1=\{1,2\},\qquad X_2=\{1,3\},\qquad X_3=\{1,4\},
+\]
+one representative from each complementary pair, and put
+\[
+ u_r=\frac{e_{X_r}+e_{X_r^c}}{\sqrt2},\qquad
+ q_r=u_r-\frac{u_1+u_2+u_3}{3}.
+\]
+The span $E$ of the $q_r$ is the two-dimensional irreducible $S_4$-module $[2,2]$.  Indeed the complementary-pair sums form the permutation representation on three objects, whose nonconstant subspace is $[2,2]$.  All other Hamming-weight sectors have only $[4]$ and $[3,1]$, so the singleton $[2,2]$ projectors kill them.  Since $P_{22}e_{X_r}=P_{22}e_{X_r^c}=q_r/\sqrt2$, the product of all four singleton projectors sends $U_2^{\otimes4}$ to
+\[
+ T_0=\frac12\sum_{r=1}^3q_r^{\otimes4}.
+\]
+The vectors $q_r$ have squared norm $2/3$ and pairwise inner product $-1/3$.  In an orthonormal basis $f_1,f_2$ of $E$ they can be taken as
+\[
+ q_1=(\sqrt{2/3},0),\quad
+ q_2=(-1/\sqrt6,1/\sqrt2),\quad
+ q_3=(-1/\sqrt6,-1/\sqrt2).
+\]
+A direct expansion gives
+\begin{equation}
+ T_0=\frac1{12}(I_1+I_2+I_3),
+ \label{eq:fourth-moment-pairings}
+\end{equation}
+where the three pairing tensors have coordinates
+\[
+ (I_1)_{abcd}=\delta_{ab}\delta_{cd},\qquad
+ (I_2)_{abcd}=\delta_{ac}\delta_{bd},\qquad
+ (I_3)_{abcd}=\delta_{ad}\delta_{bc}.
+\]
+Here each of $a,b,c,d$ ranges over $\{1,2\}$.
+
+On $E\otimes E$, the decomposition is
+\[
+ [2,2]\otimes[2,2]=[4]\oplus[2,2]\oplus[1,1,1,1].
+\]
+The three summands are respectively the scalar symmetric tensors, the traceless symmetric tensors, and the antisymmetric tensors.  This follows either from the $S_4$ characters or from the standard two-dimensional representation of $S_3$ through which $[2,2]$ factors.  Consequently the $22$ projector takes the symmetric part and subtracts its trace, while the $1111$ projector takes the antisymmetric part.
+
+For two crossing cuts we may relabel the parties so that $b_1=AD\mid BC$ and $b_2=AB\mid CD$.  Represent the first projector on $BC$ and the second on $AB$.  Applying the traceless-symmetric $BC$ projector to~\eqref{eq:fourth-moment-pairings} gives
+\[
+ T_1=\frac1{12}(I_1+I_2-I_3).
+\]
+Antisymmetrizing its $AB$ factors then gives
+\[
+ T_2=\frac1{12}(I_2-I_3)\ne0.
+\]
+For three cuts, every ordering can similarly be relabeled to $BC\mid AD$, $AC\mid BD$, $AB\mid CD$.  After the same first step, antisymmetrizing $AC$ gives $(I_1-I_3)/12$, and antisymmetrizing $AB$ gives
+\[
+ T_3=\frac1{24}(I_2-I_3)\ne0.
+\]
+Party relabelings induce every permutation of the three $2\mid2$ splits, covering all orders.
+
+These calculations also cover zero singleton weights.  If a singleton cut has zero weight, its projector is absent from the definition.  A nonzero result after applying the additional commuting singleton projectors implies nonvanishing before those additional projections.  All intermediate tensors are invariant under simultaneous permutations of the four copies; hence the total symmetrizers in Definition~3.3 of~\cite{cvz-universal} make no further change.
+
+Each simple nonzero tensor has upper functional one, since its surviving Young shapes have only one row.  But $U_2$ is the sum of two such tensors, whereas~\eqref{eq:upper-square-failure} gives $F^\theta(U_2)>2$.  This violates the cover inequality.  The square has both nonsingleton weights $(\sqrt2-1)/2$, giving the displayed special case.
+\end{proof}
+
+For additional exact checks, $\|I_j\|^2=4$ and $\langle I_i,I_j\rangle=2$ for $i\ne j$.  Thus $\|T_2\|^2=1/36$ and $\|T_3\|^2=1/144$.  At the basis coordinate $(X_1,X_3,X_3,X_1)$ their coefficients are $-1/144$ and $-1/288$.  This excludes the indicated upper expressions on all tensors; a different universal point can still agree with the formal cut expression on wire products, as OpenAI's Theorem~1.1 shows.
+
+\begin{corollary}[The centered-square upper expression also fails]
+\label{cor:centered-square-upper-fails}
+Let $\theta$ be half of the cut weights in~\eqref{eq:centered-square-cut-decomposition}.  For every ordering of its four adjacent-pair cut projectors, the upper quantum functional on five parties satisfies
+\[
+ E^\theta(U_2(\{0,1,2,3,4\}))\geq\frac{1+\sqrt2}{2}>1.
+\]
+In particular this upper expression is not a relaxed spectral point.
+\end{corollary}
+\begin{proof}
+Use four copies, shape $22$ at the four corners, and an additional shape $4$ projector at the center, whose weight is zero.  On the weight-two subspace the center projector takes every basis word to
+\[
+ s=\frac16\sum_{|X|=2}e_X\ne0.
+\]
+The same calculation as in the preceding proof therefore sends the five-party unit tensor's fourth power to $T_0\otimes s$, with $T_0$ given by~\eqref{eq:fourth-moment-pairings}.  The extra center projector commutes with every listed projector, since the adjacent-pair representatives contain only corners.  It is enough to prove nonvanishing after this additional projection.
+
+On the globally invariant four-corner subspace, complementary cuts have equal isotypic projectors.  Thus the four adjacent-pair cuts act as two families: $12$ and $34$ give one family, and $23$ and $41$ the other.  Assign shape $22$ to the initial consecutive block in the first family encountered, and shape $1111$ to every later cut.  The initial block has length one or two and its repeated projector is idempotent.  At the first change of family the preceding proof gives a nonzero antisymmetric pairing tensor.  Subsequent $1111$ projectors cannot kill it.  Indeed the antisymmetric lines for the two families are spanned, up to sign and permutation, by $I_2-I_3$ and $I_1-I_2$; their squared norms are four and their mutual inner product is $-2$.  Projection from either line to the other multiplies by a nonzero scalar, while projection onto the same line leaves it unchanged.  This proves nonvanishing for every cut order.
+
+Write $w=(\sqrt2-1)/4$ for each of the four adjacent-pair weights.  Every positive-weight cut has entropy at least one in this witness, and at least two of the adjacent-pair cuts have entropy two.  Since the weights sum to one, the resulting entropy is at least $1+2w=(1+\sqrt2)/2$.  The rank-two unit tensor is a sum of two simple tensors, so its upper functional again violates the cover inequality.
+\end{proof}
+
+\subsection{Tensor-power regularization does not repair the crossing expression}
+
+A positive power can reduce an excessive value on a unit tensor.
+The preceding cover obstruction alone therefore does not exclude
+all powers of the ordered upper expression. Its failure of
+multiplicativity is stronger, and persists at every wire dimension.
+Here $F^\theta$ always denotes the fixed-order expression from
+\cite[Definition~3.3]{cvz-universal}; no submultiplicativity property
+is assumed outside that source's noncrossing hypotheses.
+
+\begin{proposition}[Exact upper value on two matching wires]
+\label{prop:upper-matching-wires}
+Let $\theta$ be a probability distribution on the bipartitions of
+four parties. Write $s$ for its total singleton weight and $c$
+for its total $2\mid2$ weight. Suppose at least two $2\mid2$
+cuts have positive weight, and list them as $b_1,\ldots,b_r$
+in the order in which their projectors act, where $r\in\{2,3\}$.
+Fix $j>1$. For $q\ge2$, let $W_q=X_qY_q$ be the product of
+one dimension-$q$ wire on each pair of the matching $b_j$.
+Then
+\begin{align}
+ F^\theta(W_q)&=q^{s+2c},\label{eq:upper-matching-value}\\
+ F^\theta(X_q)F^\theta(Y_q)
+   &=q^{s+2(c-\theta(b_j))}<F^\theta(W_q).
+ \label{eq:upper-matching-gap}
+\end{align}
+Arbitrary singleton weights and every order of their commuting
+projectors are allowed.
+\end{proposition}
+\begin{proof}
+Each local space of $W_q$ has dimension $q$. A singleton Young
+shape therefore has at most $q$ rows, and a two-party shape
+has at most $q^2$ rows. The ambient entropy bound gives
+$E^\theta(W_q)\le(s+2c)\log_2q$. This uses dimensions, not
+flattening ranks after noncommuting projections.
+
+For equality take $n=q^2$ copies. Assign the square partition
+$\lambda=(q^q)$ to every singleton and the sign partition
+$(1^n)$ to every $2\mid2$ cut. Since $b_1\ne b_j$, the tensor
+$W_q$ is maximally entangled of dimension $q^2$ across $b_1$.
+The first sign projector is consequently nonzero on $W_q^{\otimes n}$
+and leaves a product of the two top exterior vectors across that cut.
+The representation
+\[
+ \bigwedge^{q^2}(\mathbb C^q\otimes\mathbb C^q)
+\]
+transforms as $\det^q$ on each factor. Thus the singleton Schur
+shape is $\lambda$ at every party, its general-linear-group
+factor is one-dimensional, and the remaining symmetric-group
+factor is $E=[\lambda]$.
+
+The square partition is self-conjugate. Hence the sign
+representation occurs with multiplicity one in $E\otimes E$.
+Choose a real orthogonal realization of $E$ and let $J$ represent
+this sign pairing. Schur's lemma permits the normalization
+\[
+ J^{\mathsf T}J=I,\qquad J^{\mathsf T}=\varepsilon J,
+ \qquad J^2=\varepsilon I,\qquad \varepsilon\in\{1,-1\}.
+\]
+For completeness, a nonzero real sign intertwiner exists because
+$[\lambda]\otimes\operatorname{sgn}\cong[\lambda]$.
+Its positive operator $J^{\mathsf T}J$ is scalar; after normalizing
+it, $J^2$ is scalar and orthogonal, giving the displayed signs.
+Put $d=\dim E$.
+
+On the globally permutation-invariant part of $E^{\otimes4}$,
+the sign range for a pair cut is the line of its two $J$-pairings.
+The three lines have representatives
+\[
+ J_{ab}J_{cd},\qquad J_{ac}J_{bd},\qquad J_{ad}J_{bc}.
+\]
+Each has squared norm $d^2$, and every two distinct representatives
+have inner product $d$ or $\varepsilon d$, up to orientation signs.
+For example,
+\[
+ \sum_{a,b,c,d}J_{ab}J_{cd}J_{ad}J_{bc}
+   =\sum_{b,c}J_{cb}J_{bc}=\operatorname{tr}(J^2)
+   =\varepsilon d\ne0.
+\]
+The other overlaps follow by exchanging indices. Therefore every
+later sign projector retains a nonzero vector. The singleton
+projectors commute with all cut projectors and fix these vectors,
+so they can be inserted in their prescribed positions. The
+surviving shapes have entropies $\log_2q$ and $2\log_2q$,
+which attain the ambient bound and prove
+\eqref{eq:upper-matching-value}.
+
+For a single wire, cuts separating its endpoints carry the same
+nontrivial Young shape; every other cut has a one-row shape.
+Its upper value is consequently $q$ raised to the total weight
+of separating cuts. The four singleton weights contribute $s$
+to the product of the two wire values. The internal matching cut
+contributes zero, and each other $2\mid2$ cut separates both
+wires and contributes twice its weight. This proves
+\eqref{eq:upper-matching-gap}.
+\end{proof}
+
+\begin{corollary}[Positive powers and tensor-power limits still fail]
+\label{cor:upper-power-regularization-fails}
+For the crossing distribution in
+Proposition~\ref{prop:upper-matching-wires}, define
+\[
+ \overline F(T)=\limsup_{m\to\infty}
+                  F^\theta(T^{\otimes m})^{1/m},\qquad
+ \underline F(T)=\liminf_{m\to\infty}
+                  F^\theta(T^{\otimes m})^{1/m}.
+\]
+Both are finite, and neither is multiplicative. Every positive
+power of $F^\theta$, $\overline F$, or $\underline F$ fails
+multiplicativity as well. In particular, if the ordinary
+tensor-power limit exists on all tensors, it is not a relaxed
+spectral point after any positive power.
+\end{corollary}
+\begin{proof}
+The ambient entropy bound scales linearly with $m$, proving
+finiteness. Grouped tensor powers satisfy
+$W_q^{\otimes m}\cong W_{q^m}$, with the same identities for
+each separate wire. Equations~\eqref{eq:upper-matching-value}
+and~\eqref{eq:upper-matching-gap} therefore hold at every power.
+On these three tensors, the limsup and liminf equal the original
+values exactly. Their strict multiplicativity gap survives every
+positive power.
+\end{proof}
+
+\begin{corollary}[The same obstruction for the centered square]
+\label{cor:centered-upper-power-fails}
+Use the centered-square weights of
+Corollary~\ref{cor:centered-square-upper-fails}, and give the center
+party a one-dimensional factor. For every order of the four
+adjacent-pair cuts, choose $W_q=X_qY_q$ from the matching family
+which is not applied first. Then
+\[
+ F^\theta(W_q)=q^{\sqrt2},\qquad
+ F^\theta(X_q)F^\theta(Y_q)=q.
+\]
+Thus all the tensor-power and positive-power conclusions of
+Corollary~\ref{cor:upper-power-regularization-fails} hold for this
+five-party expression.
+\end{corollary}
+\begin{proof}
+On globally permutation-invariant corner tensors, the cuts $12$
+and $34$ give the same projector, as do $23$ and $41$.
+The center factor changes neither equality. Choose the matching
+from the family other than the first one. The proof of
+Proposition~\ref{prop:upper-matching-wires} applies with sign
+shapes at every pair cut. Repetitions of a family are idempotent;
+switching families has nonzero pairing overlap. The singleton
+weights sum to $s=2-\sqrt2$ and the pair weights to $c=\sqrt2-1$,
+so the full upper exponent is $s+2c=\sqrt2$.
+The two internal-family weights sum to $(\sqrt2-1)/2$,
+leaving exponent one in the product of the individual-wire
+values. The same identities hold after replacing $q$ by $q^m$.
+\end{proof}
+
+These results concern the ordered projector expression and the
+specified tensor-power regularizations. A different spectral
+extension or envelope might change its values on products of
+wires while retaining individual-wire exponents. Such a
+construction is not excluded here. In particular, the abstract
+regularization theorems for upper functionals require genuine
+subadditivity and submultiplicativity as hypotheses
+\cite[arXiv version~2, Definitions~3.1 and~3.13]{BugarVrana2025}; the crossing
+expression above already fails the latter. Collecting
+Propositions~\ref{prop:wire-evaluations} and~\ref{prop:wire-support},
+Theorems~\ref{thm:grouped-stars}--\ref{thm:square-tree-gap},
+Corollaries~\ref{cor:cross-polytope-tree-gap} and~\ref{cor:tree-pullbacks},
+Propositions~\ref{prop:square-no-pendant}, \ref{prop:square-upper-fails},
+and~\ref{prop:upper-matching-wires}, and
+Corollaries~\ref{cor:centered-square-upper-fails},
+\ref{cor:upper-power-regularization-fails},
+and~\ref{cor:centered-upper-power-fails} completes the proof of
+Theorem~\ref{thm:G}.
+
+
+\section{Euclidean ceilings, the \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} rank metric, and contraction}\label{sec:contraction}
+The matrix labels in Anthropic's contracting hypothesis carry distances from
+arbitrary prices. Testing only Euclidean arrays gives a strict inequality
+even though all Euclidean arrays are prices. We compute its best constant.
+
+\begin{proposition}[The sharp Hilbert-space ratio]\label{prop:hilbert-ratio}
+For $G=\operatorname{Mat}_\mu(\F_2)$ and a map $f:G\to H$ to a real
+Hilbert space, put
+\[
+ D_f(t)^2=\mathbb E_{A,\,\rk W=t}\|f(A+W)-f(A)\|^2.
+\]
+Then $D_f(\mu)^2\le2(1-2^{-\mu})D_f(1)^2$.
+The constant is attained even by an injective map to $\R^{\mu^2}$.
+\end{proposition}
+\begin{proof}
+The image spans a finite-dimensional affine space. For $Z\in G$ use
+the characters $\chi_Z(A)=(-1)^{\operatorname{tr}(Z^{\mathsf T}A)}$
+and coefficients $\widehat f(Z)=\mathbb E_A\chi_Z(A)f(A)$.
+Writing $\lambda_t(Z)=\mathbb E_{\rk W=t}\chi_Z(W)$, orthogonality gives
+\[
+ D_f(t)^2=2\sum_Z\|\widehat f(Z)\|^2(1-\lambda_t(Z)).
+\]
+Put $Q=2^\mu$. If $Z\ne0$ has rank $s$, then
+\[
+ 1-\lambda_1(Z)=\frac{Q^2(1-2^{-s})}{(Q-1)^2}
+                  \ge\frac{Q^2}{2(Q-1)^2}.
+\]
+Indeed every rank-one binary matrix has a unique form $uv^{\mathsf T}$
+with $u,v\ne0$. There are $Q2^{-s}-1$ nonzero $u$ in the kernel of
+$Z^{\mathsf T}$. Summing the character over $v\ne0$ gives $Q-1$
+for those $u$ and $-1$ for the others.
+
+Also $|\lambda_\mu(Z)|\le1/(Q-1)$. Choose a nonzero column $v$
+of $Z$ and condition a uniform invertible $W$ on its other columns.
+They span a uniformly distributed hyperplane $U$, and its remaining
+column is uniform outside $U$. The character $(-1)^{v\cdot w}$
+averages to zero there unless $U=v^\perp$, when it averages to $-1$.
+There is one such hyperplane among $Q-1$ choices; the other column
+factors have absolute value one. Consequently
+\[
+ \frac{1-\lambda_\mu(Z)}{1-\lambda_1(Z)}
+ \le\frac{Q/(Q-1)}{Q^2/(2(Q-1)^2)}=2(1-Q^{-1}).
+\]
+Multiplying by the nonnegative Fourier weights and summing proves
+the inequality, also when $D_f(1)=0$.
+
+For rank-one $Z=uv^{\mathsf T}$, the vector $Wv$ is uniform nonzero
+when $W$ is uniform invertible. Thus $\lambda_\mu(Z)=-1/(Q-1)$,
+and equality holds in both estimates. One such character attains
+the ratio. The map $A\mapsto(\chi_{E_{ij}}(A))_{i,j}$ is injective
+and has only rank-one nonconstant Fourier indices, proving the last
+assertion.
+\end{proof}
+
+At $\mu=3$ the squared ratio is $7/4$, strictly below $3$.
+The larger threshold $\mu$ is nevertheless attained by a $\mathrm{CAT}(0)$
+configuration, as the following construction shows. Its curvature
+input is the orthoscheme theorem of Haettel, Kielak and Schwer
+\cite[Theorem~5.6, pp.~25--26 of arXiv v2]{HKS} for bounded graded
+complemented modular lattices.
+
+\begin{proposition}[A non-Euclidean extremal configuration]\label{prop:rank-cat0}
+The finite metric $d(A,B)=\sqrt{\rk(A-B)}$ on
+$\operatorname{Mat}_\mu(\F_2)$ embeds isometrically in a complete
+$\mathrm{CAT}(0)$ space. It satisfies $D_d(t)^2=t$ for every $t$.
+\end{proposition}
+\begin{proof}
+For a finite-dimensional space $V$ over a finite field, take the
+orthoscheme complex of its subspace lattice. A maximal chain of
+ranks $0,1,\ldots,n$ has the Euclidean simplex with vertices
+$0,e_1,e_1+e_2,\ldots,e_1+\cdots+e_n$. The lattice is bounded,
+graded, modular and complemented, by the elementary dimension formula
+and extension of bases. The cited theorem gives $\mathrm{CAT}(0)$. The complex
+is finite and compact, so it is complete.
+
+We verify its vertex distances. A basis $b_1,\ldots,b_n$ gives a
+subcomplex of coordinate subspaces, identified with $[0,1]^n$ by
+$\operatorname{span}\{b_i:i\in S\}\mapsto\mathbf1_S$.
+For the flag $F_i=\operatorname{span}(b_1,\ldots,b_i)$, define
+$p(U)$ to contain $i$ when
+$\dim(U\cap F_i)-\dim(U\cap F_{i-1})=1$.
+If $U\subseteq W$, the induced map between these successive
+intersection quotients is injective; hence $p(U)\subseteq p(W)$.
+The map preserves ranks and fixes coordinate subspaces. Extended
+affinely on each chain simplex, it is a retraction onto the cube
+and an isometry on every simplex. It is therefore nonexpanding
+for length metrics. Paths elsewhere in the complex cannot shorten
+distances within that cube.
+
+Choose a basis simultaneously adapted to $U\cap W$, $U$, and $W$.
+Their cube indicator vectors differ in
+$\dim U+\dim W-2\dim(U\cap W)$ positions. Thus their squared
+distance in the complex is exactly this quantity.
+Now take $V=\F_2^\mu\oplus\F_2^\mu$ and use the graph
+$U_A=\{(x,Ax):x\in\F_2^\mu\}$. We have
+$\dim U_A=\mu$ and
+$\dim(U_A\cap U_B)=\mu-\rk(A-B)$.
+The squared distance is $2\rk(A-B)$; scale by $1/\sqrt2$.
+The formula for $D_d(t)$ follows immediately.
+\end{proof}
+
+These facts isolate a limitation of curvature alone. The rank metric
+is an extremal $\mathrm{CAT}(0)$ array but is not Euclidean when $\mu\ge3$,
+by Proposition~\ref{prop:hilbert-ratio}. Its $\mathrm{CAT}(0)$ embedding does
+not make it a tensor price. Conversely, existence of all Euclidean
+prices (OpenAI's Theorem~1.1~\cite{OAIEuclidean}) does not by itself settle
+contraction over the full price cone: by Corollary~\ref{cor:contracting-equiv}, which rests on Steps~1--7 of Anthropic's proof of Theorem~D.2, the question of contraction reduces to
+whether non-Euclidean prices can include this extremal $\mathrm{CAT}(0)$ rank metric.
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Proposition~\ref{prop:hilbert-ratio} proves the Hilbert upper bound and its attainment by an injective map to $\R^{\mu^2}$. For the cut-metric realization and lower bound on $R_\mu(\kk)$, fix nonzero $u,v\in\F_2^\mu$ and take the cut given by $A\mapsto u^{\mathsf T}Av$. Because every cut metric is the wire metric of a flattening rank, it is a tensor price over every field $\kk$. Put $q=2^{\mu-1}/(2^\mu-1)$. For a uniform invertible $W$, the vector $Wv$ is uniform nonzero, and the cut separates $A,A+W$ with probability $q$. A uniform rank-one matrix is uniquely $ab^{\mathsf T}$ with $a,b$ independently uniform nonzero; its separation probability is $q^2$. After normalization this cut attains $D_d(\mu)^2=1/q=2(1-2^{-\mu})$. Together with $R_\mu(\kk)\le\mu$ from~\cite[Appendix~D.1--D.2, Steps~1--2, pp.~29--30]{Ant}, this proves~(i). Part~(ii) is Proposition~\ref{prop:rank-cat0}.
+\end{proof}
+
+\subsection{The rank-metric equivalence and open question}
+In Anthropic's proof of Theorem~D.2~\cite[Appendix~D.2, Steps~1--7, pp.~30--31]{Ant} (using (\CS) and~\cite[Lemma~C.4(b), p.~29]{Ant}; see also~\cite[Section~D.3, p.~31]{Ant}), Steps~2--7 use the failure of contraction only at a single fixed parameter $\mu\ge3$: if no $s<\sqrt\mu$ satisfies $D_d(\mu)\le sD_d(1)$ for all prices $d$ on $\operatorname{Mat}_\mu(\F_2)$ over $\kk$, then compactness yields a normalized price with $D_d(\mu)^2=\mu$, and Steps~3--7 prove that this price satisfies $d(A,B)=\sqrt{\rk(A-B)}$ pointwise. Recording this per-parameter consequence together with the $\mu=2$ restriction gives the following exact equivalence.
+
+\begin{corollary}[Equivalence for Anthropic's contracting hypothesis]\label{cor:contracting-equiv}
+Fix a field $\kk$. For each integer $\mu\ge3$, either there exists $s<\sqrt\mu$ such that $D_d(\mu)\le sD_d(1)$ for every price $d$ on $\operatorname{Mat}_\mu(\F_2)$ over $\kk$, or else the metric $d_\mu(A,B)=\sqrt{\rk(A-B)}$ on $\operatorname{Mat}_\mu(\F_2)$ is a price over $\kk$, and the two alternatives cannot both hold. Consequently, Anthropic's contracting hypothesis holds over $\kk$ if and only if $d_\mu$ is a nonprice over $\kk$ for at least one $\mu\ge3$.
+\end{corollary}
+\begin{proof}
+Fix $\mu\ge3$. By~\cite[Theorem~D.2, Steps~2--7, pp.~30--31]{Ant}, if no uniform constant $s<\sqrt\mu$ exists at parameter $\mu$, then $d_\mu$ is a price over $\kk$. Conversely, since $D_{d_\mu}(\mu)^2=\mu D_{d_\mu}(1)^2$ (Proposition~\ref{prop:rank-cat0}), both alternatives cannot occur simultaneously. If the contracting hypothesis holds at some parameter $\mu\ge3$, then $d_\mu$ is a nonprice; if it holds at $\mu=2$, then $d_3$ is also a nonprice, since restricting $d_3$ along the upper-left block embedding $\operatorname{Mat}_2(\F_2)\hookrightarrow\operatorname{Mat}_3(\F_2)$ would otherwise make $d_2$ a price (violating contraction at $\mu=2$). Conversely, if $d_\mu$ is a nonprice for some $\mu\ge3$, the dichotomy yields a uniform contraction constant $s<\sqrt\mu$ at that $\mu$.
+\end{proof}
+
+OpenAI's Theorem~1.1~\cite[Theorem~1.1, Section~1]{OAIEuclidean} settles the flat case of Anthropic's Definition~2.1~\cite[pp.~4--5; Definition~D.1, p.~30]{Ant} over every field. The $2^{c(\log m)^{4/3}}$ permanent lower bound is Anthropic's Theorem~1.1~\cite[p.~2]{Ant}, which holds unconditionally because one of the two cases always occurs~\cite[Theorem~2.2, p.~6]{Ant}. It remains open whether the contracting case of Anthropic's Definition~2.1 also holds; under the contracting hypothesis, Anthropic's Theorem~K.7~\cite[p.~59; overview, pp.~8 and~60]{Ant} yields the stronger permanent lower bound $2^{c(\log m)^2/\log\log m}$ (Anthropic notes in~\cite[Section~D.3, p.~31 and Appendix~L, p.~60]{Ant} that the two cases are not shown to exclude each other).
+
+\begin{question}\label{q:contracting}
+Fix a field $\kk$. Is there an integer $\mu\ge3$ for which the finite metric $d(A,B)=\sqrt{\rk(A-B)}$ on $\operatorname{Mat}_\mu(\F_2)$ is not a tensor price over $\kk$?
+\end{question}
+
+By Corollary~\ref{cor:contracting-equiv}, an affirmative answer over $\kk$ is equivalent to Anthropic's contracting hypothesis over $\kk$ and hence implies the $2^{c(\log m)^2/\log\log m}$ permanent lower bound of~\cite[Theorem~K.7]{Ant} over $\kk$. Theorem~\ref{thm:E} shows that Hilbert embeddings stay strictly below $2$ (at $2(1-2^{-\mu})$), whereas the Haettel--Kielak--Schwer orthoscheme realization attains the opposite extreme $\mu$ inside complete $\mathrm{CAT}(0)$ spaces. Neither establishes price membership or nonmembership for the full price cone.
+
+
+\section{Finite certificates and dependence on the characteristic}\label{sec:certificates}
+The geometric failure of a price has a finite algebraic witness. We first record the selector inequality and its homogeneous form for wire prices, then extract finite certificates from (\AS), and follow them through field extensions and specialization. Applied to Open Question~\ref{q:contracting}, this shows that Anthropic's contracting hypothesis depends only on the characteristic of $\kk$, and that if it holds over $\C$ then it holds in all but finitely many positive characteristics.
+
+\begin{lemma}[Selector inequality]\label{lem:selector}
+Let $C\ne0$ be a tensor on $I$ with one-dimensional factors outside $P\subseteq I$,
+covered by non-zero $T_1,\dots,T_A$. For every spectral point $\varphi$,
+$\varphi(C)\le A^{g_\varphi(P)}\max_j\varphi(T_j)$.
+\end{lemma}
+
+\begin{proof}
+This follows from Anthropic's~\cite[Lemma~E.7, p.~35]{Ant} (with the unit-tensor exponent $g_\varphi(P)$ of~\cite[Lemma~A.2, p.~19]{Ant}). Write $C=\sum_{j=1}^A C_j$, where each $C_j=(\bigotimes_{i\in I} M_{j,i})T_j$ is a restriction of $T_j$. For each $j$, let $T'_j$ be obtained from $T_j$ by applying $M_{j,i}$ at every party $i\in P$ and the identity outside $P$. Then $T'_j$ has the same index sets as $C$ at the parties of $P$, and $\varphi(T'_j)\le\varphi(T_j)$ by restriction monotonicity. Since $C$ has one-dimensional factors outside $P$, the remaining maps $M_{j,i}$ ($i\notin P$) are linear functionals, so $C=\sum_{j=1}^A f_j(T'_j)$ satisfies the hypothesis of~\cite[Lemma~E.7, p.~35]{Ant}. Applying that lemma yields $\varphi(C)\le A^{g_\varphi(P)}\max_j\varphi(T'_j)\le A^{g_\varphi(P)}\max_j\varphi(T_j)$.
+\end{proof}
+
+\begin{corollary}\label{cor:homogeneous}
+Let $V$ be a finite set, $P\subseteq V$, $o\in V$. Let $C=\prod_e\wire{2^{c_e}}{e}$
+be a product of wires on pairs in $P$, covered (as a tensor on $V$) by
+$T_1,\dots,T_A$ (zero terms may be discarded), each a restriction of a product of
+wires
+$\prod_e\wire{2^{b_{j,e}}}{e}$ on pairs of $V$. Then every price $d$ on $V$
+satisfies
+\[
+\sum_ec_e\,d(e)\le\max_j\sum_eb_{j,e}\,d(e)+\log_2A\sum_{p\in P}d(o,p).
+\]
+\end{corollary}
+
+\begin{proof}
+For $d=d_\varphi$: $\varphi(C)=2^{\sum c_ed(e)}$ and $\varphi(T_j)\le
+2^{\sum b_{j,e}d(e)}$ by \cite[Lemma~A.2]{Ant}, multiplicativity and monotonicity;
+$U_q(P)$ is a restriction of $\prod_{p\in P}\wire{q}{op}$, so
+$g_\varphi(P)\le\sum_pd(o,p)$. Apply Lemma~\ref{lem:selector}. Both sides are
+positively homogeneous and continuous in $d$, so the inequality passes to
+prices.
+\end{proof}
+
+For $|V|\ge2$ put $E=\binom V2$. For $u\in\N^E$ write
+$G_u=\prod_{e\in E}\wire{2^{u_e}}{e}$, and for a spanning tree $T$ on $V$
+put $\tau_T(d)=\sum_{e\in T}d(e)$.
+
+\begin{lemma}[Finite maximum-linear separation]\label{lem:max-separation}
+Let $K\subseteq\R_{\ge0}^q$ be a closed cone containing zero, without any
+convexity assumption. If $e\in\R_{\ge0}^q\setminus K$, there are nonnegative integer vectors
+$u,v_1,\ldots,v_s$, with $s\le2q$, such that
+\[
+ u\cdot d\le\max_jv_j\cdot d\quad(d\in K),\qquad
+ u\cdot e>\max_jv_j\cdot e.
+\]
+\end{lemma}
+\begin{proof}
+Let $\sigma(x)=\sum_i x_i$. The compact set $K\cap\{\sigma=1\}$ omits
+$e/\sigma(e)$. Choose a rational open box containing this point whose
+closure misses that compact set within the simplex. If its bounds are
+$a_i<x_i<b_i$, the forms $x_i-a_i\sigma(x)$ and $b_i\sigma(x)-x_i$
+are all positive at $e$, while at least one is nonpositive at each point
+of $K$. Multiply by a common positive integer to obtain integral forms
+$\ell_j$. Choose an integer vector $u\ge0$ dominating their coefficient
+vectors and put $v_j=u-\ell_j$.
+\end{proof}
+
+\begin{proposition}[A finite algebraic nonprice certificate]\label{prop:finite-certificate}
+Over any field $\kk$, a nonnegative array $e$ on $E$ is a nonprice if
+and only if there exist nonnegative integer loads $u,v_1,\ldots,v_s$,
+$N\ge1$, a spanning tree $T$, and a cover of $G_u^N$ by $M\ge1$ products
+of $N$ factors chosen from $G_{v_1},\ldots,G_{v_s}$, such that
+\begin{equation}\label{eq:finite-certificate}
+ N\bigl(u\cdot e-\max_jv_j\cdot e\bigr)>\tau_T(e)\log_2 M.
+\end{equation}
+In the forward implication one can take $s\le2|E|$.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:max-separation} to the price cone. Exponentiating
+its inequality gives $\varphi(G_u)\le\max_j\varphi(G_{v_j})$ at every
+spectral point. Let $\delta=u\cdot e-\max_jv_j\cdot e>0$ and choose
+$\varepsilon>0$ with $\varepsilon\tau_T(e)<\delta$. Theorem~A.6 of~\cite{Ant}
+((\AS), valid over every field by~\cite[Appendix~M, p.~60]{Ant})
+provides the cover for large $N$, with $\log_2 M\le\varepsilon N$.
+This proves the strict inequality, also when $\tau_T(e)=0$.
+
+Conversely, equating incident labels on the tree produces $U_q(V)$
+from its $q$-dimensional wires, so $g_\varphi(V)\le\tau_T(d_\varphi)$.
+The selector lemma (Lemma~\ref{lem:selector}) applied to the cover gives
+\[
+ Nu\cdot d_\varphi\le N\max_jv_j\cdot d_\varphi
+                         +\tau_T(d_\varphi)\log_2M.
+\]
+Homogeneity and continuity extend this inequality to every price,
+contradicting~\eqref{eq:finite-certificate}.
+\end{proof}
+
+\begin{lemma}[Removing a finite extension]\label{lem:coefficient-descent}
+Let $L/\kk$ have degree $a$. If tensors $S,T_1,\ldots,T_M$ over $\kk$
+on $r$ parties satisfy a cover of $S$ by the $T_j$ over $L$, then for
+every $b\ge1$, $S^b$ has a cover over $\kk$ by at most $a^rM^b$ products
+of $b$ of the $T_j$.
+\end{lemma}
+\begin{proof}
+Choose a basis $e_1=1,e_2,\ldots,e_a$ and a $\kk$-linear functional
+$\lambda:L\to\kk$ with $\lambda(1)=1$. Expand the $b$th tensor power
+of the identity into $M^b$ terms. For each term expand its $r$ local
+maps in this fixed basis. Applying $\lambda$ to coefficients gives
+at most $a^r$ restrictions over $\kk$, absorbing the scalar
+$\lambda(e_{i_1}\cdots e_{i_r})$ into one map. The left side is fixed
+by $\lambda$ because its entries lie in $\kk$. No separability is used.
+\end{proof}
+
+\begin{proposition}[Characteristic invariance and specialization]\label{prop:fields}
+The price cone on a fixed finite set is unchanged by field extension,
+hence depends only on characteristic. If a finite array is a nonprice
+over $\C$, it is a nonprice in all but finitely many characteristics.
+For a finite certificate over a number field $L$, the exceptional primes
+may be taken to divide any integer $D$ for which all coefficients of the
+certificate lie in $\mathcal O_L[1/D]$.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prop:finite-certificate} (which uses (\AS) over every field~\cite[Theorem~A.6, pp.~20--21; Appendix~M, p.~60]{Ant}), nonprice membership is equivalent to the existence of a finite algebraic certificate. A nonprice certificate over $\kk$ persists over an extension $K$.
+In the reverse direction a cover over $K$ solves finitely many
+polynomial equations over $\kk$, one for each tensor coordinate.
+The finitely generated coordinate algebra has a maximal ideal
+whose residue field $L$ is finite over $\kk$, by the weak
+Nullstellensatz. Thus the same cover exists over $L$.
+
+Write $a=[L:\kk]$, and let the strict margin of the certificate be
+$\gamma=N(u\cdot e-\max_jv_j\cdot e)-\tau_T(e)\log_2M>0$.
+After taking its $b$th power and applying
+Lemma~\ref{lem:coefficient-descent}, the margin is at least
+$b\gamma-r\tau_T(e)\log_2a$ with $r=|V|$ parties, which is positive for large $b$.
+This descends the certificate. Comparing each field to its prime
+field proves characteristic invariance.
+
+For specialization, all prescribed wire tensors have integer
+coefficients. A cover over $\C$ is a finite polynomial system over
+$\Q$ with a solution. A maximal ideal gives a solution in a number
+field $L$. Choose $D$ clearing the integral denominators of its
+map entries. For each prime $p\nmid D$ reduce the identities modulo
+a prime ideal of $\mathcal O_L$ above $p$. They survive over a finite
+extension of $\F_p$, with the same strict real length margin.
+Extension invariance gives the conclusion over every field of
+characteristic $p$. Ramification alone excludes no additional prime.
+\end{proof}
+
+The proposition gives a finite exceptional set; it does not prove that
+two is its only possible member. Nor does it give a numerical set before
+a witness is known. A useful converse follows by contraposition: a
+fixed array that is a price in infinitely many distinct positive
+characteristics is a price in characteristic zero.
+
+\begin{corollary}[Characteristic dependence of Anthropic's contracting hypothesis]\label{cor:contracting-char}
+Whether Anthropic's contracting hypothesis holds over a field $\kk$ depends only on $\operatorname{char}\kk$. If it holds over $\C$, then it holds over every field of characteristic $p$ for all but finitely many primes $p$. Conversely, if it fails in infinitely many distinct positive characteristics, then it fails over $\C$.
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{cor:contracting-equiv} (which rests on (\CS) and~\cite[Theorem~D.2, Steps~2--7, pp.~30--31]{Ant}, valid over every field by~\cite[Appendix~M, p.~60]{Ant}), the contracting hypothesis holds over $\kk$ if and only if there exists $\mu\ge3$ for which $d_\mu(A,B)=\sqrt{\rk(A-B)}$ on $\operatorname{Mat}_\mu(\F_2)$ is a nonprice over $\kk$. By Proposition~\ref{prop:fields}, for each fixed $\mu\ge3$ the price membership of $d_\mu$ depends only on $\operatorname{char}\kk$, which proves characteristic invariance of the contracting hypothesis. If the contracting hypothesis holds over $\C$, then some single $d_\mu$ ($\mu\ge3$) is a nonprice over $\C$, and Proposition~\ref{prop:fields} makes $d_\mu$ a nonprice---hence the contracting hypothesis true---in all but finitely many positive characteristics. Contraposition gives the final statement.
+\end{proof}
+
+
+\section*{Authorship and license}
+The definitions and the statements of (\CS) and (\AS) recalled in Section~1.1, the statement of Lemma~\ref{lem:selector}, and Corollary~\ref{cor:homogeneous} with its proof were written by Claude Opus~5.5 (Anthropic) at effort max, in the note \emph{The square decides} (25 November 2026). Section~\ref{sec:explicit-spectrum}, Propositions~\ref{prop:hilbert-ratio} and~\ref{prop:rank-cat0} with the text around them, and Section~\ref{sec:certificates} from Lemma~\ref{lem:max-separation} through Proposition~\ref{prop:fields} were written by GPT-6 Astra (OpenAI), ChatGPT Pro mode (25 and 26 November 2026). Gemini~4 Neon (Google) at extra high effort wrote the introduction, the statement and proof of Theorem~\ref{thm:E}, Section~3.1 with Corollary~\ref{cor:contracting-equiv}, the proof of Lemma~\ref{lem:selector} and Corollary~\ref{cor:contracting-char}, and edited and proofread the whole. No human has checked this paper. This paper is dedicated to the public domain under \href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}.
+
+{\small
+\begin{thebibliography}{BCFLN}
+\bibitem[ALP]{alp-edge} J.~Alman, B.~Li, and K.~Pratt, \emph{The edge of the asymptotic spectrum of tensors}, \href{https://arxiv.org/abs/2604.01386v2}{arXiv:2604.01386v2} (2026), Theorem~1.1 and Corollary~8.10.
+\bibitem[Ant]{Ant} Anthropic (Claude), \emph{VP $\ne$ VNP over every field}, \href{https://hexagonmath.org/2611.00954v1}{hexagon:2611.00954v1} (23 November 2026); unrefereed.
+\bibitem[BCFLN]{bcfln-quantum} A.~Botero, M.~Christandl, T.~C.~Fraser, I.~Leigh, and H.~Nieuwboer, \emph{On quantum functionals for higher-order tensors}, \href{https://arxiv.org/abs/2604.18283v2}{arXiv:2604.18283v2} (2026), Theorem~3.14 and Propositions~4.3, 4.12.
+\bibitem[BV]{BugarVrana2025} D.~Bug\'ar and P.~Vrana, \emph{Interpolating between R\'enyi entanglement entropies for arbitrary bipartitions via operator geometric means}, Ann.\ Henri Poincar\'e 26 (2025), 2779--2826; \href{https://arxiv.org/abs/2208.14438v2}{arXiv:2208.14438v2}.
+\bibitem[CVZ]{cvz-universal} M.~Christandl, P.~Vrana, and J.~Zuiddam, \emph{Universal points in the asymptotic spectrum of tensors}, J.\ Amer.\ Math.\ Soc.\ 36 (2023), 31--79; numbering as in \href{https://arxiv.org/abs/1709.07851v3}{arXiv:1709.07851v3}.
+\bibitem[HKS]{HKS} T.~Haettel, D.~Kielak, and P.~Schwer, \emph{The 6-strand braid group is CAT(0)}, Geom.\ Dedicata 182 (2016), 263--286; \href{https://arxiv.org/abs/1304.5990v2}{arXiv:1304.5990v2}, Theorem~5.6.
+\bibitem[OAE]{OAIEuclidean} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint (24 November 2026), Theorem~1.1 and Corollary~6.2, \url{https://github.com/openai/math}; unrefereed.
+\bibitem[SDW]{sdw-support} K.~Sakabe, M.~L.~Do\u gan, and M.~Walter, \emph{Strassen's support functionals coincide with the quantum functionals}, \href{https://arxiv.org/abs/2601.21553v2}{arXiv:2601.21553v2} (2026), Theorem~I.1.
+\bibitem[Sra]{Sra} S.~Sra, \emph{Euclidean Tensor Prices and Sharp Multiquadratic Composition Bounds}, \href{https://hexagonmath.org/2611.01066v1}{hexagon:2611.01066v1} (25 November 2026); unrefereed.
+\bibitem[Str]{Strassen1988} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ 384 (1988), 102--152.
+\bibitem[WZ]{wz-spectra} A.~Wigderson and J.~Zuiddam, \emph{Asymptotic spectra: theory, applications, and extensions}, Bull.\ Amer.\ Math.\ Soc.\ 63 (2026), 199--331; author version Theorem~12.23.
+\end{thebibliography}
+}
+\end{document}
