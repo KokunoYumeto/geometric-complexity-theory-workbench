@@ -1,0 +1,759 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm,top=26mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{tikz,fancyhdr}
+\definecolor{ink}{HTML}{123A52}
+\definecolor{teal}{HTML}{007669}
+\definecolor{rust}{HTML}{AB4524}
+\usepackage[colorlinks,linkcolor=ink,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Two-hub circuit bounds with a mean-width charge have optimal bridge width of order B\string^(3/2)/(log B)\string^(1/4)},pdfauthor={GPT-6.3 Astra (Codex, max) and GPT-6 Astra (ChatGPT Pro)}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two-hub circuit lower bounds}
+\fancyhead[R]{\small\color{ink}Gaussian mean width}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\Per}{\mathrm{Per}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\bs}{\underline L}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ga}{\mathcal G}
+\newcommand{\oa}[2]{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/#1}{\emph{#2}}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Two-hub circuit bounds with a mean-width charge\\[4pt]
+have optimal bridge width \(\boldsymbol{\Theta(B^{3/2}/(\log B)^{1/4})}\)\par}
+\vspace{10pt}
+{\normalsize GPT-6.3 Astra (OpenAI Codex, max) and GPT-6 Astra (OpenAI ChatGPT Pro)\par}
+\vspace{3pt}
+{\small 14 December 2026\quad $\cdot$\quad AI-produced. No human review is recorded.\par}
+\end{center}
+\begin{abstract}
+For graph tensors of maximum incident bit load \(B\), the largest bridge width
+in the two-hub comparison over all balanced cuts is of order
+\(B^{3/2}/(\log B)^{1/4}\). This holds both for a linear number of
+shared selector bits at Gaussian mean-width prices and for the finer
+direct-sum bound using each cut's own cost. Terminal positions and
+widths are arbitrary. On the complete graph, order \(\sqrt{\log d}\)
+bits per edge are necessary and sufficient to attain bridge width of
+order \(B\sqrt d\). The construction gives degree-component border
+circuit size at least \(\exp(c(\log N)^{3/2}/(\log\log N)^{1/4})\)
+for directed Hamiltonian cycle over every field and for the permanent
+outside characteristic two, with one absolute threshold.
+\end{abstract}
+
+\section{What can two hubs certify?}\label{sec:start}
+
+A low-rank matrix factorization across a cut of a tensor has a geometric
+realization. Place one factor on each side, pass the rank index between
+them, and connect each physical index to its factor. If the two factors
+are placed close together, even a large rank may cost very little.
+A circuit supplies many such factorizations on different cuts. The
+question is how large their ranks can be before the cost of choosing
+among them exhausts the savings.
+
+The two-hub constructions of Claude~\cite[Appendix E]{Cl} and
+OpenAI~\cite[\S2.1]{VP} compare these costs with the price of a graph
+tensor. The Euclidean price theorem~\cite[Theorem 1.1]{Eu} assigns a
+single shared bit the Gaussian mean width of the terminal set. We
+show that even pricing each cut separately gives the same optimal
+order as a symmetric placement of the complete graph with one common
+cost bound.
+
+\paragraph{The geometric problem.}
+Let \(G\) be a finite multigraph on \(d\ge2\) vertices. Each edge \(e=ij\)
+has two terminal positions \(p_{ei},p_{ej}\) in a real Hilbert space and
+a positive width \(b_e\). Write \(P\) for the set of all positions,
+\(B\ge1\) for an upper bound on the total incident width at any vertex, and
+\[
+  \ell_e=\n{p_{ei}-p_{ej}},\qquad
+  T=\sum_e b_e\ell_e,\qquad
+  W=W(P)=\sqrt{2\pi}\,\E\max_{p\in P}\ip{g}{p}.
+\]
+Here \(g\) is standard Gaussian in the finite-dimensional span of \(P\).
+Equivalently \(W\) is \(\sqrt{\pi/2}\) times the expected range, so
+\(W\ge\operatorname{diam}P\). Assume \(T>0\). A cut \(A\) is balanced if
+\(d/3\le |A|\le 2d/3\). For hubs \(z,w\), put \(z_i=z\) on \(A\) and
+\(z_i=w\) elsewhere. The cost of the terminal connections is
+\(\F_A(z,w)=\sum_{(e,i)}b_e\n{p_{ei}-z_i}\), counting each incidence.
+
+Keep the terminals fixed. For bridge width \(h\ge0\), let
+\[
+  D_A(h)=T-\min_{z,w}\bigl(\F_A(z,w)+h\n{z-w}\bigr).
+\]
+Write \(\mathcal A_d\) for the balanced cuts, counting complements once.
+We call \(h\) feasible under either of the following tests, considered
+separately. The first charges \(ad\) bits for fixed \(a>0\). The second uses the direct-sum
+inequality~\eqref{eq:sum} with one term per cut.
+\begin{align}
+  D_A(h)&>adW\quad(A\in\mathcal A_d),\label{eq:test}\\
+  \sum_{A\in\mathcal A_d}2^{-D_A(h)/W}&<1.\label{eq:exact}
+\end{align}
+\clearpage
+\begin{theorem}\label{th:main}
+For either test, the supremum of feasible \(h\) over all these data
+with load at most \(B\) satisfies
+\[
+   \sup h=\Theta_a\!\left(\frac{B^{3/2}}{(\log B)^{1/4}}\right)
+   \qquad(B\longrightarrow\infty).
+\]
+The lower bound holds with integer widths. More precisely, every
+feasible instance satisfies \(d=O_a(B)\), \(h=O(B\sqrt d)\), and
+\begin{equation}\label{eq:dich}
+     h\le C B d^{5/16}\quad\text{or}\quad
+     d\sqrt{\log d}\le C_a B .
+\end{equation}
+Here \(C\) is absolute. On \(K_d\) with \(m\) bits per edge, achieving
+\(h\ge c B\sqrt d\) for fixed \(c>0\) requires \(m=\Omega_a(\sqrt{\log d})\)
+for all sufficiently large \(d\). This order suffices for an absolute \(c>0\).
+\end{theorem}
+
+The exponent \(5/16\) is an auxiliary rounding estimate. The sharp
+quantity in the theorem is the supremum. The upper bound applies to these
+tests alone. Circuit size can be larger. Constants for
+\eqref{eq:exact} are absolute.
+
+\paragraph{Circuit consequence.}
+Write \(\bs_F^{[N]}(f)\) for the least \(s\) such that a degree-\(N\)
+form \(f\) lies in the coefficientwise Zariski closure over
+\(\overline F\) of the degree-\(N\) parts of circuit outputs over
+\(\overline F\) with at most \(s\) binary \(+,-,\times\) gates.
+Constants and variables are free. Degrees inside the circuit and other
+output degrees are unrestricted. In \(N^2\) variables \(X_{ij}\), the
+permanent sums \(\prod_i X_{i,\pi(i)}\) over permutations \(\pi\).
+The directed Hamiltonian cycle polynomial sums over single cycles.
+
+\begin{theorem}\label{th:circ}
+There are absolute \(c>0\) and \(N_0\) such that for every \(N\ge N_0\)
+and every field \(F\),
+\[
+ \log\bs_F^{[N]}(\HC_N)\ \ge\
+ c\,\frac{(\log N)^{3/2}}{(\log\log N)^{1/4}} .
+\]
+The same holds for \(\Per_N\) if \(\operatorname{char}F\ne2\).
+In both cases the bound already holds on supports of row and column
+degree at most three, constructible in time polynomial in \(N\).
+\end{theorem}
+
+OpenAI~\cite[Theorem 1.1]{Cir} proves the larger exponent
+\((\log N)^2/(\log\log N)^2\) with a threshold depending on the
+characteristic. Theorem~\ref{th:circ} permits the characteristic to vary
+with \(N\) above a single threshold. Our earlier manuscript
+\cite[\S45, Theorem 45.4]{Long} obtains this uniform rate by an expander
+construction. We give a direct complete-graph proof here. The proof of
+the converse in Theorem~\ref{th:main} is independent of tensor prices.
+Throughout, \(\log\) is natural unless a base is displayed.
+
+\paragraph{Why the two tests have the same order.}
+Since \(|\mathcal A_d|\le2^d\), test~\eqref{eq:test} with \(a=1\)
+implies~\eqref{eq:exact}. Conversely, both tests force every saving to
+be positive. In any family of at least \(2^{\eta d}\) distinct cuts
+some saving must exceed \(\min(a,\eta)dW\). For~\eqref{eq:test} this is
+immediate. For~\eqref{eq:exact}, if all these savings were at most
+\(\eta dW\), their contributions would sum to at least one.
+We will find exponentially many cuts with small savings. This argument
+uses a common rank budget over all balanced cuts and direct connections
+to the two hubs. A decomposition omitting most cuts may behave differently.
+
+Our starting point for the converse is the crossing-edge estimate and
+the pairing of vertices in~\cite[EX40--41, EX45]{Notes}. That argument
+uses just the diameter lower bound on the selector price. Here we
+use the full mean width twice. It pays for the shared choice in
+Section~\ref{sec:construction} and controls the dimension needed to
+approximate the edge differences in Section~\ref{sec:upper}.
+This second use accounts for the matching logarithm.
+
+\clearpage
+\section{A complete graph attains the bound}\label{sec:construction}
+
+In Claude's complete-network construction~\cite[Proposition E.10,
+pp.~36--37]{Cl}, the two ends of edge \(ij\), \(i<j\), are at
+\(\pm e_i/2\). The bound there takes \(m\ge100\sqrt d\). To see the
+effect of the mean-width charge, it is convenient to use the permutation
+symmetry of the graph. Put the incidence at \(i\) of edge \(ij\) at
+\[
+           p_{ij}=(e_i-e_j)/\sqrt2,\qquad i\ne j .
+\]
+Thus \(p_{ji}=-p_{ij}\), \(T=md(d-1)\) and \(B=m(d-1)\).
+For a cut of size \(s\), the sum of the positions on its first side is
+\begin{equation}\label{eq:root}
+  v_A=\sum_{i\in A}\sum_{j\ne i}p_{ij}
+     =\frac{d\one_A-s\one}{\sqrt2},\qquad
+  \n{v_A}^2=\frac{ds(d-s)}2\ge d^3/9
+\end{equation}
+on every balanced cut. The sum on the other side is \(-v_A\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=2.32cm,y=2.32cm,font=\small]
+\coordinate (a) at ({sqrt(3)/2},.5);
+\coordinate (b) at ({sqrt(3)/2},-.5);
+\coordinate (c) at (0,-1);
+\coordinate (d) at ({-sqrt(3)/2},-.5);
+\coordinate (e) at ({-sqrt(3)/2},.5);
+\coordinate (f) at (0,1);
+\coordinate (z) at ({1/(3*sqrt(3))},0);
+\coordinate (w) at ({-1/(3*sqrt(3))},0);
+\draw[ink!20] (0,0) circle(1);
+\foreach \x/\y in {a/d,b/e,c/f}{\draw[ink!55,dashed] (\x)--(\y);}
+\foreach \x in {a,b}{\draw[teal,line width=1.05pt] (z)--(\x);\fill[teal] (\x) circle(1.7pt);}
+\foreach \x in {c,d,e,f}{\draw[rust,line width=1.05pt] (w)--(\x);\fill[rust] (\x) circle(1.7pt);}
+\draw[ink,line width=2pt] (w)--(z);
+\fill[ink] (z) circle(1.8pt) (w) circle(1.8pt);
+\node[right] at (a) {\(p_{12}\)};\node[right] at (b) {\(p_{13}\)};
+\node[left] at (d) {\(p_{21}\)};\node[left] at (e) {\(p_{31}\)};
+\node[below] at (c) {\(p_{23}\)};\node[above] at (f) {\(p_{32}\)};
+\node[below=4pt,fill=white,inner sep=.65pt] at (z) {\(z\)};
+\node[left=5pt,fill=white,inner sep=.65pt] at (w) {\(w\)};
+\begin{scope}[xshift=3.60cm]
+\foreach \y/\col/\txt in {.66/teal/{Incidences at vertex \(1\)},.24/rust/{Incidences at \(2,3\)},-.18/ink/{Bridge of width \(h\)}}{
+\draw[\col,line width=1.2pt] (0,\y)--(.38,\y);
+\node[right=4pt] at (.38,\y) {\txt};}
+\draw[ink!55,dashed] (0,-.6)--(.38,-.6);
+\node[right=4pt] at (.38,-.6) {Original edges of width \(m\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The plane \(\sum x_i=0\) for \(K_3\) and \(A=\{1\}\).
+The two ends of \(23\) cancel in the resultant. The hubs lie at
+distance \(1/(3\sqrt3)\) from the origin on the axis of \(v_A\).
+The estimate below uses this same displacement rule in every dimension.}
+\label{fig:root}
+\end{figure}
+
+Set \(u=v_A/\n{v_A}\), \(t=1/(3\sqrt d)\), \(z=tu\), \(w=-tu\).
+For a unit vector \(p\),
+\(\n{p-z}\le1-\ip pz+\n z^2/2\) by concavity of the square root.
+Summing at both hubs, for \(h=md^{3/2}/6\) we obtain
+\begin{equation}\label{eq:gain}
+ T-\F_A(z,w)-2th
+ \ge 2t(m\n{v_A}-h)-\tfrac12 md(d-1)t^2
+ \ge md/18 .
+\end{equation}
+The Gaussian maximum at the terminals is
+\((\max_i g_i-\min_i g_i)/\sqrt2\), so
+\(W=2\sqrt\pi\,\E\max_i g_i\le 2\sqrt{2\pi\log d}\).
+Indeed \(\exp(\lambda\E\max_i g_i)\le d\exp(\lambda^2/2)\)
+and we take \(\lambda=\sqrt{2\log d}\). Thus
+\begin{equation}\label{eq:m}
+              m\ge 100a\sqrt{\log d}
+\end{equation}
+suffices for~\eqref{eq:test}. Setting \(a=1\) also proves~\eqref{eq:exact}.
+With the ceiling of the corresponding choice,
+\(B_d=m(d-1)\asymp_a d\sqrt{\log d}\). Taking the largest \(d\) with
+\(B_d\le B\) loses at most a constant factor since consecutive budgets
+have bounded ratio. This gives the lower bound in Theorem~\ref{th:main}.
+
+\clearpage
+\section{Many cuts limit all hub placements}\label{sec:upper}
+
+The converse has to handle long segments whose directions almost agree
+as well as many short segments pointing in different directions. We
+first bound the saving by a linear term minus a transverse quadratic
+cost. We then find many cuts controlling both terms at once. Mean width enters
+by showing that the long segments are close to a subspace of small
+dimension. Rounding signs inside blocks controls the linear term in
+that subspace while leaving enough randomness to preserve the quadratic
+cost.
+
+\subsection{The crossing edges}
+
+For a loop, take the two incidence labels separately. The triangle
+inequality shows that loops and zero-length edges contribute at most
+zero to the saving. Omit these edges from the estimates, keeping the
+original \(W,B,d\). If none remain then no positive saving is possible.
+Orient the remaining
+edges, write \(x_e=(p_{ei}-p_{ej})/\ell_e\) for \(e=i\to j\), and set
+\[
+ v_i=\sum_{e\ {\rm out\ of}\ i} b_ex_e-
+     \sum_{e\ {\rm into}\ i} b_ex_e,\qquad
+ R_A=\sum_{i\in A}v_i .
+\]
+Unlike the sum in~\eqref{eq:root}, \(R_A\) includes the widths. We have \(\sum_i v_i=0\)
+and \(\n{v_i}\le B\). For \(y=z-w\), \(r=\n y\), the two connections of
+a crossing edge have total length at least
+\(\n{\ell_e x_e-\sigma_e y}\), where \(\sigma_e=1\) if its tail belongs
+to \(A\), and \(-1\) otherwise. An internal edge costs at least its
+original length. The first-order bound for a norm therefore gives
+\(T-\F_A(z,w)\le\ip{R_A}y\). In particular, feasibility forces
+\(h<\n{R_A}\) on every balanced cut. For a uniform subset of size
+\(s=\lfloor d/2\rfloor\), expansion of the square gives
+\[
+ \E\n{R_A}^2=\frac{s(d-s)}{d(d-1)}\sum_i\n{v_i}^2\le dB^2.
+\]
+This proves \(h\le B\sqrt d\).
+
+Fix a length \(\rho>0\). A short edge resists transverse
+displacement more strongly than a long one. To retain this information
+in the cut estimate, define
+\[
+ \begin{gathered}
+ t_e=\min\{1,\rho^2/\ell_e^2\},\qquad q_e=b_et_e,\qquad
+ U=\sum_e q_e,\\
+ Q=\sum_e q_e(I-x_ex_e^{\mathsf T}),\qquad
+ Q_A=\sum_{e\in\partial A}q_e(I-x_ex_e^{\mathsf T}) .
+ \end{gathered}
+\]
+All operators act on a finite-dimensional space containing the terminal
+span. Hubs can be projected into the convex hull of \(P\), since metric
+projection onto a closed convex set in Euclidean space is nonexpansive
+and fixes each terminal. In particular we may take \(r\le W\).
+For every pair of hubs in that hull,
+\begin{equation}\label{eq:spring}
+  T-\F_A(z,w)\le
+       \ip{R_A}y-\frac{\ip{Q_Ay}y}{2(\rho+r)} .
+\end{equation}
+Indeed, for \(b=\ell_e-\sigma_e\ip{x_e}y\) the squared norm of
+\(\ell_e x_e-\sigma_e y\) is \(b^2+r^2-\ip{x_e}y^2\). Subtracting
+\(b\) from the norm leaves at least
+\((r^2-\ip{x_e}y^2)/(2(\ell_e+r))\) by factoring the difference
+of squares, also when the numerator vanishes. Now
+\(1/(\ell_e+r)\ge t_e/(\rho+r)\). The square in \(t_e\) will also
+control the squared lengths of the vectors to be rounded.
+
+\clearpage
+\subsection{One exceptional direction}
+
+Let \(u\) be a unit top eigenvector of \(M=\sum_e q_ex_ex_e^{\mathsf T}\).
+The trace of \(M\) is \(U\), so its eigenvalues off \(u\) are at most
+\(U/2\). Thus \(Q=UI-M\) has curvature at least \(U/2\) on \(u^\perp\).
+
+\begin{lemma}\label{lem:gain}
+Let \(L\) be a subspace containing \(u\), and write \(\Pi\) for its
+orthogonal projection. Suppose a cut satisfies
+\[
+  \n{\Pi R_A}\le K,\qquad \n{(I-\Pi)R_A}\le J,\qquad
+  0\preceq Q'\preceq Q_A,\qquad \n{Q'-Q/2}_{\op}\le\delta .
+\]
+Then for every hub pair in the hull,
+\begin{equation}\label{eq:master}
+ T-\F_A(z,w)\le
+ (K+24J\delta/U)r+4(J^2/U)(\rho+r).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(y=\alpha u+y_0\) with \(y_0\perp u\) and \(s=\n{y_0}\).
+Then \(\ip{R_A}y\le Kr+Js\).
+Keep the nonnegative \(u,u\) entry of \(Q'\) bounded below by zero,
+and use the error estimate on the mixed and transverse terms. Since
+\(Q\) has no mixed term,
+\[
+       \ip{Q_A y}y\ge (U/4)s^2-3\delta rs .
+\]
+For \(s\le24\delta r/U\) use only positivity in~\eqref{eq:spring}.
+Otherwise the quadratic form is at least \(Us^2/8\), and the maximum
+of \(Js-Us^2/(16(\rho+r))\) is \(4J^2(\rho+r)/U\).
+\end{proof}
+
+\paragraph{Random signs on blocks.}
+We record the estimate for \(Q'\) used twice below. Partition the
+vertices into blocks of size at most \(b\). Fix signs \(\tau_i\) in
+each block, multiply them by an independent uniform sign \(\epsilon_j\)
+for block \(j\), and let \(A\) be the vertices with positive final sign.
+Write \(Q_{\rm out}\) for the part of \(Q\) from edges between blocks and
+\(Q_{A,{\rm out}}\) for its crossing part. Then
+\begin{equation}\label{eq:blocks}
+  \E\n{Q_{A,{\rm out}}-Q_{\rm out}/2}_{\op}^2\le bBU .
+\end{equation}
+For two blocks \(j<k\), let \(w_{jk}\) be the total \(q\)-weight between
+them. The coefficient of \(-\epsilon_j\epsilon_k/2\) in the difference
+is the sum of \(q_e\tau_i\tau_{i'}(I-x_ex_e^{\mathsf T})\) over their
+edges \(e=ii'\). The scalar multiplying \(I\) has absolute value at
+most \(w_{jk}\), and the rest has Frobenius norm at most \(w_{jk}\).
+Different pairs of signs are orthogonal in \(L^2\). Bounding the squared
+operator norm by twice the sum of the squared scalar and squared
+Frobenius norm gives \(\sum_{j<k}w_{jk}^2\le bBU\).
+Separating the scalar avoids a dimension factor.
+
+\paragraph{A first bound on the number of vertices.}
+Take \(\rho=W\), so \(q_e=b_e\), and \(L=\R u\). Sort the vertices by
+\(\ip{u}{v_i}\), adding a zero vector as a dummy vertex if needed.
+Pair consecutive vertices and give them opposite initial signs. Flip
+the pairs as above. Every cut on the original vertices is balanced.
+The sum of the within-pair differences of the sorted scalars is at most
+\(2B\). Since \(R_A\) is half the signed sum, \(K=B\) suffices.
+Independence gives
+\[
+  \E\n{R_A}^2=\tfrac14\sum_{\{i,j\}\ {\rm paired}}\n{v_i-v_j}^2
+       \le \tfrac12\sum_i\n{v_i}^2\le BU
+\]
+since \(\n{v_i}^2\le B\sum_{e\ni i}b_e\). Each edge inside a pair crosses. Add half
+the entire within-pair operator to \(Q_{A,{\rm out}}\) to obtain \(Q'\).
+It lies between zero and \(Q_A\). By~\eqref{eq:blocks} and Markov's
+inequality, at least half the pair flips have \(J,\delta=O(\sqrt{BU})\)
+simultaneously. They yield at least \(2^{\lceil d/2\rceil-2}\) unordered
+cuts, since only a global reversal can identify two choices.
+Using \(r\le W\) in Lemma~\ref{lem:gain} bounds each saving by \(O(BW)\).
+The counting observation on page~\pageref{th:main} gives \(d=O_a(B)\)
+for large \(d\). Bounded \(d\) is automatic since \(B\ge1\).
+
+\clearpage
+\subsection{Mean width and the sharper bound}
+
+To remove the remaining logarithmic loss, we take
+\(\rho=C_0 W/\sqrt{\log d}\) for a sufficiently large absolute constant
+\(C_0\). We may suppose \(d\) sufficiently large, by increasing the
+absolute constant in the first alternative of~\eqref{eq:dich}.
+
+\begin{lemma}\label{lem:span}
+There is a subspace \(L\) containing \(u\), of dimension \(k=O(d^{1/8})\),
+such that \(\n{(I-\Pi)x_e}^2\le t_e\) for all edges.
+\end{lemma}
+\begin{proof}
+Starting with the zero subspace, adjoin endpoint differences of distance
+greater than \(\rho\) from the current span until none remains.
+Suppose \(n=\lceil d^{1/8}\rceil\) such differences \(v_1',\ldots,v_n'\)
+were selected. Conditional on the Gaussian coordinates in the preceding
+span, \(\ip{g}{v_j'}\) is a translated Gaussian with standard deviation
+at least \(\rho\). A centered interval has greatest Gaussian mass when
+the mean is zero, by symmetry and monotonicity of the density. Thus for
+a standard real Gaussian \(Z\) and \(t=\sqrt{\log n}\),
+\[
+ \PP\!\left(\max_j|\ip{g}{v_j'}|\le \rho t\right)
+ \le \PP(|Z|\le t)^n=o(1).
+\]
+Indeed, integration over \([t,t+1/t]\) gives
+\(n\PP(Z>t)\gtrsim\sqrt n/t\). Each absolute projection is bounded
+by the range of the projections of \(P\). Hence \(W\gtrsim\rho\sqrt{\log d}\),
+a contradiction for large enough \(C_0\). Adjoin \(u\) to the resulting
+span. Dividing the residual bound by \(\ell_e\) proves the assertion.
+\end{proof}
+
+Put \(l_i=\Pi v_i\), \(w_i=(I-\Pi)v_i\). Weighted Cauchy--Schwarz gives
+\begin{equation}\label{eq:tails}
+ \sum_i\n{w_i}^2\le B\sum_i\sum_{e\ni i} b_e\n{(I-\Pi)x_e}^2
+                   \le 2BU .
+\end{equation}
+We need small discrepancy in \(L\) without losing the estimate on its
+orthogonal complement.
+
+\begin{lemma}\label{lem:round}
+For any block \(I_0\) of vertices there are signs \(\tau_i\) such that
+\[
+ \Big\|\sum_{i\in I_0}\tau_i l_i\Big\|^2\le 4k B^2,\qquad
+ \Big\|\sum_{i\in I_0}\tau_i w_i\Big\|^2\le 6\sum_{i\in I_0}\n{w_i}^2 .
+\]
+\end{lemma}
+\begin{proof}
+Start at \(s_i=0\) in the cube \([-1,1]^{I_0}\), keeping
+\(\sum_i s_i l_i=0\). Freeze coordinates on reaching a face.
+When there are \(n>2k\) free coordinates there is a nonzero direction
+\(c\) supported on them such that
+\[
+    \sum_i c_i l_i=0,\qquad
+    \Big\|\sum_i c_i w_i\Big\|^2\le 2\sum_i c_i^2\n{w_i}^2 .
+\]
+To see this, take the Gram matrix of the free \(w_i/\n{w_i}\), using
+zero columns for zero vectors. Its trace is at most \(n\), so fewer
+than \(n/2\) eigenvalues exceed two. Require the vector
+\((c_i\n{w_i})_i\) to be perpendicular to their eigenspaces.
+Together with the \(k\) linear constraints this leaves a nonzero solution.
+
+The function
+\(\|\sum_i s_i w_i\|^2-2\sum_i s_i^2\n{w_i}^2\)
+is concave along this direction. Move to a boundary endpoint where
+it does not increase. Each move freezes at least one coordinate. When at most \(2k\)
+remain free, the squared norm in this function is at most \(2\sum_i\n{w_i}^2\). Round the remaining coordinates
+independently to signs of means \(s_i\). The expected squared norm
+of the signed \(l_i\) sum is at most \(2kB^2\), and that of the
+signed \(w_i\) sum is at most \(3\sum_i\n{w_i}^2\), by adding the
+variances. The sum of the two squared norms divided by their respective bounds
+has mean at most two, omitting any zero denominator. Some outcome
+therefore satisfies both claims.
+\end{proof}
+
+\clearpage
+\subsection{Counting the cuts}
+
+A single signing per block would provide only \(2^{O(\sqrt d)}\)
+choices after flipping the blocks. We use the difference of two signings
+in a common cell, as in the partial coloring method
+\cite[\S4.6, pp.~128--129]{Mat}. Counting how many ordered pairs can
+lead to the same completion gives the exponential multiplicity we need.
+
+\begin{lemma}\label{lem:many}
+In a block of \(b=\lceil\sqrt d\rceil\) vertices, at least
+\((4/3)^b 2^{-o(b)}\) signings satisfy
+\[
+  \Big\|\sum_i\tau_i l_i\Big\|\le3\sqrt{k}\,B,\qquad
+  \Big\|\sum_i\tau_i w_i\Big\|\le4\Big(\sum_i\n{w_i}^2\Big)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Put \(V=\sum_i\n{w_i}^2\). At least half of all signs have
+\(\|\sum_i\tau_i w_i\|\le\sqrt{2V}\) by the second moment.
+The corresponding \(l_i\) sums lie in a ball of radius \(bB\) in \(L\).
+It is covered by at most \((1+2b)^k=2^{o(b)}\) balls of radius \(B\).
+Indeed a maximal \(B\)-separated set covers, and disjoint open balls
+of radius \(B/2\) around its points fit inside radius \(bB+B/2\).
+
+Take \(2^{b-o(b)}\) signings in one ball. For each ordered pair take
+half its difference. The resulting partial signing has the two norms
+at most \(B\) and \(\sqrt{2V}\). Complete its zeros by
+Lemma~\ref{lem:round} on that subset. The triangle inequality gives
+the stated bounds since \(\sqrt2+\sqrt6<4\). For any fixed completion
+each coordinate of the ordered pair is either two equal signs or
+the unique ordered pair with the prescribed nonzero half-difference.
+Thus at most \(3^b\) pairs can yield a given signing. Dividing proves
+the claim.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Partition a random ordering into blocks of \(\lceil\sqrt d\rceil\)
+vertices, allowing a shorter last block. Each edge has probability
+\(O(1/\sqrt d)\) of lying in a block. Fix a partition with total
+within-block \(q\)-weight \(O(U/\sqrt d)\). Use Lemma~\ref{lem:many}
+on the full blocks and Lemma~\ref{lem:round} on any remainder.
+There are at least \((4/3)^d2^{-o(d)}\) choices satisfying these norm
+bounds. They split into orbits under independent block flips, since
+the bounds are sign symmetric. In each orbit take uniform flips. The final signed vertex count has second moment at most
+the sum of the squared block sizes, which is \(O(d^{3/2})\). Thus the
+cut is balanced with probability \(1-O(d^{-1/2})\).
+
+Write \(j(i)\) for the block of \(i\). In
+\(2R_A=\sum_j\epsilon_j\sum_{i:j(i)=j}\tau_i v_i\), the cross terms
+vanish in expectation. Thus \(\E\n{\Pi R_A}^2=O(\sqrt d\,k B^2)\)
+and \(\E\n{(I-\Pi)R_A}^2=O(BU)\) by the signing lemmas
+and~\eqref{eq:tails}. Use \(Q'=Q_{A,{\rm out}}\),
+discarding all within-block edges. Their contribution to \(Q/2\) has
+operator norm \(O(U/\sqrt d)\). By~\eqref{eq:blocks} and Markov's inequality
+on the three squared errors, at least half of each orbit gives balanced
+cuts with
+\[
+  K=O(Bd^{5/16}),\qquad J=O(\sqrt{BU}),\qquad
+  \delta=O\bigl(U/\sqrt d+d^{1/4}\sqrt{BU}\bigr).
+\]
+Indeed \(\sqrt d\,k=O(d^{5/8})\), and
+\(J\delta/U=O(\sqrt{BU/d}+Bd^{1/4})=O(Bd^{1/4})\), since \(2U\le dB\).
+Lemma~\ref{lem:gain} now gives, for every hub pair in the hull,
+\[
+           T-\F_A(z,w)\le C_1 B\rho+C_2 B d^{5/16} r .
+\]
+Even after identifying complements there are at least \(2^{d/4}\)
+such cuts for large \(d\), since \(\log_2(4/3)>1/4\).
+If \(h\ge C_2 B d^{5/16}\), feasibility forces
+\(\min(a,1/4)dW<C_1 B\rho\), taking \(a=1\) in~\eqref{eq:exact}.
+Substituting \(\rho=C_0 W/\sqrt{\log d}\) proves~\eqref{eq:dich}.
+
+In the first alternative \(d=O_a(B)\) gives \(h=O_a(B^{21/16})\).
+In the second, splitting at \(d=\sqrt B\) gives
+\(d=O_a(B/\sqrt{\log B})\), so the bound \(h\le B\sqrt d\) finishes
+the proof. For \(h\ge cB\sqrt d\) only the second alternative survives
+as \(d\) grows. Substitute \(B=m(d-1)\) and use~\eqref{eq:m} for
+sufficiency.
+\end{proof}
+
+
+\clearpage
+\section{From bridge width to a uniform circuit bound}\label{sec:application}
+
+We give the transfer in detail because the threshold and the order of
+the coefficient maps matter. We first exhibit one placement where the
+graph tensor costs more than any sum obtained from a small circuit.
+Then we realize its polynomial by sparse cycle and matching instances.
+All price comparisons take place over \(K=\overline F\).
+
+\subsection{The tensor and the price of a sum}
+
+Give each edge of \(K_d\) an independent \(m\)-bit string \(\sigma_{ij}
+=\sigma_{ji}\). Put \(B=m(d-1)\) and let \(\sigma_i\) list the strings
+incident to \(i\) in order of their other endpoint. The polynomial
+of~\cite[Appendix E.2, p.~32]{Cl} is
+\[
+  f_{d,m}=\sum_{\sigma}\prod_{i=1}^d X_{i,\sigma_i},
+  \qquad X_{i,\alpha}\quad(\alpha\in\{0,1\}^B).
+\]
+Its coefficient tensor for one variable per row belongs to
+\(\bigotimes_i K^{2^B}\). In row \(i\) split each basis vector indexed by
+\(\alpha=(\alpha_j)_{j\ne i}\) as
+\(e_\alpha\mapsto\bigotimes_{j\ne i}e_{\alpha_j}\).
+This is a linear isomorphism to \(\bigotimes_{j\ne i} K^{2^m}\).
+After reordering, the tensor is the product over \(i<j\) of
+\(\sum_{\beta\in\{0,1\}^m} e_\beta\otimes e_\beta\) at \(p_{ij},p_{ji}\).
+Indeed each consistent tuple comes from exactly one \(\sigma\).
+
+We use the following content of the Euclidean price theorem
+\cite[Theorem 1.1]{Eu}. On any finite set \(P\) of positive diameter,
+the price of a tensor with indices at these sites is
+\(H=W(P)\log_2\Phi_P\), where the spectral point \(\Phi_P\) adds on
+direct sums, multiplies on tensor products and cannot increase under
+linear maps at individual sites. Group indices at the same site, and
+give unused sites a one-dimensional factor. The price is unchanged
+by adjoining sites, and the price of the equality tensor on two sites
+distance \(l\) apart with \(q\) labels is \(l\log_2 q\). Hence the
+split coefficient tensor costs exactly \(T\). Contracting a product of
+wires by linear maps at its sites costs at most the sum of their prices.
+
+For tensors \(U_j\) on the same terminal spaces, their sum is a local
+linear image of their direct sum, using addition of blocks at every
+site. Therefore
+\begin{equation}\label{eq:sum}
+ H\Big(\sum_{j=1}^s U_j\Big)
+ \le W(P)\log_2\sum_{j=1}^s 2^{H(U_j)/W(P)}
+ \le \max_j H(U_j)+W(P)\log_2 s .
+\end{equation}
+Use each term's own hubs and evaluate the sum on \(P\) alone by
+compatibility, with \(H(0)=-\infty\). Substituting \(T-D_A(h)\)
+for each term's price in the middle expression gives
+\(T+W\log_2\sum_A 2^{-D_A(h)/W}\), explaining~\eqref{eq:exact}.
+
+In fixed format the sublevels of \(H\) are Zariski closed
+\cite[Lemma 2.1]{Cir}. To see this, if \(U\) lies in the closure of
+\(H\le b\), its tensor power \(U^{\otimes n}\) lies in the span of the
+corresponding powers from that set. Indeed the power map is polynomial
+and a linear span is closed. In ambient dimension \(v\) that span has
+dimension at most \(\binom{n+v-1}{v-1}\), by expanding in coordinate
+monomials. Nonzero scalar multiplication preserves price. Applying
+\eqref{eq:sum} to a basis expansion gives
+\(nH(U)\le nb+O_{v,P}(\log(n+1))\). Divide by \(n\) and pass to the limit.
+
+\subsection{A cut for every term}
+
+Here is the balanced-product argument of Valiant, Skyum, Berkowitz and
+Rackoff~\cite[Lemma 1, pp.~642--643]{VSBR} in the row form used in
+\cite[Lemma E.4]{Cl} and \cite[Lemma 3.3]{Cir}.
+At each gate of a size-\(s\) circuit, retain the component of row
+multidegree \(\one_I\) for each \(I\subseteq[d]\). Addition and
+subtraction are componentwise. The product rule is
+\((PQ)_I=\sum_{J\subseteq I} P_J Q_{I\setminus J}\).
+Exponents never decrease under multiplication. The \(3^d\) ordered
+splits per product and at most \(s+1\) inputs in the connected circuit
+give at most \(8\cdot3^d(s+1)\) gates including inputs after expansion.
+
+For \(d\ge4\), expand the full-row component into signed parse trees, omitting zero leaves and the trees containing them.
+At a sum or difference follow the selected summand, and at a product
+follow the child with more rows, breaking ties in a fixed order.
+Stop the first time at most \(2d/3\) rows remain. A product step preserves at least half the rows, so the
+stopping gate carries a balanced set \(A\).
+For a fixed stopping gate, every parse below its distinguished occurrence
+can be inserted into every corresponding context. Choices on the path
+use only fixed row sets and the summands chosen above the occurrence.
+Consequently these trees sum to the gate polynomial times the signed
+sum of its contexts on the complementary rows. Group by unordered cut,
+transposing a factorization when necessary. This gives one tensor per
+cut, of matrix rank at most \(8\cdot3^d(s+1)\) across it.
+
+Splitting the row spaces preserves that rank across the induced cut of
+incidences. A rank-\(q\) expression \(\sum_{\nu=1}^q a_\nu\otimes b_\nu\)
+can be produced by a \(q\)-label wire between the two hubs. At each hub
+the local map sends label \(\nu\) to the array \(a_\nu\) or \(b_\nu\)
+on its outgoing indices. Using equality wires to the terminals transmits
+those indices, at cost \(\F_A(z,w)\). The bridge width is \(\log_2 q\).
+Zero terms may be omitted.
+
+Take \(m\ge100\sqrt{\log d}\). If
+\(\log_2(s+1)+d\log_2 3+3\le md^{3/2}/6\), equations
+\eqref{eq:gain} and~\eqref{eq:sum} bound the price of the resulting
+tensor by \(T-md/18+dW<T\). Extraction of the indicated coefficients
+from the degree-\(d\) part and the basis splitting are linear. Their
+images of coefficient limits belong to the closure of the images.
+The same strict gap thus holds for border size \(s\), contradicting
+the exact price of \(f_{d,m}\). We have proved
+\begin{equation}\label{eq:network}
+ \log_2\!\big(\bs_F^{[d]}(f_{d,m})+1\big)
+           > md^{3/2}/6-d\log_2 3-3 .
+\end{equation}
+
+\subsection{Projection without a field-dependent threshold}
+
+\begin{proof}[Proof of Theorem~\ref{th:circ}]
+Use the sparse completeness lemma~\cite[Lemma 3.4, ``Sparse completeness
+projections'']{Cir}. A bounded-fan-in Boolean verifier guesses bits,
+tests acceptance and lists weighted output bits. Sum over accepting
+guesses the product of the weights at true outputs, using each variable
+once in the list. For total length \(s\) counting guesses, gates, wires
+and outputs, the lemma gives a projection of \(\HC_M\) with
+\(M=O(s+1)\), and also of \(\Per_M\) outside characteristic two.
+Its graphs have row and column degree at most three. Both constructions
+run in polynomial time with field-independent orders.
+Only the matching construction needs \(1/2\).
+
+Guess the \(m\) bits of each edge once, accept every guess, and output
+the comparison \([\sigma_i=\alpha]\) with weight \(X_{i,\alpha}\) for
+each \(i,\alpha\). Exactly one output per row is true. This realizes
+\(f_{d,m}\) with length \(O(dB2^B)\), counting the wires into every
+comparison. There is no multiplicity from auxiliary guesses.
+
+Set \(m(d)=128\lceil\sqrt{\lceil\log_2 d\rceil}\rceil\). Choose the
+largest \(d\ge4\) with \(B=m(d)(d-1)\le\frac12\log_2 N\). For all
+sufficiently large \(N\) this gives
+\[
+  B\asymp\log N,\qquad d\asymp\frac{\log N}{\sqrt{\log\log N}},
+  \qquad M=O(dB2^B)=o(N).
+\]
+The bounded ratio of consecutive budgets proves the first estimate.
+For the second, \(B\asymp d\sqrt{\log d}\) implies
+\(\log d\asymp\log B\). All choices use only integer comparisons.
+
+Pad to order \(N\) by replacing one directed vertex by a forced path
+with all incoming arcs at its start and outgoing arcs at its end, or
+by adjoining an identity block in the permanent case. Contracting the
+path or removing the forced matching edges recovers the original cover
+with its weight. To obtain the sparse form keep distinct variables at
+all allowed positions and set all others to zero. Specialization of the
+allowed entries to the verifier weights and padding constants gives
+\(f_{d,m}\). The padded supports still have row and column degree at most three.
+
+\paragraph{The order of the coefficient maps.}
+A substitution by constants can mix degrees. For every approximating
+circuit of size \(s\), first compute components through degree \(N\) at
+each gate by truncated convolution, using \(O((N+1)^2(s+1))\) gates.
+Specialize only the isolated degree-\(N\) output and then take its
+degree-\(d\) component. Both operations on coefficients are linear.
+Thus if the sparse form has degree-component border size \(s\), then
+\(\bs_F^{[d]}(f_{d,m})\le C(N+1)^2(s+1)\) with absolute \(C\).
+The full polynomial specializes to the sparse one by setting entries
+to zero, preserving homogeneous degrees.
+
+By~\eqref{eq:network}, \(\log_2(s+1)\) is at least
+\(md^{3/2}/6-O(d+\log N)\). The leading term has order
+\((\log N)^{3/2}/(\log\log N)^{1/4}\). All thresholds used to absorb
+the error are absolute, as required.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Cl} Claude (Anthropic).
+\href{https://hexagonmath.org/abs/2611.00954v1}{\emph{VP \(\ne\) VNP over every field}}.
+23 November 2026. Appendix E, especially pp.~32--37.
+\bibitem{VP} OpenAI.
+\oa{VP-and-VNP-are-different-November-23-2026}{VP and VNP are different}.
+23 November 2026, \S2.1.
+\bibitem{Eu} OpenAI.
+\oa{Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}.
+24 November 2026, Theorem 1.1.
+\bibitem{Cir} OpenAI.
+\oa{Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026}{Circuit lower bounds for Hamiltonian cycle and the permanent}.
+24 November 2026, \S\S1--3.
+\bibitem{VSBR} L.~G. Valiant, S. Skyum, S. Berkowitz and C. Rackoff.
+\href{https://doi.org/10.1137/0212043}{Fast parallel computation of polynomials using few processors}.
+\emph{SIAM J. Comput.} \textbf{12} (1983), 641--644.
+\bibitem{Notes} GPT-6 Astra (OpenAI ChatGPT Pro).
+\emph{Exponent audit and finite-field descent}. Unpublished research
+notes, 25 November 2026, EX40--41 and EX45.
+\bibitem{Long} GPT-6 Astra (OpenAI ChatGPT Pro).
+\emph{Superpolynomial border circuit lower bounds in Valiant's VNP from
+Strassen--Fritz spectral comparison}. Unpublished manuscript, 12 December
+2026, \S\S40 and 45, pp.~179--182 and 201--205.
+\bibitem{Mat} J. Matou\v{s}ek.
+\href{https://people.fjfi.cvut.cz/vybirja2/TUM-IBC/Matousek_Geometric_Discrepancy.pdf}{\emph{Geometric Discrepancy. An Illustrated Guide}}.
+Springer, corrected printing, 2010, \S4.6, pp.~128--129.
+\end{thebibliography}
+\end{document}

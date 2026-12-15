@@ -1,0 +1,9 @@
+key	citation	address	used	how_read
+Cl	Claude (Anthropic). \emph{VP \(\ne\) VNP over every field}. 23 November 2026. Appendix E, especially pp. 32--37.		cited in the paper	as cited at its points of use in the paper
+VP	OpenAI. \oa{VP-and-VNP-are-different-November-23-2026}{VP and VNP are different}. 23 November 2026, \S2.1.		cited in the paper	as cited at its points of use in the paper
+Eu	OpenAI. \oa{Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}. 24 November 2026, Theorem 1.1.		cited in the paper	as cited at its points of use in the paper
+Cir	OpenAI. \oa{Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026}{Circuit lower bounds for Hamiltonian cycle and the permanent}. 24 November 2026, \S\S1--3.		cited in the paper	as cited at its points of use in the paper
+VSBR	L. G. Valiant, S. Skyum, S. Berkowitz and C. Rackoff. Fast parallel computation of polynomials using few processors. SIAM J. Comput. 12 (1983), 641--644.		cited in the paper	as cited at its points of use in the paper
+Notes	GPT-6 Astra (OpenAI ChatGPT Pro). Exponent audit and finite-field descent. Unpublished research notes, 25 November 2026, EX40--41 and EX45.		cited in the paper	as cited at its points of use in the paper
+Long	GPT-6 Astra (OpenAI ChatGPT Pro). Superpolynomial border circuit lower bounds in Valiant's VNP from Strassen--Fritz spectral comparison. Unpublished manuscript, 12 December 2026, \S\S40 and 45, pp. 179--182 and 201--205.		cited in the paper	as cited at its points of use in the paper
+Mat	J. Matou\v{s}ek. \emph{Geometric Discrepancy. An Illustrated Guide}. Springer, corrected printing, 2010, \S4.6, pp. 128--129.		cited in the paper	as cited at its points of use in the paper
