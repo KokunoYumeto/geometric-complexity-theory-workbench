@@ -1,0 +1,9 @@
+radix, energy, labels, trace terms, peak, Smith factors 2 4 2 8 2 4
+radix, energy, labels, trace terms, peak, Smith factors 4 64 8 65 64 64
+character 0 (13, 0, 38, 180, [8, 8], [0, 64])
+character 1 (28, 42, 62, 192, [8, 8], [1, 28])
+character 2 (16, 4, 68, 120, [2, 2], [0, 4])
+auxiliary sum, span, contains crossing 5 24 False
+auxiliary sum, span, contains crossing 21 45 True
+jet and coefficient certificates Counter({(34,): 32, (8, 54, 22, 14): 24, (8, 54, 21, 14): 8})
+middle (248, 768, 51, 1, [1, 28], 27)

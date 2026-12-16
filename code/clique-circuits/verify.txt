@@ -1,0 +1,3 @@
+K33 integer minors: 42288107833797510799758025607765625 179204480653109364316066715281 gcd: 1
+Cycle minor, quadratic and sextic: -1 0 -1
+Matching identity in all 4096 coordinates: 18 terms
